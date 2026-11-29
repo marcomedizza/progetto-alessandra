@@ -483,3 +483,12 @@ Il lavoro del 26/11 era pronto ma non è stato inviato al remoto prima della sos
 - `verifica_casi.py` nei tre percorsi su C1–C38: superati, 217 valori, 0 scostamenti;
 - `test_app.py`: 43 prove;
 - banda contro piena: 1,5·10⁻⁸ m al massimo (C32).
+
+**Revisione del codice nuovo del 29/11** (Marisa)
+
+| # | File | Osservazione | Gravità | Esito |
+|---|---|---|---|---|
+| 115 | `04-FORTRAN-SOLVER/prova_sovrapposizione.py` | Il caso unico somma le componenti dei cedimenti dello stesso nodo, perché il solutore accetta un solo cedimento per nodo. Il peso proprio non si scala ed è escluso (C34): una sua scalatura errata non sarebbe rilevata da questa prova, ma la combinazione di C34 è già controllata dai valori a mano | bassa | accettato |
+| 116 | `04-FORTRAN-SOLVER/prova_sovrapposizione.py` | Tolleranza relativa 10⁻⁷ sul massimo di ogni grandezza: lo scarto più alto (2,1·10⁻⁹, C32) viene dall'area fittizia delle travi incernierate. La prova negativa (cedimenti tolti dal caso unico) fa fallire le quattro combinazioni con cedimenti | — | nessun intervento |
+| 117 | `02-FRONTEND-3D/proprieta.js` | Prima il pannello dell'asta scriveva «Nessuno» sotto una distorsione termica e non mostrava il peso proprio; il pannello del nodo non mostrava le molle. Ora sono mostrati tutti e tre; le molle solo in lettura, come i trapezi | media (informazione mancante) | **chiuso 29/11**, prova in `prove_modifica.mjs` e scenario S38 |
+| 118 | `02-FRONTEND-3D/proprieta.js` | Togliendo tutti i vincoli rigidi a un nodo con molle, il vincolo resta (con le sole molle): comportamento corretto, già presente prima | — | nessun intervento |

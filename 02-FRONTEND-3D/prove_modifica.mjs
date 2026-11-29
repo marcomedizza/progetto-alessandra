@@ -1,6 +1,9 @@
 // Prove delle funzioni di modifica del modello (Natalia, 06/11). Uso: node 02-FRONTEND-3D/prove_modifica.mjs
 import assert from 'node:assert/strict';
 import { modelloNuovo, aggiungiNodo, aggiungiAsta, aggiungiCaricoTrapezio, impostaCedimento, aggiungiTermico } from './modifica.js';
+import { pesoProprioAsta, testoMolle } from './proprieta.js';
+import { readFileSync } from 'node:fs';
+const caso = (nome) => JSON.parse(readFileSync(new URL(`../06-TESTING/casi/${nome}.json`, import.meta.url)));
 
 const prove = {
   'punto 43: la versione dello schema sale e non scende'() {
@@ -43,6 +46,15 @@ const prove = {
     assert.match(String(aggiungiNodo(m, 0, 3)), /Esiste già/);
     assert.equal(aggiungiAsta(m, 1, 3, 'IPE300'), 2);
     assert.match(String(aggiungiAsta(m, 3, 1, 'IPE300')), /Esiste già/);
+  },
+  'pannello (Lucia, 29/11): peso proprio di C34 e molle di C36'() {
+    const m = caso('C34_mensola_peso_momento'), a = m.aste[0];
+    const G = m.casi_di_carico.find((c) => c.id === 'G'), M = m.casi_di_carico.find((c) => c.id === 'M');
+    assert.ok(Math.abs(pesoProprioAsta(m, G, a) - 78.5 * 0.005381) < 1e-12);   // 0,4224 kN/m, 1,69 kN su 4 m
+    assert.equal(pesoProprioAsta(m, M, a), null);
+    const m36 = caso('C36_mensola_molle');
+    assert.equal(testoMolle(m36.vincoli[0]), 'kx = 10.000 kN/m · kr = 5000 kNm/rad');
+    assert.equal(testoMolle({ nodo: 1, ux: true }), '');
   },
 };
 

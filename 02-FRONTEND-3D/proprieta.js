@@ -5,6 +5,20 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 // residui numerici (|v| < 1e-9) mostrati come zero (D16)
 const num = (v, d = 4) => (Math.abs(Number(v)) < 1e-9 ? 0 : Number(v)).toLocaleString('it-IT', { maximumSignificantDigits: d });
 
+// Lucia, 29/11 (C34, C36): peso proprio del caso e molle del vincolo, prima non mostrati nel pannello.
+// Peso proprio come carico uniforme equivalente verso −y globale, q = γ·A [kN/m]; null se il caso non lo prevede.
+export function pesoProprioAsta(modello, caso, a) {
+  if (!caso?.peso_proprio) return null;
+  const mat = modello.materiali.find((m) => m.id === a.materiale), sez = modello.sezioni.find((x) => x.id === a.sezione);
+  return mat?.peso_specifico ? mat.peso_specifico * sez.A : 0;
+}
+
+// Testo delle molle di un vincolo, nelle unità dello schema; '' se non ce ne sono.
+export function testoMolle(v) {
+  const u = { kx: 'kN/m', ky: 'kN/m', kr: 'kNm/rad' };
+  return Object.entries(v?.molle || {}).filter(([, k]) => k > 0).map(([c, k]) => `${c} = ${num(k, 6)} ${u[c]}`).join(' · ');
+}
+
 export function pannelloProprieta(el, modello, caso, selezione, ris, onCambio) {
   if (!selezione) { el.innerHTML = '<p class="vuoto">Nessun elemento selezionato.</p>'; return; }
   if (selezione.tipo === 'asta') return pannelloAsta(el, modello, caso, selezione.id, ris, onCambio);
@@ -39,7 +53,12 @@ function pannelloAsta(el, modello, caso, id, ris, onCambio) {
   for (const t of (caso?.carichi_termici || []).filter((x) => x.asta === id)) {   // v1.2: solo lettura
     h += `<p class="nota">Distorsione termica: ΔT uniforme ${num(t.dT_u || 0)} °C · ΔT a farfalla ${num(t.dT_g || 0)} °C (lato −y meno lato +y)</p>`;
   }
-  if (!carichi.length) h += '<p class="vuoto">Nessuno.</p>';
+  const pp = pesoProprioAsta(modello, caso, a);
+  if (pp !== null) {
+    h += pp > 0 ? `<p class="nota">Peso proprio: q = γ·A = ${num(pp)} kN/m verso −y globale (${num(pp * L)} kN sull'asta)</p>`
+      : '<p class="nota">Peso proprio attivo, ma il materiale non ha il peso specifico: nessun carico.</p>';
+  }
+  if (!carichi.length && !pp && !(caso?.carichi_termici || []).some((x) => x.asta === id)) h += '<p class="vuoto">Nessuno.</p>';
   carichi.forEach((q, k) => {
     if (q.tipo === 'distribuito_trapezio') {   // v1.1: mostrato, modificabile solo nel file del modello
       h += `<p class="nota">Trapezio ${esc(q.direzione)}: ${num(q.q_i)} → ${num(q.q_j)} kN/m da ${num(q.a)} a ${num(q.b)} m</p>`;
@@ -99,6 +118,7 @@ function pannelloNodo(el, modello, caso, id, ris, onCambio) {
     <tr><td>Coordinate</td><td class="num">x = ${num(n.x)} m · y = ${num(n.y)} m</td></tr>
     <tr><td>Vincolo</td><td>${['ux', 'uy', 'rz'].map((k) => `<label><input type="checkbox" data-vincolo="${k}"${v?.[k] ? ' checked' : ''}> ${k}</label>`).join(' ')}</td></tr>
   </table>
+  ${testoMolle(v) ? `<p class="nota">Molle: ${testoMolle(v)} (modificabili solo nel file del modello)</p>` : ''}
   ${ced ? `<p class="nota">Cedimento impresso: ${['ux', 'uy', 'rz'].filter((k) => ced[k]).map((k) => `${k} = ${num(ced[k] * 1000)} ${k === 'rz' ? 'mrad' : 'mm'}`).join(' · ')}</p>` : ''}
   <p class="nota">Carichi nodali, caso ${esc(caso?.id)}:</p>`;
   for (const [k, u] of [['Fx', 'kN'], ['Fy', 'kN'], ['Mz', 'kNm']]) {

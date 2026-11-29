@@ -31,7 +31,7 @@ PORTA = 8765
 # ordine: s35 scrive il file che s36 riapre; lo script generale spegne il servizio (S13) e va per ultimo
 SCRIPT = ["s10_struttura_labile.js", "s17_disegno.js", "s20_s22_pannello.js", "s23_s26_trapezi.js",
           "s27_s30_termiche.js", "s31_s33_farfalla.js", "s34_combinazioni.js", "s35_avvisi.js", "s36_menu.js",
-          "s37_pannello.js", "d3_d4_etichette.js", "molle.js", "termiche_etichette.js", "viste.js",
+          "s37_pannello.js", "s38_pannello_c34_c36.js", "d3_d4_etichette.js", "molle.js", "termiche_etichette.js", "viste.js",
           "modello_grande.js", "s01_s33_generale.js"]
 
 # S10 nello script generale: il clic sul nodo 1 di C1 non lo seleziona (problema dello script, non

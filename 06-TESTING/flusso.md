@@ -237,6 +237,11 @@ Nessun errore nella console. Firefox non provato (non disponibile nell'ambiente 
 | 16 script | superati; viste estese a C34 e C35, ora tutti i casi C33–C38 |
 | Controllo a vista | C35: momenti d'incastro 11,7 e 5,8 kNm (rapporto 2:1 da rotazione impressa a un estremo), deformata con lo spostamento assiale impresso a destra; C34 (caso G, solo peso proprio): 3,4 kNm all'incastro, pari a qL²/2 con qL = 1,69 kN e L = 4 m; l'atteso di 10,6 kNm riguarda la combinazione SLU1. Nessun difetto nuovo |
 
+| Scenario | 29/11 (Renata, Vittoria; `esegui_scenari.py`) |
+|---|---|
+| 17 script | superati; nuovo S38 |
+| S38, pannello su C34 e C36 | C34, caso G: «Peso proprio: q = γ·A = 0,4224 kN/m verso −y globale (1,69 kN sull'asta)», pari a 78,5 · 0,005381 kN/m; C36, nodo 1: «Molle: kx = 10.000 kN/m · kr = 5000 kNm/rad». Prima il pannello non mostrava né il peso proprio né le molle (D33) |
+
 ## Difetti
 
 | N. | Data | Scenario | Descrizione | Gravità | Stato | Assegnata a |
@@ -272,4 +277,5 @@ Nessun errore nella console. Firefox non provato (non disponibile nell'ambiente 
 | D30 | 20/11 | S34 | La tabella dei risultati elenca le aste nell'ordine del file (7, 9, 8, 10 in C31), non per numero | bassa | **chiuso 25/11**: righe ordinate per numero di nodo e d'asta | Lucia |
 | D31 | 24/11 | C36 | Un vincolo con solo uy impedito (ux affidato a una molla) è disegnato come una cerniera; manca anche la freccia visibile della forza orizzontale in punta, coperta dal nodo | bassa | **chiuso 25/11**. La prima parte non era un difetto: il simbolo è un carrello, triangolo con linea di base, corretto per il solo uy impedito. La freccia restava nascosta nel cilindro dell'asta collineare; ora le frecce si disegnano sopra le aste | Irene |
 | D32 | 24/11 | C38 | Il pattino (ux e rz impediti, uy libero) non ha un simbolo proprio: appare come un carrello orizzontale con una barra | bassa | **chiuso 25/11**: piastra con due guide parallele alla direzione libera | Irene |
+| D33 | 29/11 | S38 | Il pannello dell'asta non mostrava il peso proprio del caso (C34) e scriveva «Nessuno» sotto una distorsione termica; il pannello del nodo non mostrava le molle (C36) | media (informazione mancante) | **chiuso 29/11**: peso proprio come q = γ·A, molle in sola lettura nelle unità dello schema | Lucia |
 | D13 | 30/10 | S17 | Nel disegno non si possono annullare l'ultimo nodo o l'ultima asta (solo «Elimina» dal pannello) | bassa | **chiuso 02/11**: pulsante «Annulla» e Ctrl+Z per ogni modifica (fino a 50) | Lucia |

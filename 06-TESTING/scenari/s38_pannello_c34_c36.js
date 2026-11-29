@@ -16,17 +16,23 @@ const { chromium } = require('playwright');
   async function seleziona(fx, cerca) {
     for (let fy = 0.3; fy <= 0.7; fy += 0.005) {
       await p.mouse.click(box.x + box.width * fx, box.y + box.height * fy); await w(50);
+      if ((await pannello()).includes(cerca)) return fy;
+    }
+    return null;
+  }
+  // il nodo si cerca sulla quota dell'asta, scorrendo in orizzontale
+  async function selezionaNodo(cerca) {
+    const fy = await seleziona(0.5, 'Lunghezza');
+    if (fy === null) return false;
+    for (let fx = 0.05; fx <= 0.95; fx += 0.005) {
+      await p.mouse.click(box.x + box.width * fx, box.y + box.height * fy); await w(50);
       if ((await pannello()).includes(cerca)) return true;
     }
     return false;
   }
-  async function selezionaNodo(cerca) {
-    for (let fx = 0.05; fx <= 0.6; fx += 0.01) if (await seleziona(fx, cerca)) return true;
-    return false;
-  }
   const e = {};
   await p.selectOption('#sel-caso', 'C34_mensola_peso_momento'); await w(900);
-  e.c34_asta = await seleziona(0.5, 'Lunghezza');
+  e.c34_asta = (await seleziona(0.5, 'Lunghezza')) !== null;
   e.c34_testo = (await pannello()).match(/Peso proprio[^)]*\)/)?.[0] ?? null;
   await p.locator('#pannello-proprieta').screenshot({ path: `${OUT}/s38_c34.png` });
   await p.selectOption('#sel-caso', 'C36_mensola_molle'); await w(900);

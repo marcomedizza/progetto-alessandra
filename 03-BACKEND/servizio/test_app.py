@@ -508,6 +508,13 @@ def test_casi_c34_c38_dal_servizio():
     assert controllati == 23  # 4 + 5 + 6 + 4 + 4 valori a mano
 
 
+def test_sovrapposizione_con_cedimenti():
+    # Carla, 29/11: ogni combinazione (cedimenti compresi) coincide con un unico caso già scalato risolto dal Fortran
+    sys.path.insert(0, os.path.join(servizio.RADICE, "04-FORTRAN-SOLVER"))
+    import prova_sovrapposizione
+    assert prova_sovrapposizione.main() == 0
+
+
 def test_limite_nodi_accettato():
     # Natalia (08/11): esattamente MAX_NODI nodi è ancora ammesso, uno in più no (geometria di C20 ripetuta)
     m = modello("C20_gerber_trapezio")

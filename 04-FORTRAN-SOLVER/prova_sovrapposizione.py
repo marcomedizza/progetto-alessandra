@@ -8,6 +8,10 @@ cedimento letto o applicato in modo non lineare (per esempio solo con il segno, 
 
 I casi con peso proprio sono esclusi: il peso proprio è un interruttore, non un valore da scalare.
 
+Dal 30/11 ogni modello riceve anche una combinazione sintetica «SINT» di tutti i suoi casi senza peso proprio,
+con coefficienti 1,3 · 1,5 · 0,9 · 1,2 a rotazione: così anche i casi senza combinazioni (C11, C16, C21, C25, C29,
+C35 con i cedimenti) provano la scalatura lineare dei cedimenti con un coefficiente diverso da 1.
+
 Uso:  python3 04-FORTRAN-SOLVER/prova_sovrapposizione.py      (codice d'uscita 1 se un confronto fallisce)
 """
 
@@ -25,6 +29,20 @@ import converti  # noqa: E402
 SCALABILI = {"carichi_nodali": ("Fx", "Fy", "Mz"), "carichi_aste": ("q", "P", "q_i", "q_j"),
              "cedimenti": ("ux", "uy", "rz"), "carichi_termici": ("dT_u", "dT_g")}
 TOLL = 1e-7  # relativa al valore massimo della grandezza nel modello
+# Sotto 1e-9 (m, rad, kN, kNm) una grandezza è nulla a meno degli arrotondamenti, come nel pannello (D16): sulle
+# strutture isostatiche con cedimenti o ΔT (C16, C18, C19, C21) reazioni e sollecitazioni valgono 1e-14 e il
+# solo scarto relativo darebbe falsi errori. Il riferimento non scende quindi sotto NULLO / TOLL.
+NULLO = 1e-9
+COEFF_SINTETICI = (1.3, 1.5, 0.9, 1.2)
+
+
+def combinazioni(modello):
+    """Combinazioni del modello più quella sintetica «SINT» (aggiunta anche al modello, per converti.combina)."""
+    casi = [c["id"] for c in modello["casi_di_carico"] if not c.get("peso_proprio")]
+    if casi:
+        coeff = {cid: COEFF_SINTETICI[k % len(COEFF_SINTETICI)] for k, cid in enumerate(casi)}
+        modello.setdefault("combinazioni", []).append({"id": "SINT", "nome": "sintetica", "tipo": "SLU", "coefficienti": coeff})
+    return modello.get("combinazioni", [])
 
 
 def caso_unico(modello, comb):
@@ -67,7 +85,7 @@ def scarto(a, b):
             va = [v for i in ea for v in (ea[i][k] if isinstance(ea[i][k], list) else [ea[i][k]])]
             vb = [v for i in ea for v in (eb[i][k] if isinstance(eb[i][k], list) else [eb[i][k]])]
             assert len(va) == len(vb), (chiave, k)
-            rif = max(max(abs(v) for v in va), 1e-12)
+            rif = max(max(abs(v) for v in va), NULLO / TOLL)
             peggiore = max(peggiore, max(abs(x - y) for x, y in zip(va, vb)) / rif)
     return peggiore
 
@@ -80,7 +98,7 @@ def main():
             continue
         with open(p, encoding="utf-8") as fh:
             m = json.load(fh)
-        for comb in m.get("combinazioni", []):
+        for comb in combinazioni(m):
             nome = f"{m['progetto']['id']} {comb['id']}"
             unico = caso_unico(m, comb)
             if unico is None:
@@ -91,7 +109,7 @@ def main():
             provati += 1
             falliti += e > TOLL
             print(f"{'✓' if e <= TOLL else '✗'} {nome:10} scarto relativo {e:.1e}" + ("  (con cedimenti)" if ced else ""))
-    print(f"\n{provati - falliti} combinazioni su {provati} coincidono con il caso unico")
+    print(f"\n{provati - falliti} combinazioni su {provati} coincidono con il caso unico (SINT: sintetiche)")
     return 1 if falliti else 0
 
 

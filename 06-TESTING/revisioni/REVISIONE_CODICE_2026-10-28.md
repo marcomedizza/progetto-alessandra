@@ -492,3 +492,12 @@ Il lavoro del 26/11 era pronto ma non è stato inviato al remoto prima della sos
 | 116 | `04-FORTRAN-SOLVER/prova_sovrapposizione.py` | Tolleranza relativa 10⁻⁷ sul massimo di ogni grandezza: lo scarto più alto (2,1·10⁻⁹, C32) viene dall'area fittizia delle travi incernierate. La prova negativa (cedimenti tolti dal caso unico) fa fallire le quattro combinazioni con cedimenti | — | nessun intervento |
 | 117 | `02-FRONTEND-3D/proprieta.js` | Prima il pannello dell'asta scriveva «Nessuno» sotto una distorsione termica e non mostrava il peso proprio; il pannello del nodo non mostrava le molle. Ora sono mostrati tutti e tre; le molle solo in lettura, come i trapezi | media (informazione mancante) | **chiuso 29/11**, prova in `prove_modifica.mjs` e scenario S38 |
 | 118 | `02-FRONTEND-3D/proprieta.js` | Togliendo tutti i vincoli rigidi a un nodo con molle, il vincolo resta (con le sole molle): comportamento corretto, già presente prima | — | nessun intervento |
+
+**Revisione del codice nuovo del 30/11** (Marisa)
+
+| # | File | Osservazione | Gravità | Esito |
+|---|---|---|---|---|
+| 119 | `04-FORTRAN-SOLVER/prova_sovrapposizione.py` | La versione del 29/11 provava i cedimenti solo in combinazioni dove il loro coefficiente è 1 (C26) o in casi già combinati (C30–C32): un cedimento non moltiplicato per il coefficiente sarebbe passato su C26. La combinazione sintetica, con coefficienti diversi da 1, lo rileva su 13 combinazioni (prova negativa) | media | **chiuso 30/11** |
+| 120 | `04-FORTRAN-SOLVER/prova_sovrapposizione.py` | Con il solo scarto relativo, cinque combinazioni sintetiche su strutture isostatiche fallivano con grandezze di 10⁻¹⁴ (C15, C16, C18, C19, C21). Non è un difetto del solutore: la soglia di nullo di 10⁻⁹ è la stessa del pannello (D16) | — | corretto prima del commit |
+| 121 | `02-FRONTEND-3D/proprieta.js` | `tipoVincolo` ripete la classificazione di `copertura.py` in un altro linguaggio: se cambia una delle due, l'altra non segue. Va bene finché lo schema non aggiunge tipi di vincolo | bassa | accettato |
+| 122 | `02-FRONTEND-3D/proprieta.js` | L'inclinazione è misurata da i verso j, come l'asse locale x: per un'asta disegnata da destra a sinistra vale ±180°, coerente con la direzione locale_y dei carichi | — | nessun intervento |

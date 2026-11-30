@@ -19,6 +19,22 @@ export function testoMolle(v) {
   return Object.entries(v?.molle || {}).filter(([, k]) => k > 0).map(([c, k]) => `${c} = ${num(k, 6)} ${u[c]}`).join(' · ');
 }
 
+// Lucia, 30/11 (C37, C38): nome del vincolo e inclinazione dell'asta.
+// Nome del vincolo dalle componenti impedite (stessa classificazione di 06-TESTING/casi/copertura.py).
+export function tipoVincolo(v) {
+  if (!v) return 'libero';
+  const k = ['ux', 'uy', 'rz'].filter((c) => v[c]).join('');
+  const nome = { uxuyrz: 'incastro', uxuy: 'cerniera', uy: 'carrello (uy impedito)', ux: 'carrello (ux impedito)',
+    uxrz: 'pattino (uy libero)', uyrz: 'pattino (ux libero)', rz: 'solo rotazione impedita', '': 'nessun vincolo rigido' }[k];
+  return testoMolle(v) ? `${nome}, con molle` : nome;
+}
+
+// Angolo dell'asta dall'asse x globale, in gradi tra −180 e 180, da i verso j (asse locale x).
+export function inclinazione(ni, nj) {
+  const g = Math.atan2(nj.y - ni.y, nj.x - ni.x) * 180 / Math.PI;
+  return Math.abs(g) < 1e-9 ? 0 : g;
+}
+
 export function pannelloProprieta(el, modello, caso, selezione, ris, onCambio) {
   if (!selezione) { el.innerHTML = '<p class="vuoto">Nessun elemento selezionato.</p>'; return; }
   if (selezione.tipo === 'asta') return pannelloAsta(el, modello, caso, selezione.id, ris, onCambio);
@@ -38,6 +54,7 @@ function pannelloAsta(el, modello, caso, id, ris, onCambio) {
     <tr><td>Asta</td><td>${esc(a.id)}${a.nome ? ' · ' + esc(a.nome) : ''}</td></tr>
     <tr><td>Nodi</td><td>${a.nodo_i} → ${a.nodo_j}</td></tr>
     <tr><td>Lunghezza</td><td class="num">${num(L)} m</td></tr>
+    <tr><td>Inclinazione</td><td class="num">${num(inclinazione(ni, nj))}° da x globale</td></tr>
     <tr><td>Materiale</td><td><select id="p-materiale">${modello.materiali.map((m) => `<option value="${esc(m.id)}"${m.id === a.materiale ? ' selected' : ''}>${esc(m.nome)}</option>`).join('')}</select> <button id="p-nuovo-mat" title="Copia del materiale, da modificare">+</button></td></tr>
     <tr><td></td><td><span class="riga-campo"><span class="nota">E [MPa]</span><input type="number" step="any" min="0" data-valore="mat.E" value="${mat.E / 1000}"></span>
       <span class="riga-campo"><span class="nota">α [10⁻⁶/°C]</span><input type="number" step="any" min="0" data-valore="mat.alfa_t" value="${mat.alfa_t ? +(mat.alfa_t * 1e6).toPrecision(10) : ''}" placeholder="non dato"></span>
@@ -116,7 +133,7 @@ function pannelloNodo(el, modello, caso, id, ris, onCambio) {
   let h = `<table>
     <tr><td>Nodo</td><td>${esc(n.id)}${n.nome ? ' · ' + esc(n.nome) : ''}</td></tr>
     <tr><td>Coordinate</td><td class="num">x = ${num(n.x)} m · y = ${num(n.y)} m</td></tr>
-    <tr><td>Vincolo</td><td>${['ux', 'uy', 'rz'].map((k) => `<label><input type="checkbox" data-vincolo="${k}"${v?.[k] ? ' checked' : ''}> ${k}</label>`).join(' ')}</td></tr>
+    <tr><td>Vincolo</td><td><span class="nota">${esc(tipoVincolo(v))}</span><br>${['ux', 'uy', 'rz'].map((k) => `<label><input type="checkbox" data-vincolo="${k}"${v?.[k] ? ' checked' : ''}> ${k}</label>`).join(' ')}</td></tr>
   </table>
   ${testoMolle(v) ? `<p class="nota">Molle: ${testoMolle(v)} (modificabili solo nel file del modello)</p>` : ''}
   ${ced ? `<p class="nota">Cedimento impresso: ${['ux', 'uy', 'rz'].filter((k) => ced[k]).map((k) => `${k} = ${num(ced[k] * 1000)} ${k === 'rz' ? 'mrad' : 'mm'}`).join(' · ')}</p>` : ''}

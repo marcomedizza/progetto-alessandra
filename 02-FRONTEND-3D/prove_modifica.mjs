@@ -1,7 +1,7 @@
 // Prove delle funzioni di modifica del modello (Natalia, 06/11). Uso: node 02-FRONTEND-3D/prove_modifica.mjs
 import assert from 'node:assert/strict';
 import { modelloNuovo, aggiungiNodo, aggiungiAsta, aggiungiCaricoTrapezio, impostaCedimento, aggiungiTermico } from './modifica.js';
-import { pesoProprioAsta, testoMolle } from './proprieta.js';
+import { pesoProprioAsta, testoMolle, tipoVincolo, inclinazione } from './proprieta.js';
 import { readFileSync } from 'node:fs';
 const caso = (nome) => JSON.parse(readFileSync(new URL(`../06-TESTING/casi/${nome}.json`, import.meta.url)));
 
@@ -55,6 +55,15 @@ const prove = {
     const m36 = caso('C36_mensola_molle');
     assert.equal(testoMolle(m36.vincoli[0]), 'kx = 10.000 kN/m · kr = 5000 kNm/rad');
     assert.equal(testoMolle({ nodo: 1, ux: true }), '');
+  },
+  'pannello (Lucia, 30/11): inclinazione di C37 e pattino di C38'() {
+    const m = caso('C37_inclinata_carichi_locali'), n = new Map(m.nodi.map((x) => [x.id, x])), a = m.aste[0];
+    const g = inclinazione(n.get(a.nodo_i), n.get(a.nodo_j));
+    assert.ok(Math.abs(g - Math.atan2(3, 4) * 180 / Math.PI) < 1e-9, String(g));   // da (0,0) a (4,3): 36,87°
+    const m38 = caso('C38_incastro_pattino');
+    assert.deepEqual(m38.vincoli.map(tipoVincolo), ['incastro', 'pattino (uy libero)']);
+    assert.equal(tipoVincolo(caso('C36_mensola_molle').vincoli[0]), 'carrello (uy impedito), con molle');
+    assert.equal(inclinazione({ x: 0, y: 0 }, { x: 0, y: 3 }), 90);
   },
 };
 

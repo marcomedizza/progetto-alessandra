@@ -242,6 +242,11 @@ Nessun errore nella console. Firefox non provato (non disponibile nell'ambiente 
 | 17 script | superati; nuovo S38 |
 | S38, pannello su C34 e C36 | C34, caso G: «Peso proprio: q = γ·A = 0,4224 kN/m verso −y globale (1,69 kN sull'asta)», pari a 78,5 · 0,005381 kN/m; C36, nodo 1: «Molle: kx = 10.000 kN/m · kr = 5000 kNm/rad». Prima il pannello non mostrava né il peso proprio né le molle (D33) |
 
+| Scenario | 30/11 (Renata, Vittoria; `esegui_scenari.py`) |
+|---|---|
+| 17 script | superati, nessuna regressione |
+| S38 esteso a C37 e C38 | C37: «Inclinazione 36,87° da x globale», pari ad atan(3/4) per l'asta da (0,0) a (4,3); C38, nodo 2: «pattino (uy libero)» con ux e rz impediti. Nessun difetto nuovo |
+
 ## Difetti
 
 | N. | Data | Scenario | Descrizione | Gravità | Stato | Assegnata a |

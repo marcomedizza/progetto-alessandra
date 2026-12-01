@@ -26,6 +26,7 @@ export function tipoVincolo(v) {
   const k = ['ux', 'uy', 'rz'].filter((c) => v[c]).join('');
   const nome = { uxuyrz: 'incastro', uxuy: 'cerniera', uy: 'carrello (uy impedito)', ux: 'carrello (ux impedito)',
     uxrz: 'pattino (uy libero)', uyrz: 'pattino (ux libero)', rz: 'solo rotazione impedita', '': 'nessun vincolo rigido' }[k];
+  if (!k && testoMolle(v)) return 'solo molle';
   return testoMolle(v) ? `${nome}, con molle` : nome;
 }
 

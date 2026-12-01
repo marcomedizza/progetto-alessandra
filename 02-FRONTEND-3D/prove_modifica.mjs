@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { modelloNuovo, aggiungiNodo, aggiungiAsta, aggiungiCaricoTrapezio, impostaCedimento, aggiungiTermico } from './modifica.js';
 import { pesoProprioAsta, testoMolle, tipoVincolo, inclinazione } from './proprieta.js';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 const caso = (nome) => JSON.parse(readFileSync(new URL(`../06-TESTING/casi/${nome}.json`, import.meta.url)));
 
 const prove = {
@@ -64,6 +64,27 @@ const prove = {
     assert.deepEqual(m38.vincoli.map(tipoVincolo), ['incastro', 'pattino (uy libero)']);
     assert.equal(tipoVincolo(caso('C36_mensola_molle').vincoli[0]), 'carrello (uy impedito), con molle');
     assert.equal(inclinazione({ x: 0, y: 0 }, { x: 0, y: 3 }), 90);
+  },
+  'pannello (Lucia, 01/12): vincoli, inclinazioni e peso proprio di tutti i casi C1-C38'() {
+    const dir = new URL('../06-TESTING/casi/', import.meta.url);
+    const nomi = readdirSync(dir).filter((f) => /^C\d+_.*\.json$/.test(f) && !/\.(atteso|riferimento)\.json$/.test(f));
+    assert.equal(nomi.length, 38);
+    const tipi = new Set();
+    for (const f of nomi) {
+      const m = JSON.parse(readFileSync(new URL(f, dir))), n = new Map(m.nodi.map((x) => [x.id, x]));
+      for (const v of m.vincoli) {
+        const t = tipoVincolo(v);
+        assert.ok(t && !t.includes('undefined') && t !== 'nessun vincolo rigido' && t !== 'solo rotazione impedita', `${f} nodo ${v.nodo}: ${t}`);
+        tipi.add(t.replace(', con molle', ''));
+      }
+      for (const a of m.aste) assert.ok(Number.isFinite(inclinazione(n.get(a.nodo_i), n.get(a.nodo_j))), `${f} asta ${a.id}`);
+      for (const c of m.casi_di_carico) for (const a of m.aste) {
+        const q = pesoProprioAsta(m, c, a);
+        assert.ok(c.peso_proprio ? q >= 0 : q === null, `${f} caso ${c.id} asta ${a.id}`);
+      }
+    }
+    // tutti i tipi di vincolo della suite hanno un nome nel pannello
+    assert.deepEqual([...tipi].sort(), ['carrello (ux impedito)', 'carrello (uy impedito)', 'cerniera', 'incastro', 'pattino (uy libero)', 'solo molle']);
   },
 };
 

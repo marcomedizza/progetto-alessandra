@@ -510,4 +510,4 @@ Il lavoro del 26/11 era pronto ma non è stato inviato al remoto prima della sos
 | 124 | `04-FORTRAN-SOLVER/prova_sovrapposizione.py` | «combinazione di casi» è aggiunta alla copertura per costruzione: è vera, ma non è una verifica. Le altre 31 voci vengono dai modelli | — | nessun intervento |
 | 125 | `02-FRONTEND-3D/proprieta.js` | Un vincolo con sole molle (C8, C22) era nominato «nessun vincolo rigido, con molle»; ora «solo molle». La prova su tutti i 38 casi controlla che nessun vincolo resti senza nome | bassa | **chiuso 01/12** |
 
-**Punti aperti**: 7, 8, 9, 108, 110, 112, 115, 121 accettati o documentati; nessuno peggiora con il codice del giorno.
+**Punti aperti**: 7, 8 e 9 restano aperti come descritto il 28/11; 108, 110, 112, 115 e 121 sono accettati. Il codice del giorno non ne peggiora nessuno.

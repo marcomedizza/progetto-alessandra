@@ -247,6 +247,11 @@ Nessun errore nella console. Firefox non provato (non disponibile nell'ambiente 
 | 17 script | superati, nessuna regressione |
 | S38 esteso a C37 e C38 | C37: «Inclinazione 36,87° da x globale», pari ad atan(3/4) per l'asta da (0,0) a (4,3); C38, nodo 2: «pattino (uy libero)» con ux e rz impediti. Nessun difetto nuovo |
 
+| Scenario | 01/12 (Renata, Vittoria; `esegui_scenari.py`) |
+|---|---|
+| 17 script | superati, nessuna regressione dopo i commit del giorno |
+| Controllo a vista (Mariana) | C38: 120 e 60 kNm, pari a qL²/3 e qL²/6 con q = 10 kN/m e L = 6 m; C37, caso A: 50 kNm al piede. Nessun difetto nuovo |
+
 ## Difetti
 
 | N. | Data | Scenario | Descrizione | Gravità | Stato | Assegnata a |

@@ -501,3 +501,13 @@ Il lavoro del 26/11 era pronto ma non è stato inviato al remoto prima della sos
 | 120 | `04-FORTRAN-SOLVER/prova_sovrapposizione.py` | Con il solo scarto relativo, cinque combinazioni sintetiche su strutture isostatiche fallivano con grandezze di 10⁻¹⁴ (C15, C16, C18, C19, C21). Non è un difetto del solutore: la soglia di nullo di 10⁻⁹ è la stessa del pannello (D16) | — | corretto prima del commit |
 | 121 | `02-FRONTEND-3D/proprieta.js` | `tipoVincolo` ripete la classificazione di `copertura.py` in un altro linguaggio: se cambia una delle due, l'altra non segue. Va bene finché lo schema non aggiunge tipi di vincolo | bassa | accettato |
 | 122 | `02-FRONTEND-3D/proprieta.js` | L'inclinazione è misurata da i verso j, come l'asse locale x: per un'asta disegnata da destra a sinistra vale ±180°, coerente con la direzione locale_y dei carichi | — | nessun intervento |
+
+**Revisione del codice nuovo del 01/12** (Marisa)
+
+| # | File | Osservazione | Gravità | Esito |
+|---|---|---|---|---|
+| 123 | `04-FORTRAN-SOLVER/prova_sovrapposizione.py` | Il peso proprio nel caso unico è convertito con −f·γ·A, la stessa formula di `casoEffettivo` nell'interfaccia: se una delle due cambiasse, la prova seguirebbe questa e non quella. La prova negativa (f omesso) fa fallire C34 con uno scarto del 23 % | bassa | accettato |
+| 124 | `04-FORTRAN-SOLVER/prova_sovrapposizione.py` | «combinazione di casi» è aggiunta alla copertura per costruzione: è vera, ma non è una verifica. Le altre 31 voci vengono dai modelli | — | nessun intervento |
+| 125 | `02-FRONTEND-3D/proprieta.js` | Un vincolo con sole molle (C8, C22) era nominato «nessun vincolo rigido, con molle»; ora «solo molle». La prova su tutti i 38 casi controlla che nessun vincolo resti senza nome | bassa | **chiuso 01/12** |
+
+**Punti aperti**: 7, 8, 9, 108, 110, 112, 115, 121 accettati o documentati; nessuno peggiora con il codice del giorno.

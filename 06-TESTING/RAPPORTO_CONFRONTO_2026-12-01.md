@@ -1,6 +1,6 @@
-# Rapporto di confronto del solutore — 30/11/2026
+# Rapporto di confronto del solutore — 01/12/2026
 
-**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 29/11
+**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 30/11
 
 **Calcolo**: telaio2d v0.4 con il convertitore v0.5; schema v1.2.
 
@@ -49,8 +49,8 @@
 | C37 Mensola inclinata, carichi locali e orizzontali | 4 superati, 0 non superati | 0 | 0 |
 | C38 Trave incastrata e a pattino, carico uniforme | 4 superati, 0 non superati | 0 | 0 |
 
-**Novità del 30/11**
-- Nessun caso nuovo: C1–C38 superati nei tre percorsi (217 valori attesi, 0 non superati), copertura 32 su 32. Tabella identica al 29/11.
-- La prova di sovrapposizione (Carla) passa da 9 a 47 combinazioni, con una combinazione sintetica per modello; 14 contengono cedimenti. Tutte coincidono con il caso unico calcolato dal Fortran.
+**Novità del 01/12**
+- Nessun caso nuovo: C1–C38 superati nei tre percorsi (217 valori attesi, 0 non superati), copertura 32 su 32. Tabella identica al 30/11.
+- Prova di sovrapposizione (Carla): 48 combinazioni su 48, ora anche con il peso proprio (C34); le funzioni dello schema presenti nelle combinazioni superate sono 32 su 32.
 
-**Altre prove**: `test_app.py` 44 superate; `prove_modifica.mjs` 7 e `prove_risultati.mjs` 4; `esegui_scenari.py` 17 script su 17 (S38 esteso a C37 e C38).
+**Altre prove**: `test_app.py` 44 superate; `prove_modifica.mjs` 8 (nuova: pannello su tutti i casi C1–C38) e `prove_risultati.mjs` 4; `esegui_scenari.py` 17 script su 17.

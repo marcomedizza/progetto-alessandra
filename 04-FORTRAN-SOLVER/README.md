@@ -171,3 +171,9 @@ Lo scarto relativo è quello tra gli spostamenti dei due metodi. In tutti i casi
 **Combinazioni sintetiche (Carla, 30/11)**: la prova di sovrapposizione aggiunge a ogni modello una combinazione «SINT» di tutti i suoi casi senza peso proprio, con coefficienti 1,3 · 1,5 · 0,9 · 1,2 a rotazione. Le combinazioni provate passano da 9 a 47 e coincidono tutte; 14 contengono cedimenti (C11, C16, C21, C25, C26, C29, C30, C31, C32, C35).
 - **Soglia di nullo**: sotto 10⁻⁹ una grandezza è considerata nulla. Sulle strutture isostatiche con cedimento o ΔT (C15, C16, C18, C19, C21) reazioni e sollecitazioni valgono circa 10⁻¹⁴, e il solo scarto relativo dava cinque falsi errori. Non erano difetti del solutore.
 - **Prove negative**: togliendo i cedimenti dal caso unico falliscono tutte le 14 combinazioni che li contengono. Sommando i cedimenti senza moltiplicarli per il coefficiente ne falliscono 13: passa solo C26 SLU1, che ha coefficiente 1 sul cedimento e per questo non poteva rilevare l'errore. Per questo servono le combinazioni sintetiche.
+
+**Peso proprio e copertura (Carla, 01/12)**: nella prova di sovrapposizione il peso proprio non è più escluso. Nel caso unico diventa, asta per asta, un carico uniforme q = −f·γ·A verso −y globale, come nell'interfaccia. Risultati:
+- le combinazioni provate sono 48, compresa C34 SLU1, e coincidono tutte;
+- la prova controlla anche che il solutore applichi il peso proprio come γ·A;
+- prova negativa: con il peso proprio non moltiplicato per il coefficiente, le due combinazioni di C34 falliscono (scarto 23 %);
+- la prova ora indica quali funzioni dello schema compaiono nelle combinazioni superate. Sono 32 su 32, compresi trapezi parziali, molle kx, ky e kr, cerniere e carichi locali delle aste inclinate (C34–C38).

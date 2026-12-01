@@ -48,6 +48,21 @@ Nessuno dei tre ha un corrispondente nello schema. Lo schema descrive un'analisi
 
 **Nota**: il «Building» e la «Zone» richiesti nell'assegnazione del 27 e del 28/11 erano già nella tabella del 23/11 (righe `Building` e `Zone` qui sotto), come annotato il 25/11. Non c'è altro da aggiungere senza un modello d'involucro da confrontare.
 
+## Aggiunta del 01/12: `Output:Variable`, `ScheduleTypeLimits` (Benedetta)
+
+Campi letti il 01/12 dallo stesso dizionario (ramo `develop`):
+
+| Oggetto | Campi | Contenuto | Predefiniti |
+|---|---|---|---|
+| `Output:Variable` | 4 | Key Value (a quale oggetto si riferisce, `*` per tutti); Variable Name (obbligatorio, scelto fra le variabili che la simulazione elenca nel file `.rdd`); Reporting Frequency (Detailed, Timestep, Hourly, Daily, Monthly, RunPeriod, Environment, Annual); Schedule Name (facoltativo, limita i periodi di scrittura) | Key Value `*`, Hourly |
+| `ScheduleTypeLimits` | 5 | Name (obbligatorio); limite inferiore e superiore, con unità date dal tipo; Numeric Type, Continuous o Discrete; Unit Type, fra 14 tipi (Dimensionless, Temperature, DeltaTemperature, PrecipitationRate, Angle, ConvectionCoefficient, ActivityLevel, Velocity, Capacity, Power, Availability, Percent, Control, Mode) | Unit Type Dimensionless |
+
+**Corrispondenze**:
+- `Output:Variable` è un comando di uscita. L'unico analogo nello schema è `analisi.punti_diagramma`, che fissa quanti punti dei diagrammi scrivere per asta. Lo schema non sceglie *quali* grandezze scrivere: spostamenti, reazioni e sollecitazioni escono sempre tutti. In un modello energetico separato servirebbero almeno le temperature d'aria delle zone e i flussi attraverso le superfici, a frequenza oraria;
+- `ScheduleTypeLimits` vincola i valori dei programmi orari (schedule). Lo schema non ha grandezze che variano nel tempo, quindi non ha un corrispondente. È però l'unico oggetto finora che dichiara l'unità di un valore in un campo separato, invece che nel nome del campo come fa lo schema (`[kN/m]` nella descrizione).
+
+La frequenza «Annual» compare nel ramo `develop`. Non è verificato se esista nella versione rilasciata che si sceglierà (vedi «Da verificare»).
+
 ## Corrispondenza con lo schema dati v1.2
 
 | Schema v1.2 | Unità | epJSON | Unità | Relazione |

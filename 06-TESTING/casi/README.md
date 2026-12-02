@@ -373,17 +373,17 @@ Con C34–C38: 38 casi, 32 funzioni coperte su 32. La prova del servizio `test_c
 | vincolo: carrello verticale | C1, C6, C7, C8, C10, C11, C12, C15, C16, C17, C18, C19, C20, C21, C26, C36 |
 | vincolo: carrello orizzontale | C9 |
 | vincolo: rotazione impedita senza incastro (pattino) | C38 |
-| molla kx | C36 |
-| molla ky | C8, C9, C22 |
-| molla kr | C36 |
+| molla kx | C36, C39 |
+| molla ky | C8, C9, C22, C39 |
+| molla kr | C36, C39 |
 | asta incernierata a un estremo | C6, C9, C16, C19, C20, C22, C25, C27, C28, C31, C32, C33 |
 | asta incernierata ai due estremi | C24, C29, C30, C31, C32 |
 | asta inclinata | C15, C17, C21, C37 |
 | deformabilità assiale trascurata | C3, C4, C24, C27, C29, C30, C31, C32, C33 |
 | peso proprio | C34 |
-| carico nodale Fx | C3, C5, C9, C24, C27, C28, C30, C32, C33, C36 |
-| carico nodale Fy | C2, C36 |
-| carico nodale Mz | C34 |
+| carico nodale Fx | C3, C5, C9, C24, C27, C28, C30, C32, C33, C36, C39 |
+| carico nodale Fy | C2, C36, C39 |
+| carico nodale Mz | C34, C39 |
 | carico d'asta uniforme globale_x | C28 |
 | carico d'asta uniforme globale_y | C1, C4, C5, C6, C8, C10, C24, C26, C27, C30, C31, C32, C38 |
 | carico d'asta uniforme locale_y | C37 |
@@ -401,7 +401,20 @@ Con C34–C38: 38 casi, 32 funzioni coperte su 32. La prova del servizio `test_c
 | ΔT a farfalla | C14, C18, C19, C23, C27, C31, C32 |
 | combinazione di casi | C10, C23, C24, C26, C27, C30, C31, C32, C34, C37 |
 
-38 casi; 32 funzioni coperte su 32.
+39 casi; 32 funzioni coperte su 32.
+
+## C39, mensola su tre molle (Valentina, Daniela, 02/12)
+
+Mensola IPE 300 di 3 m. Il piede non ha vincoli rigidi: poggia su tre molle, kx = 10 000 kN/m, ky = 20 000 kN/m e kr = 5000 kNm/rad. In punta agiscono P = 10 kN verso il basso, H = 20 kN verso destra e M = 5 kNm antiorario. La struttura è isostatica: le molle portano le reazioni dell'equilibrio globale.
+- Reazioni: Rx = −H = −20 kN; Ry = P = 10 kN; Mz = PL − M = 30 − 5 = 25 kNm.
+- Spostamenti del piede: ux1 = H/kx = 2,0 mm; uy1 = −P/ky = −0,5 mm; rz1 = −Mz/kr = −5 mrad.
+- Punta, con EI = 17 548 kNm²:
+  - uy2 = uy1 + rz1·L − PL³/3EI + ML²/2EI = −0,5 − 15,0 − 5,13 + 1,28 = −19,35 mm;
+  - rz2 = rz1 − PL²/2EI + ML/EI = −6,71 mrad;
+  - ux2 = ux1 + HL/EA = 2,05 mm.
+- Momento: 25 kNm al piede e 5 kNm in punta.
+
+È il primo caso con tutte e tre le molle sullo stesso nodo e senza vincoli rigidi. I valori attesi sono 11; coincidono nei tre percorsi e nella prova di sovrapposizione (combinazione sintetica).
 
 ## File
 

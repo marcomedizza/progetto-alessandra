@@ -1382,6 +1382,44 @@ def c38():
     return m, atteso
 
 
+def c39():
+    """Mensola IPE 300, L = 3 m, con il piede su tre molle (kx, ky, kr) e nessun vincolo rigido (Valentina, Daniela).
+
+    Isostatica: le molle portano le reazioni dell'equilibrio globale; gli spostamenti del piede sono reazione/rigidezza.
+    """
+    L, kx, ky, kr, P, H, M = 3.0, 1.0e4, 2.0e4, 5000.0, 10.0, 20.0, 5.0
+    EI, EA = E_ACC * IPE300["I"], E_ACC * IPE300["A"]
+    m = trave("C39", "Mensola su tre molle, senza vincoli rigidi",
+              "Mensola IPE 300, L = 3 m; nodo 1 senza vincoli rigidi, su molle kx = 10 000 kN/m, ky = 20 000 kN/m e "
+              "kr = 5000 kNm/rad; in punta P = 10 kN verso il basso, H = 20 kN verso destra e M = 5 kNm antiorario "
+              "(Valentina, Daniela).",
+              [{"id": 1, "x": 0, "y": 0}, {"id": 2, "x": L, "y": 0}],
+              [{"id": 1, "nodo_i": 1, "nodo_j": 2, "materiale": "S275", "sezione": "IPE300"}],
+              [{"nodo": 1, "molle": {"kx": kx, "ky": ky, "kr": kr}}],
+              {"id": "Q", "nome": "Forze e coppia in punta", "categoria": "Q",
+               "carichi_nodali": [{"nodo": 2, "Fx": H, "Fy": -P, "Mz": M}]}, 11)
+    m["progetto"]["data"] = "2026-12-02"
+    Mr = P * L - M                     # reazione della molla rotazionale: ΣM attorno al nodo 1 = 0
+    ux1, uy1, rz1 = H / kx, -P / ky, -Mr / kr
+    atteso = {"caso": "Q", "formule": {
+        "equilibrio": "Rx = −H; Ry = P; Mz = PL − M",
+        "molle": "ux1 = H/kx; uy1 = −P/ky; rz1 = −(PL − M)/kr",
+        "punta": "uy2 = uy1 + rz1·L − PL³/3EI + ML²/2EI; rz2 = rz1 − PL²/2EI + ML/EI; ux2 = ux1 + HL/EA"},
+        "valori": [
+            {"grandezza": "Rx nodo 1", "valore": -H, "unita": "kN"},
+            {"grandezza": "Ry nodo 1", "valore": P, "unita": "kN"},
+            {"grandezza": "Mz nodo 1 (reazione)", "valore": Mr, "unita": "kNm"},
+            {"grandezza": "ux nodo 1", "valore": ux1, "unita": "m"},
+            {"grandezza": "uy nodo 1", "valore": uy1, "unita": "m"},
+            {"grandezza": "rz nodo 1", "valore": rz1, "unita": "rad"},
+            {"grandezza": "|M| asta 1 x=0", "valore": Mr, "unita": "kNm"},
+            {"grandezza": "|M| asta 1 x=L", "valore": M, "unita": "kNm"},
+            {"grandezza": "uy nodo 2", "valore": uy1 + rz1 * L - P * L ** 3 / (3 * EI) + M * L ** 2 / (2 * EI), "unita": "m"},
+            {"grandezza": "rz nodo 2", "valore": rz1 - P * L ** 2 / (2 * EI) + M * L / EI, "unita": "rad"},
+            {"grandezza": "ux nodo 2", "valore": ux1 + H * L / EA, "unita": "m"}]}
+    return m, atteso
+
+
 if __name__ == "__main__":
     for nome, f in (("C1_trave_appoggiata", c1), ("C2_mensola", c2), ("C3_portale_forza_orizzontale", c3),
                     ("C4_portale_carico_uniforme", c4), ("C5_telaio_due_piani", c5),
@@ -1406,7 +1444,7 @@ if __name__ == "__main__":
                     ("C33_portale_una_cerniera", c33),
                     ("C34_mensola_peso_momento", c34), ("C35_incastrata_cedimenti_rz_ux", c35),
                     ("C36_mensola_molle", c36), ("C37_inclinata_carichi_locali", c37),
-                    ("C38_incastro_pattino", c38)):
+                    ("C38_incastro_pattino", c38), ("C39_mensola_tre_molle", c39)):
         m, a = f()
         scrivi(nome + ".json", m)
         scrivi(nome + ".atteso.json", a)

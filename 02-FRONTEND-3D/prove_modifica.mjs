@@ -65,10 +65,10 @@ const prove = {
     assert.equal(tipoVincolo(caso('C36_mensola_molle').vincoli[0]), 'carrello (uy impedito), con molle');
     assert.equal(inclinazione({ x: 0, y: 0 }, { x: 0, y: 3 }), 90);
   },
-  'pannello (Lucia, 01/12): vincoli, inclinazioni e peso proprio di tutti i casi C1-C38'() {
+  'pannello (Lucia, 01/12): vincoli, inclinazioni e peso proprio di tutti i casi C1-C39'() {
     const dir = new URL('../06-TESTING/casi/', import.meta.url);
     const nomi = readdirSync(dir).filter((f) => /^C\d+_.*\.json$/.test(f) && !/\.(atteso|riferimento)\.json$/.test(f));
-    assert.equal(nomi.length, 38);
+    assert.equal(nomi.length, 39);   // C39 dal 02/12
     const tipi = new Set();
     for (const f of nomi) {
       const m = JSON.parse(readFileSync(new URL(f, dir))), n = new Map(m.nodi.map((x) => [x.id, x]));

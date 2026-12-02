@@ -1,0 +1,65 @@
+{
+  "caso": "Q",
+  "formule": {
+    "equilibrio": "Rx = −H; Ry = P; Mz = PL − M",
+    "molle": "ux1 = H/kx; uy1 = −P/ky; rz1 = −(PL − M)/kr",
+    "punta": "uy2 = uy1 + rz1·L − PL³/3EI + ML²/2EI; rz2 = rz1 − PL²/2EI + ML/EI; ux2 = ux1 + HL/EA"
+  },
+  "valori": [
+    {
+      "grandezza": "Rx nodo 1",
+      "valore": -20.0,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "Ry nodo 1",
+      "valore": 10.0,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "Mz nodo 1 (reazione)",
+      "valore": 25.0,
+      "unita": "kNm"
+    },
+    {
+      "grandezza": "ux nodo 1",
+      "valore": 0.002,
+      "unita": "m"
+    },
+    {
+      "grandezza": "uy nodo 1",
+      "valore": -0.0005,
+      "unita": "m"
+    },
+    {
+      "grandezza": "rz nodo 1",
+      "valore": -0.005,
+      "unita": "rad"
+    },
+    {
+      "grandezza": "|M| asta 1 x=0",
+      "valore": 25.0,
+      "unita": "kNm"
+    },
+    {
+      "grandezza": "|M| asta 1 x=L",
+      "valore": 5.0,
+      "unita": "kNm"
+    },
+    {
+      "grandezza": "uy nodo 2",
+      "valore": -0.019346679887847912,
+      "unita": "m"
+    },
+    {
+      "grandezza": "rz nodo 2",
+      "valore": -0.006709635505710182,
+      "unita": "rad"
+    },
+    {
+      "grandezza": "ux nodo 2",
+      "valore": 0.0020530968752488915,
+      "unita": "m"
+    }
+  ]
+}

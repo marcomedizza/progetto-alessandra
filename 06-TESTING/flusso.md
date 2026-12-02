@@ -252,6 +252,11 @@ Nessun errore nella console. Firefox non provato (non disponibile nell'ambiente 
 | 17 script | superati, nessuna regressione dopo i commit del giorno |
 | Controllo a vista (Mariana) | C38: 120 e 60 kNm, pari a qL²/3 e qL²/6 con q = 10 kN/m e L = 6 m; C37, caso A: 50 kNm al piede. Nessun difetto nuovo |
 
+| Scenario | 02/12 (Renata, Vittoria; `esegui_scenari.py`) |
+|---|---|
+| 17 script | superati; viste estese a C39 |
+| Controllo a vista di C39 (Irene, Mariana) | tre molle sul nodo 1 (zig-zag orizzontale e verticale, spirale): leggibili insieme; momento 25 kNm al piede e 5 kNm in punta, come la soluzione a mano. Difetto minore D34 |
+
 ## Difetti
 
 | N. | Data | Scenario | Descrizione | Gravità | Stato | Assegnata a |
@@ -288,4 +293,5 @@ Nessun errore nella console. Firefox non provato (non disponibile nell'ambiente 
 | D31 | 24/11 | C36 | Un vincolo con solo uy impedito (ux affidato a una molla) è disegnato come una cerniera; manca anche la freccia visibile della forza orizzontale in punta, coperta dal nodo | bassa | **chiuso 25/11**. La prima parte non era un difetto: il simbolo è un carrello, triangolo con linea di base, corretto per il solo uy impedito. La freccia restava nascosta nel cilindro dell'asta collineare; ora le frecce si disegnano sopra le aste | Irene |
 | D32 | 24/11 | C38 | Il pattino (ux e rz impediti, uy libero) non ha un simbolo proprio: appare come un carrello orizzontale con una barra | bassa | **chiuso 25/11**: piastra con due guide parallele alla direzione libera | Irene |
 | D33 | 29/11 | S38 | Il pannello dell'asta non mostrava il peso proprio del caso (C34) e scriveva «Nessuno» sotto una distorsione termica; il pannello del nodo non mostrava le molle (C36) | media (informazione mancante) | **chiuso 29/11**: peso proprio come q = γ·A, molle in sola lettura nelle unità dello schema | Lucia |
+| D34 | 02/12 | C39, C36 | La forza orizzontale in punta, collineare con l'asta, è disegnata sopra l'asta stessa: visibile solo ingrandendo. Su C39 l'etichetta «5» del momento copre in parte l'arco della coppia applicata | bassa | aperto: serve decidere dove spostare le frecce collineari con un'asta (per esempio oltre il nodo, dal lato libero) | Irene |
 | D13 | 30/10 | S17 | Nel disegno non si possono annullare l'ultimo nodo o l'ultima asta (solo «Elimina» dal pannello) | bassa | **chiuso 02/11**: pulsante «Annulla» e Ctrl+Z per ogni modifica (fino a 50) | Lucia |

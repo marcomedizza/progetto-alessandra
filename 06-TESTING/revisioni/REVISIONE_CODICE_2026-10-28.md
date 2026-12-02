@@ -511,3 +511,13 @@ Il lavoro del 26/11 era pronto ma non è stato inviato al remoto prima della sos
 | 125 | `02-FRONTEND-3D/proprieta.js` | Un vincolo con sole molle (C8, C22) era nominato «nessun vincolo rigido, con molle»; ora «solo molle». La prova su tutti i 38 casi controlla che nessun vincolo resti senza nome | bassa | **chiuso 01/12** |
 
 **Punti aperti**: 7, 8 e 9 restano aperti come descritto il 28/11; 108, 110, 112, 115 e 121 sono accettati. Il codice del giorno non ne peggiora nessuno.
+
+**Revisione del codice nuovo del 02/12** (Marisa)
+
+| # | File | Osservazione | Gravità | Esito |
+|---|---|---|---|---|
+| 126 | `06-TESTING/casi/genera_casi.py` | C39 ha il nodo 1 senza vincoli rigidi: la struttura è stabile solo grazie alle molle. Se una delle tre rigidezze fosse nulla il modello diventerebbe labile; il servizio lo rifiuterebbe come per S10. Valori attesi in forma chiusa, con equilibrio e spostamenti delle molle verificabili a mano | — | nessun intervento |
+| 127 | `02-FRONTEND-3D/prove_modifica.mjs` | La prova sul pannello controlla un numero fisso di casi (39): ogni caso nuovo la fa fallire finché non si aggiorna il numero. È voluto, perché obbliga a ricontrollare il pannello sul caso nuovo, come è successo oggi con C39 | — | nessun intervento |
+| 128 | `03-BACKEND/servizio/test_app.py` | `test_casi_c34_c38_dal_servizio` rinominata `test_casi_c34_c39_dal_servizio`, con 34 valori invece di 23 | — | nessun intervento |
+
+**Punti aperti**: 7, 8 e 9 restano come descritto il 28/11; il codice del giorno non tocca il solutore né il convertitore. D34 (leggibilità delle frecce collineari) è registrato in `flusso.md`.

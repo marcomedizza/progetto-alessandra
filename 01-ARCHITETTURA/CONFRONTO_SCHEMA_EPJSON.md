@@ -63,6 +63,19 @@ Campi letti il 01/12 dallo stesso dizionario (ramo `develop`):
 
 La frequenza «Annual» compare nel ramo `develop`. Non è verificato se esista nella versione rilasciata che si sceglierà (vedi «Da verificare»).
 
+## Aggiunta del 02/12: `Sizing:Zone`, `Sizing:System` (Benedetta)
+
+Campi contati il 02/12 nello stesso dizionario (ramo `develop`):
+
+| Oggetto | Campi | Gruppi di campi |
+|---|---|---|
+| `Sizing:Zone` | 39 | zona o elenco di zone; temperatura e umidità dell'aria immessa in raffrescamento e riscaldamento (metodo, valore o differenza); fattori di dimensionamento; metodi e portate d'aria di progetto, con minimi e massimi per area o frazione; aria esterna dedicata (DOAS) e suoi punti di regolazione; deumidificazione e umidificazione; metodo di dimensionamento della batteria di riscaldamento |
+| `Sizing:System` | 40 | circuito d'aria; carico su cui dimensionare; portata d'aria esterna; preriscaldamento e preraffreddamento; temperature e umidità di mandata centrali; 100 % aria esterna in raffrescamento e riscaldamento; metodi e portate di mandata (assolute, per area, per unità di potenza, frazioni dell'autodimensionamento); metodo per l'aria esterna; potenze di progetto e loro metodi; contemporaneità degli occupanti |
+
+**Corrispondenze**: nessuna. I due oggetti dimensionano gli impianti di climatizzazione (zone e circuiti d'aria). Lo schema descrive un telaio piano e non ha né zone né impianti. Servirebbero solo se il modello energetico separato (punto 2 della proposta) dovesse anche dimensionare gli impianti, e non solo calcolare il fabbisogno. In quel caso `SimulationControl` (28/11) andrebbe impostato con il dimensionamento attivo.
+
+Qui sono riportati solo i nomi e il numero dei campi, senza predefiniti e limiti: con circa 40 campi ciascuno, la descrizione completa si legge nel dizionario e non si copia nel repository.
+
 ## Corrispondenza con lo schema dati v1.2
 
 | Schema v1.2 | Unità | epJSON | Unità | Relazione |

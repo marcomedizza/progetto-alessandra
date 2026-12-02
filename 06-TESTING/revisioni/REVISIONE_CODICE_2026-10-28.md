@@ -516,7 +516,7 @@ Il lavoro del 26/11 era pronto ma non è stato inviato al remoto prima della sos
 
 | # | File | Osservazione | Gravità | Esito |
 |---|---|---|---|---|
-| 126 | `06-TESTING/casi/genera_casi.py` | C39 ha il nodo 1 senza vincoli rigidi: la struttura è stabile solo grazie alle molle. Se una delle tre rigidezze fosse nulla il modello diventerebbe labile; il servizio lo rifiuterebbe come per S10. Valori attesi in forma chiusa, con equilibrio e spostamenti delle molle verificabili a mano | — | nessun intervento |
+| 126 | `06-TESTING/casi/genera_casi.py` | C39 ha il nodo 1 senza vincoli rigidi: la struttura è stabile solo grazie alle molle. Verificato il 02/12: azzerando kx, ky o kr il servizio risponde 422, «matrice singolare: struttura labile o vincoli insufficienti». Valori attesi in forma chiusa, con equilibrio e spostamenti delle molle verificabili a mano | — | nessun intervento |
 | 127 | `02-FRONTEND-3D/prove_modifica.mjs` | La prova sul pannello controlla un numero fisso di casi (39): ogni caso nuovo la fa fallire finché non si aggiorna il numero. È voluto, perché obbliga a ricontrollare il pannello sul caso nuovo, come è successo oggi con C39 | — | nessun intervento |
 | 128 | `03-BACKEND/servizio/test_app.py` | `test_casi_c34_c38_dal_servizio` rinominata `test_casi_c34_c39_dal_servizio`, con 34 valori invece di 23 | — | nessun intervento |
 

@@ -482,7 +482,7 @@ def test_copertura_dei_casi():
     assert [f for f in copertura.attese_dallo_schema() if f not in copertura.ATTESE] == []
 
 
-def test_casi_c34_c38_dal_servizio():
+def test_casi_c34_c39_dal_servizio():
     # Natalia, 28/11: i valori a mano di C34-C38 (peso proprio e Mz, cedimenti rz e ux, molle, carichi locali
     # su asta inclinata, pattino) letti dalla risposta di /api/calcola, con le letture e le tolleranze di
     # verifica_casi.py
@@ -490,7 +490,7 @@ def test_casi_c34_c38_dal_servizio():
     import verifica_casi as vc
     import glob
     controllati = 0
-    for n in range(34, 39):
+    for n in range(34, 40):   # C39 (tre molle) dal 02/12
         (p,) = [q for q in glob.glob(os.path.join(servizio.RADICE, "06-TESTING", "casi", f"C{n}_*.json"))
                 if not q.endswith((".atteso.json", ".riferimento.json"))]
         with open(p, encoding="utf-8") as fh:
@@ -505,7 +505,7 @@ def test_casi_c34_c38_dal_servizio():
             calc = vc.LETTURE[f"C{n}"][v["grandezza"]](ris)
             assert abs(calc - v["valore"]) <= max(vc.TOLL_ASS, vc.TOLL_REL * abs(v["valore"])), (n, v, calc)
             controllati += 1
-    assert controllati == 23  # 4 + 5 + 6 + 4 + 4 valori a mano
+    assert controllati == 34  # 4 + 5 + 6 + 4 + 4 + 11 valori a mano
 
 
 def test_sovrapposizione_con_cedimenti():

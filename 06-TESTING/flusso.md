@@ -257,6 +257,11 @@ Nessun errore nella console. Firefox non provato (non disponibile nell'ambiente 
 | 17 script | superati; viste estese a C39 |
 | Controllo a vista di C39 (Irene, Mariana) | tre molle sul nodo 1 (zig-zag orizzontale e verticale, spirale): leggibili insieme; momento 25 kNm al piede e 5 kNm in punta, come la soluzione a mano. Difetto minore D34 |
 
+| Scenario | 03/12 (Renata, Vittoria; `esegui_scenari.py`) |
+|---|---|
+| 17 script | superati dopo la correzione delle frecce (D34), nessuna regressione |
+| Controllo a vista (Irene, Mariana) | C39 e C36: la forza orizzontale in punta è disegnata a destra del nodo, sul lato libero; C3: freccia in testa al portale invariata, perché dietro il nodo non c'è un'asta |
+
 ## Difetti
 
 | N. | Data | Scenario | Descrizione | Gravità | Stato | Assegnata a |

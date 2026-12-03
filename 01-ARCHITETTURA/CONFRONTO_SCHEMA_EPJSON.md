@@ -76,6 +76,19 @@ Campi contati il 02/12 nello stesso dizionario (ramo `develop`):
 
 Qui sono riportati solo i nomi e il numero dei campi, senza predefiniti e limiti: con circa 40 campi ciascuno, la descrizione completa si legge nel dizionario e non si copia nel repository.
 
+## Aggiunta del 03/12: `DesignSpecification:OutdoorAir`, `ZoneHVAC:IdealLoadsAirSystem` (Benedetta)
+
+Letti il 03/12 dallo stesso dizionario (ramo `develop`):
+
+| Oggetto | Campi | Contenuto principale | Predefiniti |
+|---|---|---|---|
+| `DesignSpecification:OutdoorAir` | 8 | metodo di calcolo dell'aria esterna (per persona, per area, per zona, ricambi orari, somma, massimo, qualità dell'aria, controllo proporzionale sull'occupazione); portata per persona [m³/s·persona], per area [m³/s·m²], per zona [m³/s], ricambi [1/h]; programmi orari | Flow/Person; 0,00944 m³/s per persona (9,44 l/s); gli altri valori 0 |
+| `ZoneHVAC:IdealLoadsAirSystem` | 32 | impianto ideale che fornisce alla zona esattamente l'energia richiesta: temperature e umidità di mandata limite; limiti di portata e potenza in riscaldamento e raffrescamento; controllo di deumidificazione e umidificazione; aria esterna (richiama l'oggetto precedente), ventilazione controllata dalla domanda, economizzatore, recupero di calore sensibile e latente; tipo di combustibile | mandata 50 °C in riscaldamento e 13 °C in raffrescamento; nessun limite; rapporto sensibile 0,7; recupero assente, efficienze 0,70 e 0,65 se attivato |
+
+**Corrispondenze**: nessuna con lo schema strutturale.
+
+**Uso possibile nel modello energetico separato**: `ZoneHVAC:IdealLoadsAirSystem` restituisce l'energia che un impianto ideale dovrebbe fornire alla zona, senza modellare l'impianto reale. Somiglia al fabbisogno di energia utile di un calcolo prestazionale. La somiglianza è concettuale: i metodi (dinamico orario contro quasi stazionario mensile) e le ipotesi di calcolo differiscono, e non è verificato che i risultati siano confrontabili con un calcolo secondo le norme italiane. Per una prima stima del fabbisogno basterebbero quindi zone, superfici, stratigrafie, `RunPeriod`, `Timestep` e questo oggetto con `DesignSpecification:OutdoorAir` per la ventilazione, senza `Sizing:*`.
+
 ## Corrispondenza con lo schema dati v1.2
 
 | Schema v1.2 | Unità | epJSON | Unità | Relazione |

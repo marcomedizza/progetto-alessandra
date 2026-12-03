@@ -7,6 +7,18 @@ const COL = {
   carico: 0xb23a2a, deformata: 0x2f5fa7, griglia: 0xd5d9df,
 };
 
+// D34 (Irene, 03/12): una forza nodale si disegna con la punta sul nodo e il corpo dal lato opposto alla direzione
+// della forza. Se da quel lato parte un'asta collineare (Fx in punta a una trave orizzontale), il corpo coincide
+// con l'asta e non si vede: la freccia si sposta allora sul lato libero, con la coda sul nodo e la stessa direzione.
+// Se entrambi i lati sono occupati (nodo interno a un'asta continua) resta come prima.
+// dx, dy: direzione della forza (unitaria); dirAste: direzioni unitarie dal nodo verso l'altro estremo di ogni asta.
+function frecciaDalNodo(dx, dy, dirAste) {
+  const COS = Math.cos(10 * Math.PI / 180);
+  const dietro = dirAste.some(([ux, uy]) => -(ux * dx + uy * dy) > COS);
+  const avanti = dirAste.some(([ux, uy]) => ux * dx + uy * dy > COS);
+  return dietro && !avanti;
+}
+
 export class Vista {
   constructor(contenitore, onSeleziona) {
     this.box = contenitore;
@@ -241,10 +253,17 @@ export class Vista {
 
   disegnaCarichi(modello, caso, nodi) {
     const S = this.S, Lf = S * 0.1;
+    // direzioni unitarie delle aste uscenti da ogni nodo (D34)
+    const dirAste = (id) => modello.aste.filter((a) => a.nodo_i === id || a.nodo_j === id).map((a) => {
+      const n0 = nodi.get(id), n1 = nodi.get(a.nodo_i === id ? a.nodo_j : a.nodo_i), L = Math.hypot(n1.x - n0.x, n1.y - n0.y) || 1;
+      return [(n1.x - n0.x) / L, (n1.y - n0.y) / L];
+    });
+    const forza = (p, d, aste) => this.gruppoModello.add(frecciaDalNodo(d.x, d.y, aste)
+      ? this.freccia(p.clone(), d, Lf) : this.freccia(p.clone().sub(d.clone().multiplyScalar(Lf)), d, Lf));
     for (const q of caso.carichi_nodali || []) {
-      const n = nodi.get(q.nodo), p = new THREE.Vector3(n.x, n.y, 0);
-      if (q.Fx) { const d = new THREE.Vector3(Math.sign(q.Fx), 0, 0); this.gruppoModello.add(this.freccia(p.clone().sub(d.clone().multiplyScalar(Lf)), d, Lf)); }
-      if (q.Fy) { const d = new THREE.Vector3(0, Math.sign(q.Fy), 0); this.gruppoModello.add(this.freccia(p.clone().sub(d.clone().multiplyScalar(Lf)), d, Lf)); }
+      const n = nodi.get(q.nodo), p = new THREE.Vector3(n.x, n.y, 0), aste = dirAste(q.nodo);
+      if (q.Fx) forza(p, new THREE.Vector3(Math.sign(q.Fx), 0, 0), aste);
+      if (q.Fy) forza(p, new THREE.Vector3(0, Math.sign(q.Fy), 0), aste);
       if (q.Mz) {
         const t = new THREE.Mesh(new THREE.TorusGeometry(S * 0.04, S * 0.004, 6, 24, Math.PI * 1.5),
           new THREE.MeshBasicMaterial({ color: COL.carico }));

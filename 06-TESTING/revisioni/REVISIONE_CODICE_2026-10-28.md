@@ -521,3 +521,13 @@ Il lavoro del 26/11 era pronto ma non è stato inviato al remoto prima della sos
 | 128 | `03-BACKEND/servizio/test_app.py` | `test_casi_c34_c38_dal_servizio` rinominata `test_casi_c34_c39_dal_servizio`, con 34 valori invece di 23 | — | nessun intervento |
 
 **Punti aperti**: 7, 8 e 9 restano come descritto il 28/11; il codice del giorno non tocca il solutore né il convertitore. D34 (leggibilità delle frecce collineari) è registrato in `flusso.md`.
+
+**Revisione del codice nuovo del 03/12** (Marisa)
+
+| # | File | Osservazione | Gravità | Esito |
+|---|---|---|---|---|
+| 129 | `02-FRONTEND-3D/vista.js` | `frecciaDalNodo` considera collineare un'asta entro 10°. Un'asta quasi collineare (per esempio 15°) lascia la freccia sovrapposta solo in parte, e resta leggibile. La funzione non usa three.js e viene estratta dal sorgente per le prove, come `massimoInterno` | — | nessun intervento |
+| 130 | `02-FRONTEND-3D/vista.js` | Le direzioni delle aste si ricalcolano per ogni carico nodale scorrendo tutte le aste: il costo è O(carichi × aste). Sul modello grande (4681 nodi, 9150 aste) i carichi nodali sono pochi, e lo scenario `modello_grande.js` non ha mostrato rallentamenti (17 su 17) | bassa | accettato |
+| 131 | `02-FRONTEND-3D/vista.js` | Con la freccia sul lato libero, la coda tocca il nodo e la punta è lontana: la convenzione cambia rispetto alle altre frecce, ma la direzione resta quella della forza | — | nessun intervento |
+
+**Punti aperti**: 7, 8 e 9 invariati, perché solutore e convertitore non sono cambiati. D34: resta aperta l'etichetta che tocca l'arco della coppia su C39.

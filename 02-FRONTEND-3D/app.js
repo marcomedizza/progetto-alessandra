@@ -169,7 +169,8 @@ async function avvio() {
     stato.servizio = true;
     const esempio = { nome: '__esempio', titolo: 'Esempio di riferimento (con combinazione SLU)' };
     $('#sel-caso').innerHTML = [...casi, esempio].map((c) => `<option value="${esc(c.nome)}">${esc(c.titolo)}</option>`).join('');
-    const pref = casi.find((c) => c.nome.startsWith('C4')) || casi[0];
+    // D36 (04/12): prefisso esatto «C4_»; con «C4» il primo nome in ordine era C40 (lo 0 precede il «_»)
+    const pref = casi.find((c) => c.nome.startsWith('C4_')) || casi[0];
     $('#sel-caso').value = pref.nome;
     caricaModello(await (await fetch(`/api/casi/${pref.nome}`)).json());
   } catch (e) {

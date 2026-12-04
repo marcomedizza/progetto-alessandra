@@ -89,6 +89,21 @@ Letti il 03/12 dallo stesso dizionario (ramo `develop`):
 
 **Uso possibile nel modello energetico separato**: `ZoneHVAC:IdealLoadsAirSystem` restituisce l'energia che un impianto ideale dovrebbe fornire alla zona, senza modellare l'impianto reale. Somiglia al fabbisogno di energia utile di un calcolo prestazionale. La somiglianza è concettuale: i metodi (dinamico orario contro quasi stazionario mensile) e le ipotesi di calcolo differiscono, e non è verificato che i risultati siano confrontabili con un calcolo secondo le norme italiane. Per una prima stima del fabbisogno basterebbero quindi zone, superfici, stratigrafie, `RunPeriod`, `Timestep` e questo oggetto con `DesignSpecification:OutdoorAir` per la ventilazione, senza `Sizing:*`.
 
+## Aggiunta del 04/12: `ZoneInfiltration:DesignFlowRate`, `People` (Benedetta)
+
+Letti il 04/12 dallo stesso dizionario (ramo `develop`). Insieme all'impianto ideale (03/12) sono i dati minimi di una zona per stimarne il fabbisogno: ricambi d'aria non controllati e apporti degli occupanti.
+
+| Oggetto | Campi | Contenuto principale | Predefiniti |
+|---|---|---|---|
+| `ZoneInfiltration:DesignFlowRate` | 13 | zona o spazio; programma orario; metodo (portata per zona, per area di pavimento, per superficie esterna, per superficie di parete esterna, ricambi orari) con i rispettivi valori [m³/s, m³/s·m², 1/h]; quattro coefficienti: costante, della differenza di temperatura, della velocità del vento e del suo quadrato; densità dell'aria di riferimento | Flow/Zone; coefficienti 1, 0, 0, 0 (portata costante); densità esterna |
+| `People` | 29 | zona o spazio; programma del numero di persone; metodo (persone, persone per m², m² per persona); frazione radiante; frazione sensibile; programma dell'attività; produzione di CO₂; opzioni di comfort (abbigliamento, velocità dell'aria, fino a 7 modelli fra cui Fanger e adattivo EN 15251) | frazione radiante 0,3; frazione sensibile calcolata; CO₂ 3,82·10⁻⁸ m³/s·W |
+
+**Corrispondenze**: nessuna con lo schema strutturale.
+
+**Note per il modello energetico separato**:
+- con i coefficienti predefiniti l'infiltrazione è una portata costante, modulata solo dal programma orario. I nomi dei coefficienti indicano una dipendenza da differenza di temperatura e vento. La formula esatta è nella documentazione di riferimento di EnergyPlus, che dalla rete dell'ambiente non è raggiungibile (bigladdersoftware.com e energyplus.net bloccati), e non è riportata qui;
+- per `People` servono almeno il numero di persone (o la densità) e il programma dell'attività. I campi di comfort servono solo se si vogliono gli indici di comfort, non per il fabbisogno.
+
 ## Corrispondenza con lo schema dati v1.2
 
 | Schema v1.2 | Unità | epJSON | Unità | Relazione |

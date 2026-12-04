@@ -531,3 +531,14 @@ Il lavoro del 26/11 era pronto ma non è stato inviato al remoto prima della sos
 | 131 | `02-FRONTEND-3D/vista.js` | Con la freccia sul lato libero, la coda tocca il nodo e la punta è lontana: la convenzione cambia rispetto alle altre frecce, ma la direzione resta quella della forza | — | nessun intervento |
 
 **Punti aperti**: 7, 8 e 9 invariati, perché solutore e convertitore non sono cambiati. D34: resta aperta l'etichetta che tocca l'arco della coppia su C39.
+
+**Revisione del codice nuovo del 04/12** (Marisa)
+
+| # | File | Osservazione | Gravità | Esito |
+|---|---|---|---|---|
+| 132 | `02-FRONTEND-3D/app.js` | D36: un confronto per prefisso («C4») ha smesso di funzionare all'arrivo di C40. Gli scenari l'hanno trovato nella stessa giornata. Vanno cercati altri confronti per prefisso fragili: in `02-FRONTEND-3D` non ce ne sono altri sui nomi dei casi (cercato `startsWith('C`) | media | **chiuso 04/12** |
+| 133 | `02-FRONTEND-3D/risultati.js` | Le coppie nodali sono ostacoli per le etichette solo nel caso visualizzato: in una combinazione `casoEffettivo` riporta i carichi nodali scalati, quindi le coppie ci sono anche lì (verificato su C34 SLU1) | — | nessun intervento |
+| 134 | `02-FRONTEND-3D/vista.js` | Il simbolo della sola rotazione impedita (quadrato pieno) non ha un simbolo «a terra»: è corretto, perché il nodo trasla liberamente. Un vincolo con rz e molle mostra quadrato e molle insieme | — | nessun intervento |
+| 135 | `06-TESTING/casi/copertura.py` | `funzioni` classifica un vincolo con la sola rz anche come «pattino» (la condizione è «rz senza incastro»). Non cambia il conteggio delle 32 funzioni, ma l'etichetta è imprecisa | bassa | aperto |
+
+**Punti aperti**: 7, 8 e 9 invariati (solutore e convertitore non toccati); 135 nuovo.

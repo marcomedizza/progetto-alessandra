@@ -96,7 +96,7 @@ Letti il 04/12 dallo stesso dizionario (ramo `develop`). Insieme all'impianto id
 | Oggetto | Campi | Contenuto principale | Predefiniti |
 |---|---|---|---|
 | `ZoneInfiltration:DesignFlowRate` | 13 | zona o spazio; programma orario; metodo (portata per zona, per area di pavimento, per superficie esterna, per superficie di parete esterna, ricambi orari) con i rispettivi valori [m³/s, m³/s·m², 1/h]; quattro coefficienti: costante, della differenza di temperatura, della velocità del vento e del suo quadrato; densità dell'aria di riferimento | Flow/Zone; coefficienti 1, 0, 0, 0 (portata costante); densità esterna |
-| `People` | 29 | zona o spazio; programma del numero di persone; metodo (persone, persone per m², m² per persona); frazione radiante; frazione sensibile; programma dell'attività; produzione di CO₂; opzioni di comfort (abbigliamento, velocità dell'aria, fino a 7 modelli fra cui Fanger e adattivo EN 15251) | frazione radiante 0,3; frazione sensibile calcolata; CO₂ 3,82·10⁻⁸ m³/s·W |
+| `People` | 29 | zona o spazio; programma del numero di persone; metodo (persone, persone per m², m² per persona); frazione radiante; frazione sensibile; programma dell'attività; produzione di CO₂; opzioni di comfort (abbigliamento, velocità dell’aria, fino a 7 modelli di comfort contemporanei, scelti fra 7 tipi, fra cui Fanger e adattivo EN 15251) | frazione radiante 0,3; frazione sensibile calcolata; CO₂ 3,82·10⁻⁸ m³/s·W |
 
 **Corrispondenze**: nessuna con lo schema strutturale.
 

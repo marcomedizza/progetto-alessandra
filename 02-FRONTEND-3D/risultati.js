@@ -17,7 +17,7 @@ function geometriaAsta(nodi, a) {
 export function disegnaRisultati(gruppo, modello, ris, opzioni, S, caso) {
   while (gruppo.children.length) { const o = gruppo.children.pop(); o.geometry?.dispose(); o.material?.dispose(); }
   if (!ris) return [];
-  const etichette = opzioni.diagramma ? disegnaDiagramma(gruppo, modello, ris, opzioni.diagramma, S) : [];
+  const etichette = opzioni.diagramma ? disegnaDiagramma(gruppo, modello, ris, opzioni.diagramma, S, caso) : [];
   if (opzioni.deformata) disegnaDeformata(gruppo, modello, ris, S, caso);
   return etichette;
 }
@@ -84,7 +84,7 @@ export function massimoInterno(x, M, V, im) {
   return migliore;
 }
 
-function disegnaDiagramma(gruppo, modello, ris, comp, S) {
+function disegnaDiagramma(gruppo, modello, ris, comp, S, caso) {
   let max = 1e-12;
   for (const s of ris.sollecitazioni) for (const v of s[comp]) max = Math.max(max, Math.abs(v));
   // diagramma nullo (D18, Mariana): sotto 10⁻⁶ kN o kNm i valori sono solo residui di arrotondamento
@@ -144,7 +144,11 @@ function disegnaDiagramma(gruppo, modello, ris, comp, S) {
   // D23: un'etichetta che cade su una già posta scorre lungo la propria asta, al più 4 passi; la larghezza
   // e l'altezza sono stimate in proporzione al modello (l'etichetta è larga circa 4 caratteri)
   const W = S * 0.09, H = S * 0.04, posate = [];
-  const urta = (e) => posate.some((p) => Math.abs(p.x - e.x) < W && Math.abs(p.y - e.y) < H);
+  // D34 (Irene, 04/12): anche l'arco di una coppia nodale (raggio S·0,04 in vista.js) è un ostacolo; il suo
+  // ingombro verticale (±0,044·S) più mezza etichetta supera H, quindi ha una tolleranza propria in y
+  const coppie = (caso?.carichi_nodali || []).filter((q) => q.Mz).map((q) => nodi.get(q.nodo)).filter(Boolean);
+  const urta = (e) => posate.some((p) => Math.abs(p.x - e.x) < W && Math.abs(p.y - e.y) < H)
+    || coppie.some((n) => Math.abs(n.x - e.x) < W && Math.abs(n.y - e.y) < S * 0.065);
   for (const e of etichette) {
     for (let k = 0; k < 4 && urta(e); k++) { e.x += e.dx * S * 0.04; e.y += e.dy * S * 0.04; }
     posate.push(e);

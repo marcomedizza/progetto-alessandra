@@ -10,7 +10,7 @@
 - Marisa: revisione, punti 132–135;
 - rapporti individuali del team.
 
-**D36**: è stato trovato dagli scenari automatici, che hanno fallito il giorno stesso in cui è comparso il difetto. Il codice era in rete da circa un'ora quando è stato corretto.
+**D36**: è stato trovato dagli scenari automatici, che hanno fallito il giorno stesso in cui è comparso il difetto. C40 è stato inviato alle 08:02 e la correzione alle 08:12: il difetto è rimasto nel repository remoto per 10 minuti.
 
 **Catena**: C1–C41 nei tre percorsi, 243 valori, 0 scostamenti; 44 prove del servizio, 16 dell'interfaccia, 17 scenari, 51 combinazioni sovrapposte.
 

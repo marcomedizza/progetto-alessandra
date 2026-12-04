@@ -1,0 +1,49 @@
+{
+  "caso": "Q",
+  "formule": {
+    "flessione": "come la trave doppiamente incastrata: R = qL/2; M estremi = qL²/12; M mezzeria = qL²/24",
+    "assiale": "N = H (trazione); Rx1 = −H; ux2 = HL/EA"
+  },
+  "valori": [
+    {
+      "grandezza": "Ry nodo 1",
+      "valore": 30.0,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "Ry nodo 2",
+      "valore": 30.0,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "Rx nodo 1",
+      "valore": -20.0,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "|Mz| nodo 1 (reazione)",
+      "valore": 30.0,
+      "unita": "kNm"
+    },
+    {
+      "grandezza": "|Mz| nodo 2 (reazione)",
+      "valore": 30.0,
+      "unita": "kNm"
+    },
+    {
+      "grandezza": "|M| asta 1 x=L/2",
+      "valore": 15.0,
+      "unita": "kNm"
+    },
+    {
+      "grandezza": "N asta 1 x=L/2",
+      "valore": 20.0,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "ux nodo 2",
+      "valore": 0.0001061937504977832,
+      "unita": "m"
+    }
+  ]
+}

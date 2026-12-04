@@ -1420,6 +1420,67 @@ def c39():
     return m, atteso
 
 
+def c40():
+    """Trave IPE 300, L = 6 m, incastrata in 1 e a pattino in 2 con ux libero (uy e rz impediti) (Valentina, Daniela).
+
+    Trasversalmente è una trave doppiamente incastrata; assialmente il nodo 2 scorre, quindi Fx in 2 tende l'asta.
+    """
+    L, q, H = 6.0, -10.0, 20.0
+    EA = E_ACC * IPE300["A"]
+    m = trave("C40", "Trave incastrata e a pattino con scorrimento assiale",
+              "Trave IPE 300, L = 6 m; nodo 1 incastrato, nodo 2 con uy e rz impediti e ux libero; carico uniforme "
+              "q = −10 kN/m e Fx = 20 kN nel nodo 2 (Valentina, Daniela).",
+              [{"id": 1, "x": 0, "y": 0}, {"id": 2, "x": L, "y": 0}],
+              [{"id": 1, "nodo_i": 1, "nodo_j": 2, "materiale": "S275", "sezione": "IPE300"}],
+              [{"nodo": 1, "ux": True, "uy": True, "rz": True}, {"nodo": 2, "uy": True, "rz": True}],
+              {"id": "Q", "nome": "Uniforme e forza assiale", "categoria": "Q",
+               "carichi_aste": [{"asta": 1, "tipo": "distribuito_uniforme", "direzione": "globale_y", "q": q}],
+               "carichi_nodali": [{"nodo": 2, "Fx": H}]}, 13)
+    m["progetto"]["data"] = "2026-12-04"
+    qa = abs(q)
+    atteso = {"caso": "Q", "formule": {
+        "flessione": "come la trave doppiamente incastrata: R = qL/2; M estremi = qL²/12; M mezzeria = qL²/24",
+        "assiale": "N = H (trazione); Rx1 = −H; ux2 = HL/EA"},
+        "valori": [
+            {"grandezza": "Ry nodo 1", "valore": qa * L / 2, "unita": "kN"},
+            {"grandezza": "Ry nodo 2", "valore": qa * L / 2, "unita": "kN"},
+            {"grandezza": "Rx nodo 1", "valore": -H, "unita": "kN"},
+            {"grandezza": "|Mz| nodo 1 (reazione)", "valore": qa * L ** 2 / 12, "unita": "kNm"},
+            {"grandezza": "|Mz| nodo 2 (reazione)", "valore": qa * L ** 2 / 12, "unita": "kNm"},
+            {"grandezza": "|M| asta 1 x=L/2", "valore": qa * L ** 2 / 24, "unita": "kNm"},
+            {"grandezza": "N asta 1 x=L/2", "valore": H, "unita": "kN"},
+            {"grandezza": "ux nodo 2", "valore": H * L / EA, "unita": "m"}]}
+    return m, atteso
+
+
+def c41():
+    """Mensola IPE 300, L = 3 m, incastrata in 1, con la sola rotazione impedita in 2 (Valentina, Daniela).
+
+    Mensola guidata: in punta non ruota ma si abbassa; il momento è antisimmetrico, PL/2 agli estremi e nullo a L/2.
+    """
+    L, P = 3.0, 10.0
+    EI = E_ACC * IPE300["I"]
+    m = trave("C41", "Mensola con la rotazione impedita in punta",
+              "Mensola IPE 300, L = 3 m; nodo 1 incastrato, nodo 2 con la sola rotazione impedita; in punta "
+              "P = 10 kN verso il basso (Valentina, Daniela).",
+              [{"id": 1, "x": 0, "y": 0}, {"id": 2, "x": L, "y": 0}],
+              [{"id": 1, "nodo_i": 1, "nodo_j": 2, "materiale": "S275", "sezione": "IPE300"}],
+              [{"nodo": 1, "ux": True, "uy": True, "rz": True}, {"nodo": 2, "rz": True}],
+              {"id": "Q", "nome": "Forza in punta", "categoria": "Q", "carichi_nodali": [{"nodo": 2, "Fy": -P}]}, 11)
+    m["progetto"]["data"] = "2026-12-04"
+    atteso = {"caso": "Q", "formule": {
+        "mensola guidata": "Ry1 = P; M1 = M2 = PL/2; M(L/2) = 0; uy2 = −PL³/12EI"},
+        "valori": [
+            {"grandezza": "Ry nodo 1", "valore": P, "unita": "kN"},
+            {"grandezza": "|Mz| nodo 1 (reazione)", "valore": P * L / 2, "unita": "kNm"},
+            {"grandezza": "|Mz| nodo 2 (reazione)", "valore": P * L / 2, "unita": "kNm"},
+            {"grandezza": "|M| asta 1 x=0", "valore": P * L / 2, "unita": "kNm"},
+            {"grandezza": "|M| asta 1 x=L", "valore": P * L / 2, "unita": "kNm"},
+            {"grandezza": "M asta 1 x=L/2", "valore": 0.0, "unita": "kNm"},
+            {"grandezza": "uy nodo 2", "valore": -P * L ** 3 / (12 * EI), "unita": "m"}]}
+    return m, atteso
+
+
 if __name__ == "__main__":
     for nome, f in (("C1_trave_appoggiata", c1), ("C2_mensola", c2), ("C3_portale_forza_orizzontale", c3),
                     ("C4_portale_carico_uniforme", c4), ("C5_telaio_due_piani", c5),
@@ -1444,7 +1505,8 @@ if __name__ == "__main__":
                     ("C33_portale_una_cerniera", c33),
                     ("C34_mensola_peso_momento", c34), ("C35_incastrata_cedimenti_rz_ux", c35),
                     ("C36_mensola_molle", c36), ("C37_inclinata_carichi_locali", c37),
-                    ("C38_incastro_pattino", c38), ("C39_mensola_tre_molle", c39)):
+                    ("C38_incastro_pattino", c38), ("C39_mensola_tre_molle", c39),
+                    ("C40_incastro_pattino_assiale", c40), ("C41_mensola_guidata", c41)):
         m, a = f()
         scrivi(nome + ".json", m)
         scrivi(nome + ".atteso.json", a)

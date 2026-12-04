@@ -368,11 +368,11 @@ Con C34–C38: 38 casi, 32 funzioni coperte su 32. La prova del servizio `test_c
 
 | Funzione | Casi |
 |---|---|
-| vincolo: incastro | C2, C3, C4, C5, C6, C13, C14, C16, C19, C20, C22, C23, C24, C27, C29, C30, C31, C32, C33, C34, C35, C37, C38 |
+| vincolo: incastro | C2, C3, C4, C5, C6, C13, C14, C16, C19, C20, C22, C23, C24, C27, C29, C30, C31, C32, C33, C34, C35, C37, C38, C40, C41 |
 | vincolo: cerniera | C1, C7, C8, C9, C10, C11, C12, C15, C17, C18, C21, C25, C26, C28 |
 | vincolo: carrello verticale | C1, C6, C7, C8, C10, C11, C12, C15, C16, C17, C18, C19, C20, C21, C26, C36 |
 | vincolo: carrello orizzontale | C9 |
-| vincolo: rotazione impedita senza incastro (pattino) | C38 |
+| vincolo: rotazione impedita senza incastro (pattino) | C38, C40, C41 |
 | molla kx | C36, C39 |
 | molla ky | C8, C9, C22, C39 |
 | molla kr | C36, C39 |
@@ -381,11 +381,11 @@ Con C34–C38: 38 casi, 32 funzioni coperte su 32. La prova del servizio `test_c
 | asta inclinata | C15, C17, C21, C37 |
 | deformabilità assiale trascurata | C3, C4, C24, C27, C29, C30, C31, C32, C33 |
 | peso proprio | C34 |
-| carico nodale Fx | C3, C5, C9, C24, C27, C28, C30, C32, C33, C36, C39 |
-| carico nodale Fy | C2, C36, C39 |
+| carico nodale Fx | C3, C5, C9, C24, C27, C28, C30, C32, C33, C36, C39, C40 |
+| carico nodale Fy | C2, C36, C39, C41 |
 | carico nodale Mz | C34, C39 |
 | carico d'asta uniforme globale_x | C28 |
-| carico d'asta uniforme globale_y | C1, C4, C5, C6, C8, C10, C24, C26, C27, C30, C31, C32, C38 |
+| carico d'asta uniforme globale_y | C1, C4, C5, C6, C8, C10, C24, C26, C27, C30, C31, C32, C38, C40 |
 | carico d'asta uniforme locale_y | C37 |
 | carico d'asta concentrato globale_x | C37 |
 | carico d'asta concentrato globale_y | C7, C10, C28, C30, C31, C32 |
@@ -401,7 +401,7 @@ Con C34–C38: 38 casi, 32 funzioni coperte su 32. La prova del servizio `test_c
 | ΔT a farfalla | C14, C18, C19, C23, C27, C31, C32 |
 | combinazione di casi | C10, C23, C24, C26, C27, C30, C31, C32, C34, C37 |
 
-39 casi; 32 funzioni coperte su 32.
+41 casi; 32 funzioni coperte su 32.
 
 ## C39, mensola su tre molle (Valentina, Daniela, 02/12)
 
@@ -415,6 +415,19 @@ Mensola IPE 300 di 3 m. Il piede non ha vincoli rigidi: poggia su tre molle, kx 
 - Momento: 25 kNm al piede e 5 kNm in punta.
 
 È il primo caso con tutte e tre le molle sullo stesso nodo e senza vincoli rigidi. I valori attesi sono 11; coincidono nei tre percorsi e nella prova di sovrapposizione (combinazione sintetica).
+
+## C40 e C41, vincoli mancanti (Valentina, Daniela, 04/12)
+
+Il 04/12 sono stati contati i tipi di vincolo rigido presenti nella suite. Mancavano due combinazioni consentite dallo schema: uy e rz impediti con ux libero, e la sola rz impedita.
+
+- **C40**, trave IPE 300 di 6 m, incastrata in 1, nel nodo 2 pattino con ux libero (uy e rz impediti); carico uniforme q = 10 kN/m verso il basso e Fx = 20 kN nel nodo 2.
+  - Flessione come la trave doppiamente incastrata: R = qL/2 = 30 kN; M agli estremi qL²/12 = 30 kNm; in mezzeria qL²/24 = 15 kNm.
+  - Il nodo 2 scorre in asse: N = 20 kN di trazione, Rx1 = −20 kN, ux2 = HL/EA = 0,106 mm.
+- **C41**, mensola IPE 300 di 3 m, incastrata in 1, con la sola rotazione impedita in punta (mensola guidata); P = 10 kN verso il basso.
+  - Ry1 = P = 10 kN; momento antisimmetrico, PL/2 = 15 kNm a entrambi gli estremi e nullo a L/2.
+  - uy2 = −PL³/12EI = −1,28 mm, un quarto della mensola libera (PL³/3EI).
+
+15 valori a mano in tutto, superati nei tre percorsi e nella prova di sovrapposizione.
 
 ## File
 

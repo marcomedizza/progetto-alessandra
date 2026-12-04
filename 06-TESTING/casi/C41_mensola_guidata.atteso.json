@@ -1,0 +1,43 @@
+{
+  "caso": "Q",
+  "formule": {
+    "mensola guidata": "Ry1 = P; M1 = M2 = PL/2; M(L/2) = 0; uy2 = −PL³/12EI"
+  },
+  "valori": [
+    {
+      "grandezza": "Ry nodo 1",
+      "valore": 10.0,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "|Mz| nodo 1 (reazione)",
+      "valore": 15.0,
+      "unita": "kNm"
+    },
+    {
+      "grandezza": "|Mz| nodo 2 (reazione)",
+      "valore": 15.0,
+      "unita": "kNm"
+    },
+    {
+      "grandezza": "|M| asta 1 x=0",
+      "valore": 15.0,
+      "unita": "kNm"
+    },
+    {
+      "grandezza": "|M| asta 1 x=L",
+      "valore": 15.0,
+      "unita": "kNm"
+    },
+    {
+      "grandezza": "M asta 1 x=L/2",
+      "valore": 0.0,
+      "unita": "kNm"
+    },
+    {
+      "grandezza": "uy nodo 2",
+      "valore": -0.0012822266292826369,
+      "unita": "m"
+    }
+  ]
+}

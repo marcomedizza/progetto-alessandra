@@ -1,6 +1,6 @@
-# Rapporto di confronto del solutore — 03/12/2026
+# Rapporto di confronto del solutore — 04/12/2026
 
-**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 02/12
+**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 03/12
 
 **Calcolo**: telaio2d v0.4 con il convertitore v0.5; schema v1.2.
 
@@ -49,9 +49,13 @@
 | C37 Mensola inclinata, carichi locali e orizzontali | 4 superati, 0 non superati | 0 | 0 |
 | C38 Trave incastrata e a pattino, carico uniforme | 4 superati, 0 non superati | 0 | 0 |
 | C39 Mensola su tre molle, senza vincoli rigidi | 11 superati, 0 non superati | 0 | 0 |
+| C40 Trave incastrata e a pattino con scorrimento assiale | 8 superati, 0 non superati | 0 | 0 |
+| C41 Mensola con la rotazione impedita in punta | 7 superati, 0 non superati | 0 | 0 |
 
-**Novità del 03/12**
-- Nessun caso nuovo: C1–C39 nei tre percorsi (228 valori attesi, 0 non superati). Tabella identica al 02/12.
-- Il commit del giorno sul codice tocca solo il disegno delle frecce (D34, `vista.js`): solutore, convertitore e servizio invariati.
+**Novità del 04/12**
+- Casi nuovi **C40** (pattino con ux libero) e **C41** (mensola guidata, sola rotazione impedita), Valentina e Daniela: 15 valori a mano superati, 0 scostamenti nei confronti completi.
+- C1–C41 nei tre percorsi: 243 valori attesi, 0 non superati. Le righe C1–C39 sono identiche al 03/12.
+- Prova di sovrapposizione: 51 combinazioni su 51.
+- Difetto D36 trovato dagli scenari: con C40 la pagina si apriva sul caso sbagliato; corretto.
 
-**Altre prove**: `test_app.py` 44 superate; `prove_modifica.mjs` 8 e `prove_risultati.mjs` 8 (4 nuove su D34); `esegui_scenari.py` 17 script su 17.
+**Altre prove**: `test_app.py` 44 superate (valori a mano C34–C41, 49 valori); `prove_modifica.mjs` 8 e `prove_risultati.mjs` 8; `esegui_scenari.py` 17 script su 17.

@@ -215,6 +215,11 @@ export class Vista {
         if (!v.uy) { l.rotation.z = -Math.PI / 2; l.position.set(n.x + d * 1.7, n.y, 0); }
         g.add(l);
       }
+    } else if (v.rz) {                             // D35 (Irene, 04/12): sola rotazione impedita (C41)
+      // quadrato pieno intorno al nodo: il nodo non ruota ma trasla in tutte le direzioni (nessun simbolo a terra)
+      const q = new THREE.Mesh(new THREE.PlaneGeometry(d * 1.3, d * 1.3), mat);
+      q.position.set(n.x, n.y, -0.001);
+      g.add(q);
     }
     // molle (D21, Irene, 10/11): zig-zag con tratto di terra per ky (sotto il nodo) e kx (a sinistra);
     // per kr una spirale, il simbolo consueto della molla rotazionale

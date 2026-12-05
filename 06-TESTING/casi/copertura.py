@@ -9,9 +9,16 @@ Uso:  python3 06-TESTING/casi/copertura.py            stampa la tabella in Markd
 import glob
 import json
 import math
+import itertools
 import os
 
 QUI = os.path.dirname(os.path.abspath(__file__))
+
+# Nome di ogni combinazione di vincoli rigidi (punto 135, 05/12): una voce per ciascuna delle 7 combinazioni
+# non vuote di ux, uy, rz; il vincolo senza componenti rigide (solo molle) è a parte
+NOMI_VINCOLO = {"uxuyrz": "incastro", "uxuy": "cerniera", "uy": "carrello verticale", "ux": "carrello orizzontale",
+                "uxrz": "pattino (uy libero)", "uyrz": "pattino (ux libero)", "rz": "sola rotazione impedita",
+                "": "solo molle"}
 
 
 def funzioni(m):
@@ -21,10 +28,7 @@ def funzioni(m):
     f.add(f"schema {m.get('schema_version', '1.0')}")
     for v in m.get("vincoli", []):
         tipo = "".join(k for k in ("ux", "uy", "rz") if v.get(k))
-        f.add({"uxuyrz": "vincolo: incastro", "uxuy": "vincolo: cerniera", "uy": "vincolo: carrello verticale",
-               "ux": "vincolo: carrello orizzontale"}.get(tipo, f"vincolo: {tipo or 'solo molle'}"))
-        if "rz" in tipo and tipo != "uxuyrz":
-            f.add("vincolo: rotazione impedita senza incastro (pattino)")
+        f.add(f"vincolo: {NOMI_VINCOLO[tipo]}")
         for k in ("kx", "ky", "kr"):
             if (v.get("molle") or {}).get(k):
                 f.add(f"molla {k}")
@@ -74,7 +78,8 @@ def funzioni(m):
 
 # funzioni che lo schema consente e che ci si aspetta di trovare nella suite
 ATTESE = ["vincolo: incastro", "vincolo: cerniera", "vincolo: carrello verticale", "vincolo: carrello orizzontale",
-          "vincolo: rotazione impedita senza incastro (pattino)", "molla kx", "molla ky", "molla kr",
+          "vincolo: pattino (uy libero)", "vincolo: pattino (ux libero)", "vincolo: sola rotazione impedita",
+          "molla kx", "molla ky", "molla kr",
           "asta incernierata a un estremo", "asta incernierata ai due estremi", "asta inclinata",
           "deformabilità assiale trascurata", "peso proprio", "carico nodale Fx", "carico nodale Fy", "carico nodale Mz"] + [
           f"carico d'asta {t} {d}" for t in ("uniforme", "concentrato", "trapezio")
@@ -100,6 +105,11 @@ def attese_dallo_schema():
     out += [f"molla {k}" for k in sc["properties"]["vincoli"]["items"]["properties"]["molle"]["properties"]]
     if "peso_proprio" in caso:
         out.append("peso proprio")
+    # punto 135 (05/12): ogni combinazione non vuota delle componenti rigide del vincolo previste dallo schema
+    rigide = [k for k in sc["properties"]["vincoli"]["items"]["properties"] if k in ("ux", "uy", "rz")]
+    for n in range(1, len(rigide) + 1):
+        for c in itertools.combinations(rigide, n):
+            out.append(f"vincolo: {NOMI_VINCOLO[''.join(c)]}")
     return out
 
 

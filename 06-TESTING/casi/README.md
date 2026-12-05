@@ -372,7 +372,9 @@ Con C34–C38: 38 casi, 32 funzioni coperte su 32. La prova del servizio `test_c
 | vincolo: cerniera | C1, C7, C8, C9, C10, C11, C12, C15, C17, C18, C21, C25, C26, C28 |
 | vincolo: carrello verticale | C1, C6, C7, C8, C10, C11, C12, C15, C16, C17, C18, C19, C20, C21, C26, C36 |
 | vincolo: carrello orizzontale | C9 |
-| vincolo: rotazione impedita senza incastro (pattino) | C38, C40, C41 |
+| vincolo: pattino (uy libero) | C38 |
+| vincolo: pattino (ux libero) | C40 |
+| vincolo: sola rotazione impedita | C41 |
 | molla kx | C36, C39 |
 | molla ky | C8, C9, C22, C39 |
 | molla kr | C36, C39 |
@@ -401,7 +403,7 @@ Con C34–C38: 38 casi, 32 funzioni coperte su 32. La prova del servizio `test_c
 | ΔT a farfalla | C14, C18, C19, C23, C27, C31, C32 |
 | combinazione di casi | C10, C23, C24, C26, C27, C30, C31, C32, C34, C37 |
 
-41 casi; 32 funzioni coperte su 32.
+41 casi; 34 funzioni coperte su 34.
 
 ## C39, mensola su tre molle (Valentina, Daniela, 02/12)
 
@@ -428,6 +430,8 @@ Il 04/12 sono stati contati i tipi di vincolo rigido presenti nella suite. Manca
   - uy2 = −PL³/12EI = −1,28 mm, un quarto della mensola libera (PL³/3EI).
 
 15 valori a mano in tutto, superati nei tre percorsi e nella prova di sovrapposizione.
+
+**Punto 135 (05/12)**: `copertura.py` classificava ogni vincolo con rz senza incastro come «pattino», anche quello con la sola rotazione impedita. Ora ognuna delle 7 combinazioni non vuote di ux, uy, rz ha il suo nome ed è una funzione da coprire, ricavata dallo schema in `attese_dallo_schema()`. Le funzioni passano da 32 a 34: il vecchio «pattino» è sostituito da «pattino (uy libero)», «pattino (ux libero)» e «sola rotazione impedita». Tutte e tre sono coperte (C38, C40, C41). Prova negativa: togliendo una delle voci nuove dall'elenco, il confronto con lo schema la segnala.
 
 ## File
 

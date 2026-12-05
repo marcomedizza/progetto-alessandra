@@ -267,6 +267,11 @@ Nessun errore nella console. Firefox non provato (non disponibile nell'ambiente 
 | 17 script | superati dopo D36. La prima esecuzione dopo l'aggiunta di C40 e C41 dava 16 su 17: lo scenario generale falliva perché la pagina si apriva su C40 (D36) |
 | Controllo a vista (Irene, Mariana) | C39: l'etichetta «5» non tocca più l'arco (D34 chiuso); C34 SLU1: 10,6 e 15 kNm; C40: 30 kNm agli incastri, forza assiale sul lato libero, pattino con guide orizzontali; C41: 15 kNm antisimmetrici, tangente orizzontale in punta, simbolo nuovo (D35) |
 
+| Scenario | 05/12 (Renata, Vittoria; `esegui_scenari.py`) |
+|---|---|
+| 17 script | superati, nessuna regressione |
+| S38 esteso | C40, nodo 2: «pattino (ux libero)»; C41, nodo 2: «sola rotazione impedita» (dicitura uniformata con `copertura.py`) |
+
 ## Difetti
 
 | N. | Data | Scenario | Descrizione | Gravità | Stato | Assegnata a |

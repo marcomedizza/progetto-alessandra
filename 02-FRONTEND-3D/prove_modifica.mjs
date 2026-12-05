@@ -84,7 +84,7 @@ const prove = {
       }
     }
     // tutti i tipi di vincolo della suite hanno un nome nel pannello
-    assert.deepEqual([...tipi].sort(), ['carrello (ux impedito)', 'carrello (uy impedito)', 'cerniera', 'incastro', 'pattino (ux libero)', 'pattino (uy libero)', 'solo molle', 'solo rotazione impedita']);
+    assert.deepEqual([...tipi].sort(), ['carrello (ux impedito)', 'carrello (uy impedito)', 'cerniera', 'incastro', 'pattino (ux libero)', 'pattino (uy libero)', 'sola rotazione impedita', 'solo molle']);
   },
 };
 

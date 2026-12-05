@@ -104,6 +104,21 @@ Letti il 04/12 dallo stesso dizionario (ramo `develop`). Insieme all'impianto id
 - con i coefficienti predefiniti l'infiltrazione è una portata costante, modulata solo dal programma orario. I nomi dei coefficienti indicano una dipendenza da differenza di temperatura e vento. La formula esatta è nella documentazione di riferimento di EnergyPlus, che dalla rete dell'ambiente non è raggiungibile (bigladdersoftware.com e energyplus.net bloccati), e non è riportata qui;
 - per `People` servono almeno il numero di persone (o la densità) e il programma dell'attività. I campi di comfort servono solo se si vogliono gli indici di comfort, non per il fabbisogno.
 
+## Aggiunta del 05/12: `Material:AirGap`, `WindowMaterial:SimpleGlazingSystem` (Benedetta)
+
+Letti il 05/12 dallo stesso dizionario (ramo `develop`). Completano i materiali (`Material`, `Material:NoMass`, 23/11) per stratigrafie e serramenti:
+
+| Oggetto | Campi | Contenuto | Limiti |
+|---|---|---|---|
+| `Material:AirGap` | 2 | Name; Thermal Resistance [m²K/W] | R > 0 |
+| `WindowMaterial:SimpleGlazingSystem` | 4 | Name; U-Factor [W/m²K]; Solar Heat Gain Coefficient; Visible Transmittance | U > 0; i due coefficienti strettamente fra 0 e 1 |
+
+**Corrispondenze**: nessuna con lo schema strutturale.
+
+**Note per il catalogo dei materiali comune** (punto 3 della proposta):
+- l'intercapedine d'aria in una parete opaca si descrive con la sola resistenza termica, non con conduttività e spessore. Il catalogo dovrebbe quindi ammettere materiali descritti solo con R, come già `Material:NoMass`;
+- il serramento semplificato chiede la trasmittanza U dell'intero sistema vetrato (il nome del campo lo dice: «entire glazing system»), il fattore solare e la trasmissione luminosa. Non è verificato se la U attesa comprenda il telaio o il solo vetro: la descrizione completa è nella documentazione di riferimento, non raggiungibile dalla rete dell'ambiente. Va chiarito prima di inserire nel catalogo i valori di trasmittanza di serramenti certificati.
+
 ## Corrispondenza con lo schema dati v1.2
 
 | Schema v1.2 | Unità | epJSON | Unità | Relazione |

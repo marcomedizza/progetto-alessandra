@@ -542,3 +542,13 @@ Il lavoro del 26/11 era pronto ma non è stato inviato al remoto prima della sos
 | 135 | `06-TESTING/casi/copertura.py` | `funzioni` classifica un vincolo con la sola rz anche come «pattino» (la condizione è «rz senza incastro»). Non cambia il conteggio delle 32 funzioni, ma l'etichetta è imprecisa | bassa | aperto |
 
 **Punti aperti**: 7, 8 e 9 invariati (solutore e convertitore non toccati); 135 nuovo.
+
+**Revisione del codice nuovo del 05/12** (Marisa)
+
+| # | File | Osservazione | Gravità | Esito |
+|---|---|---|---|---|
+| 135 | `06-TESTING/casi/copertura.py` | (dal 04/12) Il vincolo con la sola rz era contato anche come «pattino» | bassa | **chiuso 05/12**: una voce per ciascuna delle 7 combinazioni non vuote di ux, uy, rz, ricavate dallo schema; 34 funzioni su 34; prova negativa superata |
+| 136 | `06-TESTING/casi/copertura.py`, `02-FRONTEND-3D/proprieta.js` | I nomi dei vincoli sono scritti due volte, in Python e in JavaScript (vedi 121). Il 05/12 le due versioni differivano («solo» e «sola rotazione impedita»); ora coincidono, ma il problema di fondo resta | bassa | accettato; da rivedere se i nomi cambiano ancora |
+| 137 | `06-TESTING/scenari/s38_pannello_c34_c36.js` | Il nome del file non dice più cosa prova (ora C34, C36, C37, C38, C40, C41). Rinominarlo cambierebbe l'elenco in `esegui_scenari.py` e i riferimenti in `flusso.md` | — | nessun intervento |
+
+**Punti aperti**: 7, 8 e 9 invariati.

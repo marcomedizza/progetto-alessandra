@@ -515,6 +515,23 @@ def test_sovrapposizione_con_cedimenti():
     assert prova_sovrapposizione.main() == 0
 
 
+def test_nomi_dei_vincoli_uguali_nel_pannello():
+    # punto 136 (Lucia, Marisa, 06/12): i nomi dei vincoli sono scritti in copertura.py e in proprieta.js;
+    # la mappa JavaScript è letta dal sorgente e deve coincidere con quella Python (il vincolo vuoto a parte:
+    # il pannello distingue «solo molle» da «nessun vincolo rigido»)
+    import re
+    sys.path.insert(0, os.path.join(servizio.RADICE, "06-TESTING", "casi"))
+    import copertura
+    with open(os.path.join(servizio.RADICE, "02-FRONTEND-3D", "proprieta.js"), encoding="utf-8") as fh:
+        js = fh.read()
+    corpo = js[js.index("export function tipoVincolo"):]
+    corpo = corpo[corpo.index("{ uxuyrz"):corpo.index("}[k]")]
+    mappa = dict(re.findall(r"(\w+|''): '([^']*)'", corpo))
+    mappa = {("" if k == "''" else k): v for k, v in mappa.items()}
+    assert {k: v for k, v in mappa.items() if k} == {k: v for k, v in copertura.NOMI_VINCOLO.items() if k}
+    assert len(mappa) == 8
+
+
 def test_limite_nodi_accettato():
     # Natalia (08/11): esattamente MAX_NODI nodi è ancora ammesso, uno in più no (geometria di C20 ripetuta)
     m = modello("C20_gerber_trapezio")

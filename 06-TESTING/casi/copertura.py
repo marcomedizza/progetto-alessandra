@@ -15,8 +15,9 @@ import os
 QUI = os.path.dirname(os.path.abspath(__file__))
 
 # Nome di ogni combinazione di vincoli rigidi (punto 135, 05/12): una voce per ciascuna delle 7 combinazioni
-# non vuote di ux, uy, rz; il vincolo senza componenti rigide (solo molle) è a parte
-NOMI_VINCOLO = {"uxuyrz": "incastro", "uxuy": "cerniera", "uy": "carrello verticale", "ux": "carrello orizzontale",
+# non vuote di ux, uy, rz; il vincolo senza componenti rigide (solo molle) è a parte.
+# Punto 136 (06/12): gli stessi nomi di tipoVincolo in 02-FRONTEND-3D/proprieta.js; test_app.py li confronta.
+NOMI_VINCOLO = {"uxuyrz": "incastro", "uxuy": "cerniera", "uy": "carrello (uy impedito)", "ux": "carrello (ux impedito)",
                 "uxrz": "pattino (uy libero)", "uyrz": "pattino (ux libero)", "rz": "sola rotazione impedita",
                 "": "solo molle"}
 
@@ -77,7 +78,7 @@ def funzioni(m):
 
 
 # funzioni che lo schema consente e che ci si aspetta di trovare nella suite
-ATTESE = ["vincolo: incastro", "vincolo: cerniera", "vincolo: carrello verticale", "vincolo: carrello orizzontale",
+ATTESE = ["vincolo: incastro", "vincolo: cerniera", "vincolo: carrello (uy impedito)", "vincolo: carrello (ux impedito)",
           "vincolo: pattino (uy libero)", "vincolo: pattino (ux libero)", "vincolo: sola rotazione impedita",
           "molla kx", "molla ky", "molla kr",
           "asta incernierata a un estremo", "asta incernierata ai due estremi", "asta inclinata",

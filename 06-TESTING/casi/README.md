@@ -370,8 +370,8 @@ Con C34–C38: 38 casi, 32 funzioni coperte su 32. La prova del servizio `test_c
 |---|---|
 | vincolo: incastro | C2, C3, C4, C5, C6, C13, C14, C16, C19, C20, C22, C23, C24, C27, C29, C30, C31, C32, C33, C34, C35, C37, C38, C40, C41 |
 | vincolo: cerniera | C1, C7, C8, C9, C10, C11, C12, C15, C17, C18, C21, C25, C26, C28 |
-| vincolo: carrello verticale | C1, C6, C7, C8, C10, C11, C12, C15, C16, C17, C18, C19, C20, C21, C26, C36 |
-| vincolo: carrello orizzontale | C9 |
+| vincolo: carrello (uy impedito) | C1, C6, C7, C8, C10, C11, C12, C15, C16, C17, C18, C19, C20, C21, C26, C36 |
+| vincolo: carrello (ux impedito) | C9 |
 | vincolo: pattino (uy libero) | C38 |
 | vincolo: pattino (ux libero) | C40 |
 | vincolo: sola rotazione impedita | C41 |

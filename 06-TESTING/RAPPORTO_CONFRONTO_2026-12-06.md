@@ -1,6 +1,6 @@
-# Rapporto di confronto del solutore — 05/12/2026
+# Rapporto di confronto del solutore — 06/12/2026
 
-**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 04/12
+**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 05/12
 
 **Calcolo**: telaio2d v0.4 con il convertitore v0.5; schema v1.2.
 
@@ -51,9 +51,11 @@
 | C39 Mensola su tre molle, senza vincoli rigidi | 11 superati, 0 non superati | 0 | 0 |
 | C40 Trave incastrata e a pattino con scorrimento assiale | 8 superati, 0 non superati | 0 | 0 |
 | C41 Mensola con la rotazione impedita in punta | 7 superati, 0 non superati | 0 | 0 |
+| C42 Trave con incastro cedevole (cerniera e molla rotazionale) e carrello | 7 superati, 0 non superati | 0 | 0 |
 
-**Novità del 05/12**
-- Nessun caso nuovo: C1–C41 nei tre percorsi (243 valori attesi, 0 non superati). Tabella identica al 04/12.
-- Copertura: `copertura.py` distingue le 7 combinazioni di vincolo rigido ricavate dallo schema (punto 135). Le funzioni sono 34 su 34; prova di sovrapposizione 51 combinazioni su 51, funzioni 34 su 34.
+**Novità del 06/12**
+- Caso nuovo **C42**, incastro cedevole (cerniera e molla rotazionale; Valentina, Daniela): 7 valori a mano superati, 0 scostamenti nei confronti completi.
+- C1–C42 nei tre percorsi: 250 valori attesi, 0 non superati. Le righe C1–C41 sono identiche al 05/12.
+- Prova di sovrapposizione: 52 combinazioni su 52; copertura 34 su 34.
 
-**Altre prove**: `test_app.py` 44 superate; `prove_modifica.mjs` 8 e `prove_risultati.mjs` 8; `esegui_scenari.py` 17 script su 17 (S38 esteso a C40 e C41).
+**Altre prove**: `test_app.py` 45 superate (nuova: nomi dei vincoli uguali nel pannello, punto 136; valori a mano C34–C42, 56 valori); `prove_modifica.mjs` 8 e `prove_risultati.mjs` 8; `esegui_scenari.py` 17 script su 17.

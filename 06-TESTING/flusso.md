@@ -272,6 +272,11 @@ Nessun errore nella console. Firefox non provato (non disponibile nell'ambiente 
 | 17 script | superati, nessuna regressione |
 | S38 esteso | C40, nodo 2: «pattino (ux libero)»; C41, nodo 2: «sola rotazione impedita» (dicitura uniformata con `copertura.py`) |
 
+| Scenario | 06/12 (Renata, Vittoria; `esegui_scenari.py`) |
+|---|---|
+| 17 script | superati; viste estese a C42 |
+| Controllo a vista di C42 (Irene, Mariana) | cerniera con spirale della molla rotazionale al nodo 1; 22,5 kNm all'estremo cedevole e 34,5 kNm in campata (soluzione a mano 22,5 e 34,45) |
+
 ## Difetti
 
 | N. | Data | Scenario | Descrizione | Gravità | Stato | Assegnata a |

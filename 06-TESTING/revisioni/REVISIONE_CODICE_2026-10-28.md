@@ -552,3 +552,13 @@ Il lavoro del 26/11 era pronto ma non è stato inviato al remoto prima della sos
 | 137 | `06-TESTING/scenari/s38_pannello_c34_c36.js` | Il nome del file non dice più cosa prova (ora C34, C36, C37, C38, C40, C41). Rinominarlo cambierebbe l'elenco in `esegui_scenari.py` e i riferimenti in `flusso.md` | — | nessun intervento |
 
 **Punti aperti**: 7, 8 e 9 invariati.
+
+**Revisione del codice nuovo del 06/12** (Marisa)
+
+| # | File | Osservazione | Gravità | Esito |
+|---|---|---|---|---|
+| 136 | `06-TESTING/casi/copertura.py`, `02-FRONTEND-3D/proprieta.js` | (dal 05/12) Nomi dei vincoli scritti due volte | bassa | **chiuso 06/12**: nomi allineati («carrello (uy impedito)» al posto di «carrello verticale» anche in `copertura.py`); `test_nomi_dei_vincoli_uguali_nel_pannello` legge la mappa dal sorgente JavaScript e la confronta con quella Python. Prova negativa: cambiando un nome nel pannello la prova fallisce |
+| 138 | `03-BACKEND/servizio/test_app.py` | La prova legge `proprieta.js` con un'espressione regolare fra «{ uxuyrz» e «}[k]»: se la forma della mappa cambia, la prova fallisce con un errore di indice invece che con un messaggio chiaro. È accettabile, perché un fallimento obbliga comunque a guardare | bassa | accettato |
+| 139 | `06-TESTING/casi/genera_casi.py` | C42 sceglie kr = 3EI/L in modo che M1 = qL²/16 sia un valore tondo; i limiti kr → 0 e kr → ∞ sono annotati nel README ma non provati come casi | — | nessun intervento |
+
+**Punti aperti**: 7, 8 e 9 invariati.

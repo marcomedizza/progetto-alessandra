@@ -119,6 +119,21 @@ Letti il 05/12 dallo stesso dizionario (ramo `develop`). Completano i materiali 
 - l'intercapedine d'aria in una parete opaca si descrive con la sola resistenza termica, non con conduttività e spessore. Il catalogo dovrebbe quindi ammettere materiali descritti solo con R, come già `Material:NoMass`;
 - il serramento semplificato chiede la trasmittanza U dell'intero sistema vetrato (il nome del campo lo dice: «entire glazing system»), il fattore solare e la trasmissione luminosa. Non è verificato se la U attesa comprenda il telaio o il solo vetro: la descrizione completa è nella documentazione di riferimento, non raggiungibile dalla rete dell'ambiente. Va chiarito prima di inserire nel catalogo i valori di trasmittanza di serramenti certificati.
 
+## Aggiunta del 06/12: `FenestrationSurface:Detailed`, `WindowProperty:FrameAndDivider` (Benedetta)
+
+`Construction` era già nella tabella del 23/11. Letti il 06/12 dallo stesso dizionario (ramo `develop`):
+
+| Oggetto | Campi | Contenuto principale |
+|---|---|---|
+| `FenestrationSurface:Detailed` | 21 | sottosuperficie (finestra fissa o apribile, lucernario, porta, porta vetrata) appoggiata a una superficie d'involucro; stratigrafia; fattore di vista verso il terreno; nome del telaio; moltiplicatore; da 3 a 4 vertici con coordinate X, Y, Z [m] |
+| `WindowProperty:FrameAndDivider` | 26 | larghezza e sporgenze del telaio; conduttanza effettiva del telaio (senza i film d'aria, da calcolo bidimensionale); rapporto fra conduttanza del vetro al bordo e al centro; assorbimento ed emissività del telaio; tipo, larghezza, numero e conduttanza dei traversi; sguinci |
+
+**Risposta alla domanda del 05/12 sulla U del serramento semplificato**: per `WindowMaterial:SimpleGlazingSystem` il campo U-Factor va inserito «including film coefficients», cioè con le resistenze superficiali. Il telaio si descrive invece con `WindowProperty:FrameAndDivider`, collegato alla finestra in `FenestrationSurface:Detailed`; senza di esso la finestra «has no frame or divider». Dalla struttura degli oggetti si deduce che la U del vetro semplificato riguardi il solo sistema vetrato e che il telaio si aggiunga a parte. La documentazione di riferimento non è raggiungibile, quindi la deduzione non è verificata.
+
+Conseguenza pratica, da confermare prima di usarla: la trasmittanza certificata di un serramento intero (vetro più telaio, la Uw dei calcoli secondo EN ISO 10077) non andrebbe inserita come U-Factor del vetro semplificato insieme a un telaio separato, perché il telaio verrebbe contato due volte.
+
+**Corrispondenze con lo schema strutturale**: nessuna.
+
 ## Corrispondenza con lo schema dati v1.2
 
 | Schema v1.2 | Unità | epJSON | Unità | Relazione |

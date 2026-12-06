@@ -189,6 +189,9 @@ LETTURE = {
     "C41": {"Ry nodo 1": R(1, "Ry"), "|Mz| nodo 1 (reazione)": ABS(R(1, "Mz")), "|Mz| nodo 2 (reazione)": ABS(R(2, "Mz")),
             "|M| asta 1 x=0": ABS(S(1, "M", 0.0)), "|M| asta 1 x=L": ABS(S(1, "M", 3.0)), "M asta 1 x=L/2": S(1, "M", 1.5),
             "uy nodo 2": U(2, "uy")},
+    "C42": {"Ry nodo 1": R(1, "Ry"), "Ry nodo 2": R(2, "Ry"), "|Mz| nodo 1 (molla)": ABS(R(1, "Mz")),
+            "|M| asta 1 x=0": ABS(S(1, "M", 0.0)), "|M| asta 1 x=x0 (massimo in campata)": ABS(S(1, "M", 3.375)),
+            "|rz| nodo 1": ABS(U(1, "rz")), "|rz| nodo 2": ABS(U(2, "rz"))},
     "C7": {
         "Ry nodo 1": R(1, "Ry"), "Ry nodo 2": R(2, "Ry"), "M asta 1 x=2 (sotto il carico)": S(1, "M", 2.0),
         "rz nodo 1": U(1, "rz"), "rz nodo 2": U(2, "rz")},

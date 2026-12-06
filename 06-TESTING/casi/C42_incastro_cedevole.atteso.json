@@ -1,0 +1,46 @@
+{
+  "caso": "Q",
+  "formule": {
+    "congruenza": "qL³/24EI = M1·(L/3EI + 1/kr); con kr = 3EI/L: M1 = qL²/16",
+    "reazioni": "R1 = qL/2 + M1/L; R2 = qL/2 − M1/L",
+    "campata": "x0 = R1/q; Mmax = −M1 + R1·x0 − q·x0²/2",
+    "rotazioni": "rz1 = M1/kr; rz2 = qL³/24EI − M1·L/6EI (in valore assoluto)"
+  },
+  "valori": [
+    {
+      "grandezza": "Ry nodo 1",
+      "valore": 33.75,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "Ry nodo 2",
+      "valore": 26.25,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "|Mz| nodo 1 (molla)",
+      "valore": 22.500000000000004,
+      "unita": "kNm"
+    },
+    {
+      "grandezza": "|M| asta 1 x=0",
+      "valore": 22.500000000000004,
+      "unita": "kNm"
+    },
+    {
+      "grandezza": "|M| asta 1 x=x0 (massimo in campata)",
+      "valore": 34.453125,
+      "unita": "kNm"
+    },
+    {
+      "grandezza": "|rz| nodo 1",
+      "valore": 0.002564453258565274,
+      "unita": "rad"
+    },
+    {
+      "grandezza": "|rz| nodo 2",
+      "valore": 0.00384667988784791,
+      "unita": "rad"
+    }
+  ]
+}

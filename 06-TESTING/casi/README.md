@@ -369,15 +369,15 @@ Con C34–C38: 38 casi, 32 funzioni coperte su 32. La prova del servizio `test_c
 | Funzione | Casi |
 |---|---|
 | vincolo: incastro | C2, C3, C4, C5, C6, C13, C14, C16, C19, C20, C22, C23, C24, C27, C29, C30, C31, C32, C33, C34, C35, C37, C38, C40, C41 |
-| vincolo: cerniera | C1, C7, C8, C9, C10, C11, C12, C15, C17, C18, C21, C25, C26, C28 |
-| vincolo: carrello (uy impedito) | C1, C6, C7, C8, C10, C11, C12, C15, C16, C17, C18, C19, C20, C21, C26, C36 |
+| vincolo: cerniera | C1, C7, C8, C9, C10, C11, C12, C15, C17, C18, C21, C25, C26, C28, C42 |
+| vincolo: carrello (uy impedito) | C1, C6, C7, C8, C10, C11, C12, C15, C16, C17, C18, C19, C20, C21, C26, C36, C42 |
 | vincolo: carrello (ux impedito) | C9 |
 | vincolo: pattino (uy libero) | C38 |
 | vincolo: pattino (ux libero) | C40 |
 | vincolo: sola rotazione impedita | C41 |
 | molla kx | C36, C39 |
 | molla ky | C8, C9, C22, C39 |
-| molla kr | C36, C39 |
+| molla kr | C36, C39, C42 |
 | asta incernierata a un estremo | C6, C9, C16, C19, C20, C22, C25, C27, C28, C31, C32, C33 |
 | asta incernierata ai due estremi | C24, C29, C30, C31, C32 |
 | asta inclinata | C15, C17, C21, C37 |
@@ -387,7 +387,7 @@ Con C34–C38: 38 casi, 32 funzioni coperte su 32. La prova del servizio `test_c
 | carico nodale Fy | C2, C36, C39, C41 |
 | carico nodale Mz | C34, C39 |
 | carico d'asta uniforme globale_x | C28 |
-| carico d'asta uniforme globale_y | C1, C4, C5, C6, C8, C10, C24, C26, C27, C30, C31, C32, C38, C40 |
+| carico d'asta uniforme globale_y | C1, C4, C5, C6, C8, C10, C24, C26, C27, C30, C31, C32, C38, C40, C42 |
 | carico d'asta uniforme locale_y | C37 |
 | carico d'asta concentrato globale_x | C37 |
 | carico d'asta concentrato globale_y | C7, C10, C28, C30, C31, C32 |
@@ -403,7 +403,7 @@ Con C34–C38: 38 casi, 32 funzioni coperte su 32. La prova del servizio `test_c
 | ΔT a farfalla | C14, C18, C19, C23, C27, C31, C32 |
 | combinazione di casi | C10, C23, C24, C26, C27, C30, C31, C32, C34, C37 |
 
-41 casi; 34 funzioni coperte su 34.
+42 casi; 34 funzioni coperte su 34.
 
 ## C39, mensola su tre molle (Valentina, Daniela, 02/12)
 
@@ -432,6 +432,16 @@ Il 04/12 sono stati contati i tipi di vincolo rigido presenti nella suite. Manca
 15 valori a mano in tutto, superati nei tre percorsi e nella prova di sovrapposizione.
 
 **Punto 135 (05/12)**: `copertura.py` classificava ogni vincolo con rz senza incastro come «pattino», anche quello con la sola rotazione impedita. Ora ognuna delle 7 combinazioni non vuote di ux, uy, rz ha il suo nome ed è una funzione da coprire, ricavata dallo schema in `attese_dallo_schema()`. Le funzioni passano da 32 a 34: il vecchio «pattino» è sostituito da «pattino (uy libero)», «pattino (ux libero)» e «sola rotazione impedita». Tutte e tre sono coperte (C38, C40, C41). Prova negativa: togliendo una delle voci nuove dall'elenco, il confronto con lo schema la segnala.
+
+## C42, incastro cedevole (Valentina, Daniela, 06/12)
+
+Combinazione di vincolo rigido ed elastico sullo stesso nodo: cerniera (ux, uy impediti) con molla rotazionale. Trave IPE 300 di 6 m, nodo 1 con kr = 3EI/L = 8774 kNm/rad, nodo 2 a carrello; carico uniforme q = 10 kN/m.
+- Congruenza all'estremo 1: la rotazione della trave appoggiata qL³/24EI vale M1·(L/3EI + 1/kr). Con kr = 3EI/L il momento è metà di quello d'incastro perfetto: M1 = qL²/16 = 22,5 kNm.
+- Reazioni: R1 = qL/2 + M1/L = 33,75 kN; R2 = 26,25 kN.
+- Massimo in campata a x0 = R1/q = 3,375 m: Mmax = −M1 + R1·x0 − q·x0²/2 = 34,45 kNm.
+- Rotazioni: rz1 = M1/kr = 2,56 mrad; rz2 = qL³/24EI − M1·L/6EI = 3,85 mrad.
+
+I due limiti si ritrovano: con kr → 0 si torna alla trave appoggiata (M1 = 0, Mmax = qL²/8 = 45 kNm); con kr → ∞ alla trave incastrata e appoggiata (M1 = qL²/8 = 45 kNm). Valori attesi: 7, superati nei tre percorsi.
 
 ## File
 

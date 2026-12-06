@@ -1481,6 +1481,44 @@ def c41():
     return m, atteso
 
 
+def c42():
+    """Trave IPE 300, L = 6 m: cerniera con molla rotazionale kr = 3EI/L in 1 (incastro cedevole), carrello in 2.
+
+    Congruenza all'estremo 1: rotazione della trave appoggiata qL³/24EI = M1·(L/3EI + 1/kr). Con kr = 3EI/L il
+    momento è metà di quello d'incastro perfetto: M1 = qL²/16 (Valentina, Daniela).
+    """
+    L, q = 6.0, 10.0
+    EI = E_ACC * IPE300["I"]
+    kr = 3 * EI / L
+    m = trave("C42", "Trave con incastro cedevole (cerniera e molla rotazionale) e carrello",
+              "Trave IPE 300, L = 6 m; nodo 1 con ux e uy impediti e molla rotazionale kr = 3EI/L = 8774 kNm/rad, "
+              "nodo 2 con uy impedito; carico uniforme q = −10 kN/m (Valentina, Daniela).",
+              [{"id": 1, "x": 0, "y": 0}, {"id": 2, "x": L, "y": 0}],
+              [{"id": 1, "nodo_i": 1, "nodo_j": 2, "materiale": "S275", "sezione": "IPE300"}],
+              [{"nodo": 1, "ux": True, "uy": True, "molle": {"kr": kr}}, {"nodo": 2, "uy": True}],
+              {"id": "Q", "nome": "Uniforme", "categoria": "Q",
+               "carichi_aste": [{"asta": 1, "tipo": "distribuito_uniforme", "direzione": "globale_y", "q": -q}]}, 17)
+    m["progetto"]["data"] = "2026-12-06"
+    M1 = (q * L ** 3 / (24 * EI)) / (L / (3 * EI) + 1 / kr)
+    R1, R2 = q * L / 2 + M1 / L, q * L / 2 - M1 / L
+    x0 = R1 / q                                   # taglio nullo: momento massimo in campata
+    Mmax = -M1 + R1 * x0 - q * x0 ** 2 / 2
+    atteso = {"caso": "Q", "formule": {
+        "congruenza": "qL³/24EI = M1·(L/3EI + 1/kr); con kr = 3EI/L: M1 = qL²/16",
+        "reazioni": "R1 = qL/2 + M1/L; R2 = qL/2 − M1/L",
+        "campata": "x0 = R1/q; Mmax = −M1 + R1·x0 − q·x0²/2",
+        "rotazioni": "rz1 = M1/kr; rz2 = qL³/24EI − M1·L/6EI (in valore assoluto)"},
+        "valori": [
+            {"grandezza": "Ry nodo 1", "valore": R1, "unita": "kN"},
+            {"grandezza": "Ry nodo 2", "valore": R2, "unita": "kN"},
+            {"grandezza": "|Mz| nodo 1 (molla)", "valore": M1, "unita": "kNm"},
+            {"grandezza": "|M| asta 1 x=0", "valore": M1, "unita": "kNm"},
+            {"grandezza": "|M| asta 1 x=x0 (massimo in campata)", "valore": Mmax, "unita": "kNm"},
+            {"grandezza": "|rz| nodo 1", "valore": M1 / kr, "unita": "rad"},
+            {"grandezza": "|rz| nodo 2", "valore": q * L ** 3 / (24 * EI) - M1 * L / (6 * EI), "unita": "rad"}]}
+    return m, atteso
+
+
 if __name__ == "__main__":
     for nome, f in (("C1_trave_appoggiata", c1), ("C2_mensola", c2), ("C3_portale_forza_orizzontale", c3),
                     ("C4_portale_carico_uniforme", c4), ("C5_telaio_due_piani", c5),
@@ -1506,7 +1544,8 @@ if __name__ == "__main__":
                     ("C34_mensola_peso_momento", c34), ("C35_incastrata_cedimenti_rz_ux", c35),
                     ("C36_mensola_molle", c36), ("C37_inclinata_carichi_locali", c37),
                     ("C38_incastro_pattino", c38), ("C39_mensola_tre_molle", c39),
-                    ("C40_incastro_pattino_assiale", c40), ("C41_mensola_guidata", c41)):
+                    ("C40_incastro_pattino_assiale", c40), ("C41_mensola_guidata", c41),
+                    ("C42_incastro_cedevole", c42)):
         m, a = f()
         scrivi(nome + ".json", m)
         scrivi(nome + ".atteso.json", a)

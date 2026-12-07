@@ -562,3 +562,12 @@ Il lavoro del 26/11 era pronto ma non è stato inviato al remoto prima della sos
 | 139 | `06-TESTING/casi/genera_casi.py` | C42 sceglie kr = 3EI/L in modo che M1 = qL²/16 sia un valore tondo; i limiti kr → 0 e kr → ∞ sono annotati nel README ma non provati come casi | — | nessun intervento |
 
 **Punti aperti**: 7, 8 e 9 invariati.
+
+**Revisione del codice nuovo del 07/12** (Marisa)
+
+| # | File | Osservazione | Gravità | Esito |
+|---|---|---|---|---|
+| 140 | `03-BACKEND/servizio/app.py` | Avviso per una molla su una componente già impedita: il solutore la ignora, il vincolo rigido prevale, e i risultati coincidono (verificato su C1 con ky = 1000 kN/m al carrello). È un avviso e non un rifiuto, coerente con gli altri avvisi del punto 76 in attesa della decisione di Marco | — | nessun intervento |
+| 141 | `01-ARCHITETTURA/CONFRONTO_SCHEMA_EPJSON.md` | Il 06/12 era stata scritta come deduzione una cosa che la documentazione smentisce (la U del vetro semplificato può comprendere il telaio). La deduzione era dichiarata non verificata; il 07/12 è stata corretta appena trovata la fonte. Le deduzioni devono continuare a essere scritte come tali | — | corretto |
+
+**Punti aperti**: 7, 8 e 9 invariati.

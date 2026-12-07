@@ -409,6 +409,16 @@ def test_avvisi_di_plausibilita():
         n["x"] *= 1e4
     v = client.post("/api/valida", json=m).json()
     assert v["valido"] and "coordinate" in v["avvisi"][0]
+    # 07/12: molla su una componente già impedita: avviso, risultati identici a quelli senza molla
+    m = modello("C1_trave_appoggiata")
+    senza = client.post("/api/calcola", json=m).json()["risultati"][0]["reazioni"]
+    m["vincoli"][1]["molle"] = {"ky": 1000.0}
+    r = client.post("/api/calcola", json=m).json()
+    assert r["avvisi"] == ["nodo 3: molla ky su una componente già impedita, senza effetto"]
+    assert r["risultati"][0]["reazioni"] == senza
+    # le molle di C36, C39 e C42 sono su componenti libere: nessun avviso
+    for nome in ("C36_mensola_molle", "C39_mensola_tre_molle", "C42_incastro_cedevole"):
+        assert "avvisi" not in client.post("/api/calcola", json=modello(nome)).json(), nome
 
 
 def test_c27_termica_su_travi_isostatiche():

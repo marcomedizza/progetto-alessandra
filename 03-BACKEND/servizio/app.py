@@ -115,6 +115,12 @@ def avvisi_plausibilita(modello):
         valori += [abs(q.get(k, 0)) for q in c.get("carichi_aste", []) for k in ("q", "P", "q_i", "q_j")]
         if valori and max(valori) > SOGLIA_CARICO:
             av.append(f"caso {c['id']}: carico di {max(valori):.3g} oltre {SOGLIA_CARICO:g} (kN, kN/m o kNm): unità sbagliate?")
+    # 07/12 (Natalia, Valentina): una molla sulla stessa componente già impedita non ha effetto, il vincolo rigido
+    # prevale; il calcolo è corretto, ma una molla ininfluente è di solito un errore di inserimento
+    for v in modello.get("vincoli", []):
+        doppie = [k for k, c in (("kx", "ux"), ("ky", "uy"), ("kr", "rz")) if (v.get("molle") or {}).get(k) and v.get(c)]
+        if doppie:
+            av.append(f"nodo {v.get('nodo')}: molla {', '.join(doppie)} su una componente già impedita, senza effetto")
     return av
 
 

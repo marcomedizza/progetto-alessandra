@@ -1,6 +1,6 @@
-# Rapporto di confronto del solutore — 06/12/2026
+# Rapporto di confronto del solutore — 07/12/2026
 
-**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 05/12
+**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 06/12
 
 **Calcolo**: telaio2d v0.4 con il convertitore v0.5; schema v1.2.
 
@@ -53,9 +53,8 @@
 | C41 Mensola con la rotazione impedita in punta | 7 superati, 0 non superati | 0 | 0 |
 | C42 Trave con incastro cedevole (cerniera e molla rotazionale) e carrello | 7 superati, 0 non superati | 0 | 0 |
 
-**Novità del 06/12**
-- Caso nuovo **C42**, incastro cedevole (cerniera e molla rotazionale; Valentina, Daniela): 7 valori a mano superati, 0 scostamenti nei confronti completi.
-- C1–C42 nei tre percorsi: 250 valori attesi, 0 non superati. Le righe C1–C41 sono identiche al 05/12.
-- Prova di sovrapposizione: 52 combinazioni su 52; copertura 34 su 34.
+**Novità del 07/12**
+- Nessun caso nuovo: C1–C42 nei tre percorsi (250 valori attesi, 0 non superati). Tabella identica al 06/12.
+- Servizio: avviso nuovo per una molla su una componente già impedita (nessun effetto sul calcolo). Nessuno dei 42 casi lo riceve; i risultati con e senza la molla coincidono.
 
-**Altre prove**: `test_app.py` 45 superate (nuova: nomi dei vincoli uguali nel pannello, punto 136; valori a mano C34–C42, 56 valori); `prove_modifica.mjs` 8 e `prove_risultati.mjs` 8; `esegui_scenari.py` 17 script su 17.
+**Altre prove**: `test_app.py` 45 superate (la prova degli avvisi copre il caso nuovo); `prove_modifica.mjs` 8 e `prove_risultati.mjs` 8; `esegui_scenari.py` 17 script su 17; sovrapposizione 52 su 52.

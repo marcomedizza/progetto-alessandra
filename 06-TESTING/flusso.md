@@ -277,6 +277,10 @@ Nessun errore nella console. Firefox non provato (non disponibile nell'ambiente 
 | 17 script | superati; viste estese a C42 |
 | Controllo a vista di C42 (Irene, Mariana) | cerniera con spirale della molla rotazionale al nodo 1; 22,5 kNm all'estremo cedevole e 34,5 kNm in campata (soluzione a mano 22,5 e 34,45) |
 
+| Scenario | 07/12 (Renata, Vittoria; `esegui_scenari.py`) |
+|---|---|
+| 17 script | superati dopo l'avviso nuovo del servizio sulle molle ininfluenti; nessuna regressione |
+
 ## Difetti
 
 | N. | Data | Scenario | Descrizione | Gravità | Stato | Assegnata a |

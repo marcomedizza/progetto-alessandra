@@ -101,7 +101,7 @@ Letti il 04/12 dallo stesso dizionario (ramo `develop`). Insieme all'impianto id
 **Corrispondenze**: nessuna con lo schema strutturale.
 
 **Note per il modello energetico separato**:
-- con i coefficienti predefiniti l'infiltrazione è una portata costante, modulata solo dal programma orario. I nomi dei coefficienti indicano una dipendenza da differenza di temperatura e vento. La formula esatta è nella documentazione di riferimento di EnergyPlus, che dalla rete dell'ambiente non è raggiungibile (bigladdersoftware.com e energyplus.net bloccati), e non è riportata qui;
+- formula, letta il 07/12 dai sorgenti della documentazione (`group-airflow.tex`, ramo `develop`): portata = I_design · F_programma · [A + B·|T_zona − T_est| + C·v_vento + D·v_vento²]. Con i coefficienti predefiniti 1, 0, 0, 0 la portata è costante, modulata solo dal programma orario. La documentazione riporta anche due insiemi storici di coefficienti: 0,606, 0,03636, 0,1177, 0 (BLAST) e 0, 0, 0,224, 0 (DOE-2). Avverte inoltre che la scelta dei valori è dibattuta e che andrebbe fatta un'analisi specifica. Temperatura esterna e velocità del vento sono quelle locali all'altezza del baricentro della zona; risultati negativi sono posti a zero.
 - per `People` servono almeno il numero di persone (o la densità) e il programma dell'attività. I campi di comfort servono solo se si vogliono gli indici di comfort, non per il fabbisogno.
 
 ## Aggiunta del 05/12: `Material:AirGap`, `WindowMaterial:SimpleGlazingSystem` (Benedetta)
@@ -163,6 +163,8 @@ Proposta, da decidere con Marco:
 1. nessun convertitore diretto schema → epJSON;
 2. se la parte energetica partirà, un modello d'edificio separato, con zone, superfici e stratigrafie, collegato al modello strutturale per nome di progetto e di materiale;
 3. le proprietà termiche dei materiali (Conductivity, Specific Heat) vanno in un catalogo dei materiali comune, non nello schema del telaio.
+
+**Fonte della documentazione (dal 07/12)**: energyplus.net e bigladdersoftware.com sono bloccati dalla rete dell'ambiente, ma i sorgenti LaTeX dei manuali sono nello stesso repository GitHub del dizionario (`doc/input-output-reference/src/...`) e si leggono da raw.githubusercontent.com. Servono per i significati dei campi e le formule, non sono copiati nel repository.
 
 **Da verificare** prima di un esportatore:
 - i nomi dei campi nello schema epJSON generato;

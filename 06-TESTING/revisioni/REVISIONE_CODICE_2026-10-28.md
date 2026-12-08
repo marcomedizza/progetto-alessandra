@@ -571,3 +571,13 @@ Il lavoro del 26/11 era pronto ma non è stato inviato al remoto prima della sos
 | 141 | `01-ARCHITETTURA/CONFRONTO_SCHEMA_EPJSON.md` | Il 06/12 era stata scritta come deduzione una cosa che la documentazione smentisce (la U del vetro semplificato può comprendere il telaio). La deduzione era dichiarata non verificata; il 07/12 è stata corretta appena trovata la fonte. Le deduzioni devono continuare a essere scritte come tali | — | corretto |
 
 **Punti aperti**: 7, 8 e 9 invariati.
+
+**Revisione del codice nuovo del 08/12** (Marisa)
+
+| # | File | Osservazione | Gravità | Esito |
+|---|---|---|---|---|
+| 142 | `06-TESTING/casi/copertura.py` | `carichi_per_orientamento` è informativo e non entra in `ATTESE`: le 10 combinazioni scoperte non fanno fallire nessuna prova. È voluto, perché non tutte meritano un caso (per esempio un trapezio in direzione locale su un'asta orizzontale equivale a uno globale_y), ma va rivisto quando le coperte saranno abbastanza | bassa | accettato |
+| 143 | `02-FRONTEND-3D/vista.js` | D37: le frecce parallele all'asta si spostano sul semipiano +y locale. Sulla colonna di C43 cadono dal lato opposto al diagramma del momento, che qui è disegnato sul lato −y; su altre aste potrebbero cadere dallo stesso lato del diagramma. Non è un errore, ma da guardare se capita | bassa | accettato |
+| 144 | `06-TESTING/casi/genera_casi.py` | C43 e C44 controllano i segni di reazioni, sforzo normale e spostamenti, non solo i valori assoluti: un errore di proiezione dei carichi su aste verticali o inclinate farebbe fallire la prova | — | nessun intervento |
+
+**Punti aperti**: 7, 8 e 9 invariati; 140 e 141 chiusi il 07/12.

@@ -1,6 +1,6 @@
-# Rapporto di confronto del solutore — 07/12/2026
+# Rapporto di confronto del solutore — 08/12/2026
 
-**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 06/12
+**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 07/12
 
 **Calcolo**: telaio2d v0.4 con il convertitore v0.5; schema v1.2.
 
@@ -52,9 +52,12 @@
 | C40 Trave incastrata e a pattino con scorrimento assiale | 8 superati, 0 non superati | 0 | 0 |
 | C41 Mensola con la rotazione impedita in punta | 7 superati, 0 non superati | 0 | 0 |
 | C42 Trave con incastro cedevole (cerniera e molla rotazionale) e carrello | 7 superati, 0 non superati | 0 | 0 |
+| C43 Colonna a mensola, carichi assiali, orizzontali e locali | 7 superati, 0 non superati | 0 | 0 |
+| C44 Falda inclinata, carichi verticali e orizzontali globali | 5 superati, 0 non superati | 0 | 0 |
 
-**Novità del 07/12**
-- Nessun caso nuovo: C1–C42 nei tre percorsi (250 valori attesi, 0 non superati). Tabella identica al 06/12.
-- Servizio: avviso nuovo per una molla su una componente già impedita (nessun effetto sul calcolo). Nessuno dei 42 casi lo riceve; i risultati con e senza la molla coincidono.
+**Novità del 08/12**
+- Casi nuovi **C43** (colonna a mensola: carichi assiali, orizzontali e locali) e **C44** (falda inclinata: carichi verticali e orizzontali globali), Valentina e Daniela: 12 valori a mano superati, segni compresi, 0 scostamenti nei confronti completi.
+- C1–C44 nei tre percorsi: 262 valori attesi, 0 non superati. Le righe C1–C42 sono identiche al 07/12.
+- `copertura.py`: carichi d'asta per tipo, direzione e orientamento coperti da 10 a 17 su 27 (informativo); funzioni dello schema 34 su 34. Sovrapposizione: 56 combinazioni su 56.
 
-**Altre prove**: `test_app.py` 45 superate (la prova degli avvisi copre il caso nuovo); `prove_modifica.mjs` 8 e `prove_risultati.mjs` 8; `esegui_scenari.py` 17 script su 17; sovrapposizione 52 su 52.
+**Altre prove**: `test_app.py` 45 superate (valori a mano C34–C44, 68 valori); `prove_modifica.mjs` 8 e `prove_risultati.mjs` 8; `esegui_scenari.py` 17 script su 17.

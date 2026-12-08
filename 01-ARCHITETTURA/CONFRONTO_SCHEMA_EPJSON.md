@@ -139,6 +139,19 @@ Conseguenze per il catalogo dei materiali:
 
 **Corrispondenze con lo schema strutturale**: nessuna.
 
+## Aggiunta del 08/12: `Daylighting:Controls`, `WindowShadingControl` (Benedetta)
+
+Letti l'08/12 dallo stesso dizionario (ramo `develop`):
+
+| Oggetto | Campi | Contenuto principale | Predefiniti |
+|---|---|---|---|
+| `Daylighting:Controls` | 43 | zona o spazio; metodo (SplitFlux o DElight); regolazione dell'illuminazione artificiale (continua, a gradini, continua con spegnimento) con potenza e flusso minimi; punto e direzione di vista per l'abbagliamento e indice massimo ammesso; fino a 10 punti di riferimento, ciascuno con la frazione di lampade comandate e l'illuminamento di progetto | SplitFlux; continua; potenza minima 0,3, flusso minimo 0,2; indice di abbagliamento 22; 500 lx per punto |
+| `WindowShadingControl` | 26 | zona; tipo di schermatura (tenda o veneziana interna, esterna o fra i vetri, schermo esterno, vetro commutabile); stratigrafia con schermatura; 24 logiche di comando (sempre, da programma, su radiazione solare, temperatura, carico di raffrescamento, abbagliamento, illuminamento di progetto, notte e giorno); fino a due soglie; comando delle lamelle; fino a 10 finestre comandate | comando non da programma; abbagliamento non attivo; lamelle a inclinazione fissa |
+
+**Corrispondenze**: nessuna con lo schema strutturale.
+
+**Note per il modello energetico separato**: per il fabbisogno invernale bastano gli oggetti già esaminati. `WindowShadingControl` conta per il fabbisogno estivo e per il controllo degli apporti solari: la logica `OnIfHighSolarOnWindow`, con una soglia di radiazione sulla finestra, è la più vicina alle schermature mobili considerate nei calcoli di prestazione energetica. Che le due modellazioni coincidano non è stato verificato. `Daylighting:Controls` serve solo se si vuole calcolare il consumo per illuminazione.
+
 ## Corrispondenza con lo schema dati v1.2
 
 | Schema v1.2 | Unità | epJSON | Unità | Relazione |

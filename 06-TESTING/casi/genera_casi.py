@@ -1519,6 +1519,95 @@ def c42():
     return m, atteso
 
 
+def c43():
+    """Colonna IPE 300 a mensola, da (0; 0) a (0; 4), incastrata al piede: carichi d'asta su un'asta verticale
+    (Valentina, Daniela, 08/12). Coprono tipo e direzione che prima comparivano solo su aste orizzontali o inclinate.
+
+    Asse locale x verso l'alto (0; 1), y locale = (−1; 0). Casi:
+    A uniforme globale_y −5 kN/m (assiale, verso il basso); B concentrata globale_x 10 kN a 2 m;
+    C uniforme locale_y 3 kN/m (verso −x); D concentrata globale_y −10 kN a 1 m (assiale).
+    """
+    L, qA, PB, aB, qC, PD, aD = 4.0, -5.0, 10.0, 2.0, 3.0, -10.0, 1.0
+    EI, EA = E_ACC * IPE300["I"], E_ACC * IPE300["A"]
+    m = trave("C43", "Colonna a mensola, carichi assiali, orizzontali e locali",
+              "Colonna IPE 300 da (0; 0) a (0; 4), incastrata al piede; casi: A uniforme verticale −5 kN/m (assiale); "
+              "B forza orizzontale 10 kN a 2 m; C uniforme normale all'asta 3 kN/m (locale_y, verso −x); D forza "
+              "verticale −10 kN a 1 m (assiale); combinazione A + B + C + D (Valentina, Daniela).",
+              [{"id": 1, "x": 0, "y": 0}, {"id": 2, "x": 0, "y": L}],
+              [{"id": 1, "nodo_i": 1, "nodo_j": 2, "materiale": "S275", "sezione": "IPE300"}],
+              [{"nodo": 1, "ux": True, "uy": True, "rz": True}],
+              {"id": "A", "nome": "Uniforme assiale", "categoria": "G2",
+               "carichi_aste": [{"asta": 1, "tipo": "distribuito_uniforme", "direzione": "globale_y", "q": qA}]}, 9)
+    m["casi_di_carico"] += [
+        {"id": "B", "nome": "Forza orizzontale", "categoria": "vento",
+         "carichi_aste": [{"asta": 1, "tipo": "concentrato", "direzione": "globale_x", "P": PB, "a": aB}]},
+        {"id": "C", "nome": "Uniforme normale all'asta", "categoria": "vento",
+         "carichi_aste": [{"asta": 1, "tipo": "distribuito_uniforme", "direzione": "locale_y", "q": qC}]},
+        {"id": "D", "nome": "Forza assiale", "categoria": "Q",
+         "carichi_aste": [{"asta": 1, "tipo": "concentrato", "direzione": "globale_y", "P": PD, "a": aD}]}]
+    m["combinazioni"] = [{"id": "TOT", "nome": "A + B + C + D", "tipo": "SLE_rara", "coefficienti": {"A": 1, "B": 1, "C": 1, "D": 1}}]
+    m["progetto"]["data"] = "2026-12-08"
+    # risultanti (Fx, Fy) e loro momenti antiorari attorno al piede (−y·Fx, perché x = 0)
+    Fx = PB - qC * L                    # C: q·y_locale = 3·(−1; 0)
+    Fy = qA * L + PD
+    Mo = -aB * PB - (L / 2) * (-qC * L)
+    atteso = {"caso": "TOT", "formule": {
+        "risultanti": "Fx = PB − qC·L; Fy = qA·L + PD; momento attorno al piede −aB·PB + (L/2)·qC·L",
+        "assiale": "N(x) = qA·(L − x) + PD per x < aD, qA·(L − x) per x > aD (compressione negativa)",
+        "punta": "ux2 = PB·aB²(3L − aB)/6EI − qC·L⁴/8EI; uy2 = qA·L²/2EA + PD·aD/EA"},
+        "valori": [
+            {"grandezza": "Rx nodo 1", "valore": -Fx, "unita": "kN"},
+            {"grandezza": "Ry nodo 1", "valore": -Fy, "unita": "kN"},
+            {"grandezza": "Mz nodo 1 (reazione)", "valore": -Mo, "unita": "kNm"},
+            {"grandezza": "N asta 1 x=0.5", "valore": qA * (L - 0.5) + PD, "unita": "kN"},
+            {"grandezza": "N asta 1 x=3", "valore": qA * (L - 3.0), "unita": "kN"},
+            {"grandezza": "ux nodo 2", "valore": PB * aB ** 2 * (3 * L - aB) / (6 * EI) - qC * L ** 4 / (8 * EI), "unita": "m"},
+            {"grandezza": "uy nodo 2", "valore": qA * L ** 2 / (2 * EA) + PD * aD / EA, "unita": "m"}]}
+    return m, atteso
+
+
+def c44():
+    """Falda IPE 300 a mensola, da (0; 0) a (4; 3), L = 5 m, incastrata al piede: carichi globali su asta inclinata,
+    valori per unità di lunghezza dell'asta come in C37 (Valentina, Daniela, 08/12).
+
+    A uniforme globale_y −2 kN/m (come neve riferita alla lunghezza della falda); B concentrata globale_y −6 kN a
+    metà; C uniforme globale_x 3 kN/m. Risultanti tutte nel punto medio (2; 1,5).
+    """
+    c, s_, L = 0.8, 0.6, 5.0
+    qA, PB, qC = -2.0, -6.0, 3.0
+    m = trave("C44", "Falda inclinata, carichi verticali e orizzontali globali",
+              "Asta IPE 300 da (0; 0) a (4; 3), L = 5 m, incastrata al piede; casi: A uniforme verticale −2 kN/m "
+              "per metro d'asta; B forza verticale −6 kN a metà; C uniforme orizzontale 3 kN/m per metro d'asta; "
+              "combinazione A + B + C (Valentina, Daniela).",
+              [{"id": 1, "x": 0, "y": 0}, {"id": 2, "x": 4, "y": 3}],
+              [{"id": 1, "nodo_i": 1, "nodo_j": 2, "materiale": "S275", "sezione": "IPE300"}],
+              [{"nodo": 1, "ux": True, "uy": True, "rz": True}],
+              {"id": "A", "nome": "Uniforme verticale", "categoria": "neve",
+               "carichi_aste": [{"asta": 1, "tipo": "distribuito_uniforme", "direzione": "globale_y", "q": qA}]}, 11)
+    m["casi_di_carico"] += [
+        {"id": "B", "nome": "Forza verticale a metà", "categoria": "Q",
+         "carichi_aste": [{"asta": 1, "tipo": "concentrato", "direzione": "globale_y", "P": PB, "a": L / 2}]},
+        {"id": "C", "nome": "Uniforme orizzontale", "categoria": "vento",
+         "carichi_aste": [{"asta": 1, "tipo": "distribuito_uniforme", "direzione": "globale_x", "q": qC}]}]
+    m["combinazioni"] = [{"id": "TOT", "nome": "A + B + C", "tipo": "SLE_rara", "coefficienti": {"A": 1, "B": 1, "C": 1}}]
+    m["progetto"]["data"] = "2026-12-08"
+    xm, ym = L / 2 * c, L / 2 * s_
+    Fx, Fy = qC * L, qA * L + PB
+    Mo = xm * Fy - ym * Fx               # momento antiorario delle risultanti attorno al piede
+    N0 = Fx * c + Fy * s_                # componente lungo l'asse dei carichi sulla parte libera: positiva = trazione
+    atteso = {"caso": "TOT", "formule": {
+        "risultanti": "Fx = qC·L; Fy = qA·L + PB, tutte nel punto medio (2; 1,5)",
+        "momento": "Mo = 2·Fy − 1,5·Fx; reazione Mz = −Mo",
+        "assiale al piede": "N(0) = Fx·c + Fy·s, con c = 0,8, s = 0,6 (trazione positiva)"},
+        "valori": [
+            {"grandezza": "Rx nodo 1", "valore": -Fx, "unita": "kN"},
+            {"grandezza": "Ry nodo 1", "valore": -Fy, "unita": "kN"},
+            {"grandezza": "Mz nodo 1 (reazione)", "valore": -Mo, "unita": "kNm"},
+            {"grandezza": "|M| asta 1 x=0", "valore": abs(Mo), "unita": "kNm"},
+            {"grandezza": "N asta 1 x=0", "valore": N0, "unita": "kN"}]}
+    return m, atteso
+
+
 if __name__ == "__main__":
     for nome, f in (("C1_trave_appoggiata", c1), ("C2_mensola", c2), ("C3_portale_forza_orizzontale", c3),
                     ("C4_portale_carico_uniforme", c4), ("C5_telaio_due_piani", c5),
@@ -1545,7 +1634,8 @@ if __name__ == "__main__":
                     ("C36_mensola_molle", c36), ("C37_inclinata_carichi_locali", c37),
                     ("C38_incastro_pattino", c38), ("C39_mensola_tre_molle", c39),
                     ("C40_incastro_pattino_assiale", c40), ("C41_mensola_guidata", c41),
-                    ("C42_incastro_cedevole", c42)):
+                    ("C42_incastro_cedevole", c42),
+                    ("C43_colonna_carichi_assiali", c43), ("C44_falda_carichi_globali", c44)):
         m, a = f()
         scrivi(nome + ".json", m)
         scrivi(nome + ".atteso.json", a)

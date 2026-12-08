@@ -368,7 +368,7 @@ Con C34–C38: 38 casi, 32 funzioni coperte su 32. La prova del servizio `test_c
 
 | Funzione | Casi |
 |---|---|
-| vincolo: incastro | C2, C3, C4, C5, C6, C13, C14, C16, C19, C20, C22, C23, C24, C27, C29, C30, C31, C32, C33, C34, C35, C37, C38, C40, C41 |
+| vincolo: incastro | C2, C3, C4, C5, C6, C13, C14, C16, C19, C20, C22, C23, C24, C27, C29, C30, C31, C32, C33, C34, C35, C37, C38, C40, C41, C43, C44 |
 | vincolo: cerniera | C1, C7, C8, C9, C10, C11, C12, C15, C17, C18, C21, C25, C26, C28, C42 |
 | vincolo: carrello (uy impedito) | C1, C6, C7, C8, C10, C11, C12, C15, C16, C17, C18, C19, C20, C21, C26, C36, C42 |
 | vincolo: carrello (ux impedito) | C9 |
@@ -380,17 +380,17 @@ Con C34–C38: 38 casi, 32 funzioni coperte su 32. La prova del servizio `test_c
 | molla kr | C36, C39, C42 |
 | asta incernierata a un estremo | C6, C9, C16, C19, C20, C22, C25, C27, C28, C31, C32, C33 |
 | asta incernierata ai due estremi | C24, C29, C30, C31, C32 |
-| asta inclinata | C15, C17, C21, C37 |
+| asta inclinata | C15, C17, C21, C37, C44 |
 | deformabilità assiale trascurata | C3, C4, C24, C27, C29, C30, C31, C32, C33 |
 | peso proprio | C34 |
 | carico nodale Fx | C3, C5, C9, C24, C27, C28, C30, C32, C33, C36, C39, C40 |
 | carico nodale Fy | C2, C36, C39, C41 |
 | carico nodale Mz | C34, C39 |
-| carico d'asta uniforme globale_x | C28 |
-| carico d'asta uniforme globale_y | C1, C4, C5, C6, C8, C10, C24, C26, C27, C30, C31, C32, C38, C40, C42 |
-| carico d'asta uniforme locale_y | C37 |
-| carico d'asta concentrato globale_x | C37 |
-| carico d'asta concentrato globale_y | C7, C10, C28, C30, C31, C32 |
+| carico d'asta uniforme globale_x | C28, C44 |
+| carico d'asta uniforme globale_y | C1, C4, C5, C6, C8, C10, C24, C26, C27, C30, C31, C32, C38, C40, C42, C43, C44 |
+| carico d'asta uniforme locale_y | C37, C43 |
+| carico d'asta concentrato globale_x | C37, C43 |
+| carico d'asta concentrato globale_y | C7, C10, C28, C30, C31, C32, C43, C44 |
 | carico d'asta concentrato locale_y | C37 |
 | carico d'asta trapezio globale_x | C37 |
 | carico d'asta trapezio globale_y | C12, C13, C15, C20, C21, C22, C23, C25, C29, C30, C31, C32 |
@@ -401,9 +401,9 @@ Con C34–C38: 38 casi, 32 funzioni coperte su 32. La prova del servizio `test_c
 | cedimento rz | C35 |
 | ΔT uniforme | C14, C23 |
 | ΔT a farfalla | C14, C18, C19, C23, C27, C31, C32 |
-| combinazione di casi | C10, C23, C24, C26, C27, C30, C31, C32, C34, C37 |
+| combinazione di casi | C10, C23, C24, C26, C27, C30, C31, C32, C34, C37, C43, C44 |
 
-42 casi; 34 funzioni coperte su 34.
+44 casi; 34 funzioni coperte su 34.
 
 ## C39, mensola su tre molle (Valentina, Daniela, 02/12)
 
@@ -442,6 +442,31 @@ Combinazione di vincolo rigido ed elastico sullo stesso nodo: cerniera (ux, uy i
 - Rotazioni: rz1 = M1/kr = 2,56 mrad; rz2 = qL³/24EI − M1·L/6EI = 3,85 mrad.
 
 I due limiti si ritrovano: con kr → 0 si torna alla trave appoggiata (M1 = 0, Mmax = qL²/8 = 45 kNm); con kr → ∞ alla trave incastrata e appoggiata (M1 = qL²/8 = 45 kNm). Valori attesi: 7, superati nei tre percorsi.
+
+## C43 e C44, carichi su colonne e falde (Valentina, Daniela, 08/12)
+
+`copertura.py` incrocia ora i carichi d'asta per tipo, direzione e orientamento dell'asta (27 combinazioni, informativo). L'08/12 ne erano coperte 10: tutti i carichi erano su aste orizzontali, salvo pochi su aste inclinate (C15, C17, C21, C37) e il vento uniforme sulle colonne di C28. Su un'asta verticale o inclinata un errore di proiezione o di segno passerebbe inosservato.
+
+- **C43**, colonna IPE 300 a mensola da (0; 0) a (0; 4), incastrata al piede; combinazione TOT di quattro casi:
+  - A uniforme verticale −5 kN/m (assiale);
+  - B forza orizzontale 10 kN a 2 m;
+  - C uniforme normale all'asta 3 kN/m (locale_y, verso −x);
+  - D forza verticale −10 kN a 1 m (assiale).
+
+  Risultati:
+  - reazioni: Rx = −(10 − 12) = 2 kN, Ry = 30 kN, Mz = −4 kNm (20 di B meno 24 di C);
+  - sforzo normale: −27,5 kN a 0,5 m e −5 kN a 3 m, sopra la forza assiale;
+  - punta: ux = PB·aB²(3L − aB)/6EI − qC·L⁴/8EI = −1,67 mm; uy = qA·L²/2EA + PD·aD/EA = −0,044 mm.
+- **C44**, falda IPE 300 da (0; 0) a (4; 3), L = 5 m, incastrata al piede; combinazione TOT di tre casi, con valori per metro d'asta come in C37:
+  - A uniforme verticale −2 kN/m;
+  - B forza verticale −6 kN a metà;
+  - C uniforme orizzontale 3 kN/m.
+
+  Risultanti nel punto medio (2; 1,5). Risultati:
+  - reazioni: Rx = −15 kN, Ry = 16 kN, Mz = 54,5 kNm;
+  - sforzo normale al piede: N = 15·0,8 − 16·0,6 = 2,4 kN di trazione.
+
+12 valori a mano, superati nei tre percorsi, segni compresi. Combinazioni coperte: da 10 a 17 su 27. Restano scoperti soprattutto i carichi assiali (globale_x) e quelli in direzione locale sulle travi orizzontali, e i trapezi sulle colonne.
 
 ## File
 

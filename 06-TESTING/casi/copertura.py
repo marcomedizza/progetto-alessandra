@@ -114,6 +114,23 @@ def attese_dallo_schema():
     return out
 
 
+def carichi_per_orientamento(modelli):
+    """Carichi d'asta per tipo × direzione × orientamento dell'asta (08/12, Valentina, Daniela): 27 combinazioni.
+    Informativo, non entra nel conteggio delle funzioni: mostra dove un errore di proiezione o di segno passerebbe
+    inosservato perché nessun caso lo prova."""
+    cop = {}
+    for m in modelli:
+        nodi, aste = {n["id"]: n for n in m["nodi"]}, {a["id"]: a for a in m["aste"]}
+        for c in m["casi_di_carico"]:
+            for q in c.get("carichi_aste", []):
+                a = aste[q["asta"]]
+                dx = nodi[a["nodo_j"]]["x"] - nodi[a["nodo_i"]]["x"]
+                dy = nodi[a["nodo_j"]]["y"] - nodi[a["nodo_i"]]["y"]
+                o = "orizzontale" if abs(dy) < 1e-9 else "verticale" if abs(dx) < 1e-9 else "inclinata"
+                cop.setdefault((q["tipo"], q["direzione"], o), set()).add(m["progetto"]["id"])
+    return cop
+
+
 def main():
     casi = {}
     for p in sorted(glob.glob(os.path.join(QUI, "C*.json")), key=lambda p: int(os.path.basename(p)[1:].split("_")[0])):
@@ -132,6 +149,16 @@ def main():
     print(f"\n{len(casi)} casi; {len(ATTESE) - len(mancanti)} funzioni coperte su {len(ATTESE)}.")
     if mancanti:
         print("Senza casi:", "; ".join(mancanti))
+    modelli = []
+    for p in glob.glob(os.path.join(QUI, "C*.json")):
+        if not p.endswith((".atteso.json", ".riferimento.json")):
+            with open(p, encoding="utf-8") as fh:
+                modelli.append(json.load(fh))
+    cop = carichi_per_orientamento(modelli)
+    tutte = list(itertools.product(("distribuito_uniforme", "concentrato", "distribuito_trapezio"),
+                                   ("globale_x", "globale_y", "locale_y"), ("orizzontale", "verticale", "inclinata")))
+    print(f"\nCarichi d'asta per tipo, direzione e orientamento (informativo): {sum(k in cop for k in tutte)} su {len(tutte)}")
+    print("Senza casi:", "; ".join(" ".join(k) for k in tutte if k not in cop))
 
 
 if __name__ == "__main__":

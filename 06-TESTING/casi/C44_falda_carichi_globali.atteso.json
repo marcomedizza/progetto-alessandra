@@ -1,0 +1,35 @@
+{
+  "caso": "TOT",
+  "formule": {
+    "risultanti": "Fx = qC·L; Fy = qA·L + PB, tutte nel punto medio (2; 1,5)",
+    "momento": "Mo = 2·Fy − 1,5·Fx; reazione Mz = −Mo",
+    "assiale al piede": "N(0) = Fx·c + Fy·s, con c = 0,8, s = 0,6 (trazione positiva)"
+  },
+  "valori": [
+    {
+      "grandezza": "Rx nodo 1",
+      "valore": -15.0,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "Ry nodo 1",
+      "valore": 16.0,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "Mz nodo 1 (reazione)",
+      "valore": 54.5,
+      "unita": "kNm"
+    },
+    {
+      "grandezza": "|M| asta 1 x=0",
+      "valore": 54.5,
+      "unita": "kNm"
+    },
+    {
+      "grandezza": "N asta 1 x=0",
+      "valore": 2.4000000000000004,
+      "unita": "kN"
+    }
+  ]
+}

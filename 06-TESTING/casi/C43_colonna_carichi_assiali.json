@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0",
+  "progetto": {
+    "id": "C43",
+    "nome": "Colonna a mensola, carichi assiali, orizzontali e locali",
+    "descrizione": "Colonna IPE 300 da (0; 0) a (0; 4), incastrata al piede; casi: A uniforme verticale −5 kN/m (assiale); B forza orizzontale 10 kN a 2 m; C uniforme normale all'asta 3 kN/m (locale_y, verso −x); D forza verticale −10 kN a 1 m (assiale); combinazione A + B + C + D (Valentina, Daniela).",
+    "autore": "Valentina (casi di prova)",
+    "data": "2026-12-08",
+    "tipo_modello": "telaio_piano",
+    "unita": {
+      "lunghezza": "m",
+      "forza": "kN"
+    }
+  },
+  "materiali": [
+    {
+      "id": "S275",
+      "nome": "Acciaio S275",
+      "tipo": "acciaio",
+      "E": 210000000.0,
+      "peso_specifico": 78.5
+    }
+  ],
+  "nodi": [
+    {
+      "id": 1,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": 2,
+      "x": 0,
+      "y": 4.0
+    }
+  ],
+  "sezioni": [
+    {
+      "id": "IPE300",
+      "nome": "IPE 300",
+      "A": 0.005381,
+      "I": 8.356e-05,
+      "W": 0.0005571,
+      "fonte": "sagomario profili IPE, asse forte"
+    }
+  ],
+  "aste": [
+    {
+      "id": 1,
+      "nodo_i": 1,
+      "nodo_j": 2,
+      "materiale": "S275",
+      "sezione": "IPE300"
+    }
+  ],
+  "vincoli": [
+    {
+      "nodo": 1,
+      "ux": true,
+      "uy": true,
+      "rz": true
+    }
+  ],
+  "casi_di_carico": [
+    {
+      "id": "A",
+      "nome": "Uniforme assiale",
+      "categoria": "G2",
+      "carichi_aste": [
+        {
+          "asta": 1,
+          "tipo": "distribuito_uniforme",
+          "direzione": "globale_y",
+          "q": -5.0
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "nome": "Forza orizzontale",
+      "categoria": "vento",
+      "carichi_aste": [
+        {
+          "asta": 1,
+          "tipo": "concentrato",
+          "direzione": "globale_x",
+          "P": 10.0,
+          "a": 2.0
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "nome": "Uniforme normale all'asta",
+      "categoria": "vento",
+      "carichi_aste": [
+        {
+          "asta": 1,
+          "tipo": "distribuito_uniforme",
+          "direzione": "locale_y",
+          "q": 3.0
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "nome": "Forza assiale",
+      "categoria": "Q",
+      "carichi_aste": [
+        {
+          "asta": 1,
+          "tipo": "concentrato",
+          "direzione": "globale_y",
+          "P": -10.0,
+          "a": 1.0
+        }
+      ]
+    }
+  ],
+  "analisi": {
+    "tipo": "statica_lineare",
+    "deformabilita_assiale": true,
+    "punti_diagramma": 9
+  },
+  "combinazioni": [
+    {
+      "id": "TOT",
+      "nome": "A + B + C + D",
+      "tipo": "SLE_rara",
+      "coefficienti": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      }
+    }
+  ]
+}

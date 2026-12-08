@@ -1,0 +1,45 @@
+{
+  "caso": "TOT",
+  "formule": {
+    "risultanti": "Fx = PB − qC·L; Fy = qA·L + PD; momento attorno al piede −aB·PB + (L/2)·qC·L",
+    "assiale": "N(x) = qA·(L − x) + PD per x < aD, qA·(L − x) per x > aD (compressione negativa)",
+    "punta": "ux2 = PB·aB²(3L − aB)/6EI − qC·L⁴/8EI; uy2 = qA·L²/2EA + PD·aD/EA"
+  },
+  "valori": [
+    {
+      "grandezza": "Rx nodo 1",
+      "valore": 2.0,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "Ry nodo 1",
+      "valore": 30.0,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "Mz nodo 1 (reazione)",
+      "valore": -4.0,
+      "unita": "kNm"
+    },
+    {
+      "grandezza": "N asta 1 x=0.5",
+      "valore": -27.5,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "N asta 1 x=3",
+      "valore": -5.0,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "ux nodo 2",
+      "valore": -0.0016716436055832892,
+      "unita": "m"
+    },
+    {
+      "grandezza": "uy nodo 2",
+      "valore": -4.4247396040743005e-05,
+      "unita": "m"
+    }
+  ]
+}

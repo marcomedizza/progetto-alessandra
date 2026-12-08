@@ -294,10 +294,14 @@ export class Vista {
         frecce = [...Array(7).keys()].map((k) => [(q.a + (q.b - q.a) * k / 6) / L, q.q_i + (q.q_j - q.q_i) * k / 6]);
         qmax = Math.max(Math.abs(q.q_i), Math.abs(q.q_j)) || 1;
       }
+      // D37 (Irene, 08/12): un carico parallelo all'asta (assiale, C43) si disegnerebbe sopra l'asta stessa;
+      // le sue frecce si spostano di lato, sul semipiano +y locale, a distanza fissa dall'asse
+      const scosta = Math.abs(dirBase.dot(ax)) > Math.cos(10 * Math.PI / 180) ? ny.clone().multiplyScalar(Lf * 0.25) : null;
       for (const [t, val] of frecce) {
         if (!val) continue;
         const d = dirBase.clone().multiplyScalar(Math.sign(val)), lv = l * Math.max(0.15, Math.abs(val) / qmax);
         const p = p1.clone().lerp(p2, t);
+        if (scosta) p.add(scosta);
         this.gruppoModello.add(this.freccia(p.clone().sub(d.clone().multiplyScalar(lv)), d, lv));
       }
     }

@@ -152,6 +152,23 @@ Letti l'08/12 dallo stesso dizionario (ramo `develop`):
 
 **Note per il modello energetico separato**: per il fabbisogno invernale bastano gli oggetti già esaminati. `WindowShadingControl` conta per il fabbisogno estivo e per il controllo degli apporti solari: la logica `OnIfHighSolarOnWindow`, con una soglia di radiazione sulla finestra, è la più vicina alle schermature mobili considerate nei calcoli di prestazione energetica. Che le due modellazioni coincidano non è stato verificato. `Daylighting:Controls` serve solo se si vuole calcolare il consumo per illuminazione.
 
+## Aggiunta del 09/12: `Site:GroundTemperature:BuildingSurface`, `Schedule:Compact` (Benedetta)
+
+Letti il 09/12 dal dizionario e dai sorgenti della documentazione (`group-location-climate-weather-file-access.tex`, ramo `develop`):
+
+| Oggetto | Campi | Contenuto | Predefiniti |
+|---|---|---|---|
+| `Site:GroundTemperature:BuildingSurface` | 12 | temperatura del terreno a contatto con l'edificio, una per mese [°C] | 18 °C ogni mese |
+| `Schedule:Compact` | 645 (estensibile) | programma orario in forma compatta: nome, limiti del tipo (`ScheduleTypeLimits`, 01/12), poi sequenze «Through: data», «For: giorni», «Until: ora, valore» | — |
+
+**Note dalla documentazione sul terreno**:
+- è un solo oggetto per modello e fornisce la temperatura della faccia esterna di **tutte** le superfici con condizione al contorno «Ground»;
+- le temperature «indisturbate» del file climatico non vanno usate per le dispersioni dell'edificio, perché sono troppo estreme per il terreno sotto un edificio climatizzato. La documentazione consiglia di calcolarle con i programmi ausiliari Slab o Basement; per edifici commerciali tipici negli USA indica come valore ragionevole 2 °C meno della temperatura interna media.
+
+**Confronto con la pratica italiana (da verificare)**: nel calcolo secondo EN ISO 13370 lo scambio con il terreno è espresso con una trasmittanza equivalente del pavimento e con le variazioni periodiche della temperatura esterna. Qui invece si impone una temperatura mensile alla faccia esterna della stratigrafia. Le due impostazioni non sono equivalenti: per usare valori coerenti con un calcolo italiano servirebbe ricavare le temperature mensili equivalenti. Questa conversione non è stata studiata.
+
+**Corrispondenze con lo schema strutturale**: nessuna.
+
 ## Corrispondenza con lo schema dati v1.2
 
 | Schema v1.2 | Unità | epJSON | Unità | Relazione |

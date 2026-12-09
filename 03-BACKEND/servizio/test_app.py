@@ -492,7 +492,7 @@ def test_copertura_dei_casi():
     assert [f for f in copertura.attese_dallo_schema() if f not in copertura.ATTESE] == []
 
 
-def test_casi_c34_c44_dal_servizio():
+def test_casi_c34_c45_dal_servizio():
     # Natalia, 28/11: i valori a mano di C34-C38 (peso proprio e Mz, cedimenti rz e ux, molle, carichi locali
     # su asta inclinata, pattino) letti dalla risposta di /api/calcola, con le letture e le tolleranze di
     # verifica_casi.py
@@ -500,7 +500,7 @@ def test_casi_c34_c44_dal_servizio():
     import verifica_casi as vc
     import glob
     controllati = 0
-    for n in range(34, 45):   # C39 (tre molle) dal 02/12; C40 e C41 (pattino ux libero, mensola guidata) dal 04/12: C42 dal 06/12; C43 e C44 (carichi su colonna e falda) dal 08/12
+    for n in range(34, 46):   # C39 (tre molle) dal 02/12; C40 e C41 (pattino ux libero, mensola guidata) dal 04/12: C42 dal 06/12; C43 e C44 (carichi su colonna e falda) dal 08/12; C45 dal 09/12
         (p,) = [q for q in glob.glob(os.path.join(servizio.RADICE, "06-TESTING", "casi", f"C{n}_*.json"))
                 if not q.endswith((".atteso.json", ".riferimento.json"))]
         with open(p, encoding="utf-8") as fh:
@@ -515,7 +515,7 @@ def test_casi_c34_c44_dal_servizio():
             calc = vc.LETTURE[f"C{n}"][v["grandezza"]](ris)
             assert abs(calc - v["valore"]) <= max(vc.TOLL_ASS, vc.TOLL_REL * abs(v["valore"])), (n, v, calc)
             controllati += 1
-    assert controllati == 68  # 4 + 5 + 6 + 4 + 4 + 11 + 8 + 7 + 7 + 7 + 5 valori a mano
+    assert controllati == 75  # 4 + 5 + 6 + 4 + 4 + 11 + 8 + 7 + 7 + 7 + 5 + 7 valori a mano
 
 
 def test_sovrapposizione_con_cedimenti():

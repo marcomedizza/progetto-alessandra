@@ -369,8 +369,8 @@ Con C34–C38: 38 casi, 32 funzioni coperte su 32. La prova del servizio `test_c
 | Funzione | Casi |
 |---|---|
 | vincolo: incastro | C2, C3, C4, C5, C6, C13, C14, C16, C19, C20, C22, C23, C24, C27, C29, C30, C31, C32, C33, C34, C35, C37, C38, C40, C41, C43, C44 |
-| vincolo: cerniera | C1, C7, C8, C9, C10, C11, C12, C15, C17, C18, C21, C25, C26, C28, C42 |
-| vincolo: carrello (uy impedito) | C1, C6, C7, C8, C10, C11, C12, C15, C16, C17, C18, C19, C20, C21, C26, C36, C42 |
+| vincolo: cerniera | C1, C7, C8, C9, C10, C11, C12, C15, C17, C18, C21, C25, C26, C28, C42, C45 |
+| vincolo: carrello (uy impedito) | C1, C6, C7, C8, C10, C11, C12, C15, C16, C17, C18, C19, C20, C21, C26, C36, C42, C45 |
 | vincolo: carrello (ux impedito) | C9 |
 | vincolo: pattino (uy libero) | C38 |
 | vincolo: pattino (ux libero) | C40 |
@@ -386,24 +386,24 @@ Con C34–C38: 38 casi, 32 funzioni coperte su 32. La prova del servizio `test_c
 | carico nodale Fx | C3, C5, C9, C24, C27, C28, C30, C32, C33, C36, C39, C40 |
 | carico nodale Fy | C2, C36, C39, C41 |
 | carico nodale Mz | C34, C39 |
-| carico d'asta uniforme globale_x | C28, C44 |
+| carico d'asta uniforme globale_x | C28, C44, C45 |
 | carico d'asta uniforme globale_y | C1, C4, C5, C6, C8, C10, C24, C26, C27, C30, C31, C32, C38, C40, C42, C43, C44 |
 | carico d'asta uniforme locale_y | C37, C43 |
-| carico d'asta concentrato globale_x | C37, C43 |
+| carico d'asta concentrato globale_x | C37, C43, C45 |
 | carico d'asta concentrato globale_y | C7, C10, C28, C30, C31, C32, C43, C44 |
-| carico d'asta concentrato locale_y | C37 |
+| carico d'asta concentrato locale_y | C37, C45 |
 | carico d'asta trapezio globale_x | C37 |
 | carico d'asta trapezio globale_y | C12, C13, C15, C20, C21, C22, C23, C25, C29, C30, C31, C32 |
-| carico d'asta trapezio locale_y | C17 |
+| carico d'asta trapezio locale_y | C17, C45 |
 | trapezio parziale | C12, C15, C17, C20, C21, C22 |
 | cedimento ux | C35 |
 | cedimento uy | C11, C16, C21, C25, C26, C29, C30, C31, C32 |
 | cedimento rz | C35 |
 | ΔT uniforme | C14, C23 |
 | ΔT a farfalla | C14, C18, C19, C23, C27, C31, C32 |
-| combinazione di casi | C10, C23, C24, C26, C27, C30, C31, C32, C34, C37, C43, C44 |
+| combinazione di casi | C10, C23, C24, C26, C27, C30, C31, C32, C34, C37, C43, C44, C45 |
 
-44 casi; 34 funzioni coperte su 34.
+45 casi; 34 funzioni coperte su 34.
 
 ## C39, mensola su tre molle (Valentina, Daniela, 02/12)
 
@@ -467,6 +467,21 @@ I due limiti si ritrovano: con kr → 0 si torna alla trave appoggiata (M1 = 0, 
   - sforzo normale al piede: N = 15·0,8 − 16·0,6 = 2,4 kN di trazione.
 
 12 valori a mano, superati nei tre percorsi, segni compresi. Combinazioni coperte: da 10 a 17 su 27. Restano scoperti soprattutto i carichi assiali (globale_x) e quelli in direzione locale sulle travi orizzontali, e i trapezi sulle colonne.
+
+## C45, carichi assiali e in direzione locale su trave orizzontale (Valentina, Daniela, 09/12)
+
+Trave IPE 300 appoggiata di 6 m, cerniera in 1 e carrello in 2. Combinazione TOT di quattro casi:
+- A uniforme assiale 4 kN/m (globale_x);
+- B forza assiale 10 kN a 2 m;
+- C triangolo normale all'asta da 0 a −12 kN/m (locale_y);
+- D forza normale −8 kN a 1,5 m (locale_y).
+
+Risultati:
+- assiali: tutti alla cerniera. Rx1 = −(4·6 + 10) = −34 kN; N = 4·5 + 10 = 30 kN a 1 m e 4·3 = 12 kN a 3 m (trazione); ux2 = (qx·L²/2 + Px·a)/EA = 0,081 mm;
+- flessione: triangolo W = 36 kN a 2L/3, R1 = 12 e R2 = 24 kN; forza D, R1 = 6 e R2 = 2 kN. Totale R1 = 18 kN, R2 = 26 kN;
+- momento a 3 m: 12·3 − 2·3³/6 + 2·3 = 33 kNm.
+
+7 valori a mano, superati nei tre percorsi. Carichi d'asta coperti per tipo, direzione e orientamento: da 17 a 21 su 27.
 
 ## File
 

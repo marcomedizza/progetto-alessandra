@@ -1,0 +1,46 @@
+{
+  "caso": "TOT",
+  "formule": {
+    "assiale": "Rx1 = −(qx·L + Px); N(x) = qx·(L − x) + Px per x < a (trazione)",
+    "flessione": "triangolo W = |qj|·L/2 a 2L/3: R1 = W/3, R2 = 2W/3; D: R1 = |P|(L − a)/L, R2 = |P|·a/L",
+    "momento a 3 m": "M = (W/3)·x − |qj|·x³/(6L) + R2,D·(L − x)",
+    "allungamento": "ux2 = (qx·L²/2 + Px·a)/EA"
+  },
+  "valori": [
+    {
+      "grandezza": "Rx nodo 1",
+      "valore": -34.0,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "Ry nodo 1",
+      "valore": 18.0,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "Ry nodo 2",
+      "valore": 26.0,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "N asta 1 x=1",
+      "valore": 30.0,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "N asta 1 x=3",
+      "valore": 12.0,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "|M| asta 1 x=3",
+      "valore": 33.0,
+      "unita": "kNm"
+    },
+    {
+      "grandezza": "ux nodo 2",
+      "valore": 8.141520871496712e-05,
+      "unita": "m"
+    }
+  ]
+}

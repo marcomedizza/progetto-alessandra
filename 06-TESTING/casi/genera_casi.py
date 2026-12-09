@@ -1608,6 +1608,56 @@ def c44():
     return m, atteso
 
 
+def c45():
+    """Trave IPE 300 appoggiata, L = 6 m: cerniera in 1, carrello in 2 (ux libero); carichi assiali e in direzione
+    locale su un'asta orizzontale (Valentina, Daniela, 09/12). Asse locale x = (1; 0), y locale = (0; 1).
+
+    A uniforme globale_x 4 kN/m; B concentrata globale_x 10 kN a 2 m; C trapezio locale_y da 0 a −12 kN/m su tutta
+    la trave (triangolo); D concentrata locale_y −8 kN a 1,5 m. Gli assiali vanno tutti alla cerniera.
+    """
+    L, qx, Px, aPx, qj, Py, aPy = 6.0, 4.0, 10.0, 2.0, -12.0, -8.0, 1.5
+    EA = E_ACC * IPE300["A"]
+    m = trave("C45", "Trave appoggiata, carichi assiali e in direzione locale",
+              "Trave IPE 300, L = 6 m, cerniera in 1 e carrello in 2; casi: A uniforme assiale 4 kN/m; B forza "
+              "assiale 10 kN a 2 m; C triangolo normale all'asta da 0 a −12 kN/m (locale_y); D forza normale "
+              "all'asta −8 kN a 1,5 m (locale_y); combinazione A + B + C + D (Valentina, Daniela).",
+              [{"id": 1, "x": 0, "y": 0}, {"id": 2, "x": L, "y": 0}],
+              [{"id": 1, "nodo_i": 1, "nodo_j": 2, "materiale": "S275", "sezione": "IPE300"}],
+              [{"nodo": 1, "ux": True, "uy": True}, {"nodo": 2, "uy": True}],
+              {"id": "A", "nome": "Uniforme assiale", "categoria": "Q",
+               "carichi_aste": [{"asta": 1, "tipo": "distribuito_uniforme", "direzione": "globale_x", "q": qx}]}, 13)
+    m["schema_version"] = "1.1"
+    m["casi_di_carico"] += [
+        {"id": "B", "nome": "Forza assiale", "categoria": "Q",
+         "carichi_aste": [{"asta": 1, "tipo": "concentrato", "direzione": "globale_x", "P": Px, "a": aPx}]},
+        {"id": "C", "nome": "Triangolo normale all'asta", "categoria": "Q",
+         "carichi_aste": [{"asta": 1, "tipo": "distribuito_trapezio", "direzione": "locale_y", "q_i": 0.0, "q_j": qj,
+                           "a": 0.0, "b": L}]},
+        {"id": "D", "nome": "Forza normale all'asta", "categoria": "Q",
+         "carichi_aste": [{"asta": 1, "tipo": "concentrato", "direzione": "locale_y", "P": Py, "a": aPy}]}]
+    m["combinazioni"] = [{"id": "TOT", "nome": "A + B + C + D", "tipo": "SLE_rara", "coefficienti": {"A": 1, "B": 1, "C": 1, "D": 1}}]
+    m["progetto"]["data"] = "2026-12-09"
+    W = -qj * L / 2                                  # risultante del triangolo, verso il basso, a 2L/3
+    R1 = W / 3 + (-Py) * (L - aPy) / L
+    R2 = 2 * W / 3 + (-Py) * aPy / L
+    x = 3.0
+    M3 = (W / 3) * x - (-qj / L) * x ** 3 / 6 + ((-Py) * aPy / L) * (L - x)   # triangolo q(x) = |qj|·x/L, più D
+    atteso = {"caso": "TOT", "formule": {
+        "assiale": "Rx1 = −(qx·L + Px); N(x) = qx·(L − x) + Px per x < a (trazione)",
+        "flessione": "triangolo W = |qj|·L/2 a 2L/3: R1 = W/3, R2 = 2W/3; D: R1 = |P|(L − a)/L, R2 = |P|·a/L",
+        "momento a 3 m": "M = (W/3)·x − |qj|·x³/(6L) + R2,D·(L − x)",
+        "allungamento": "ux2 = (qx·L²/2 + Px·a)/EA"},
+        "valori": [
+            {"grandezza": "Rx nodo 1", "valore": -(qx * L + Px), "unita": "kN"},
+            {"grandezza": "Ry nodo 1", "valore": R1, "unita": "kN"},
+            {"grandezza": "Ry nodo 2", "valore": R2, "unita": "kN"},
+            {"grandezza": "N asta 1 x=1", "valore": qx * (L - 1.0) + Px, "unita": "kN"},
+            {"grandezza": "N asta 1 x=3", "valore": qx * (L - 3.0), "unita": "kN"},
+            {"grandezza": "|M| asta 1 x=3", "valore": M3, "unita": "kNm"},
+            {"grandezza": "ux nodo 2", "valore": (qx * L ** 2 / 2 + Px * aPx) / EA, "unita": "m"}]}
+    return m, atteso
+
+
 if __name__ == "__main__":
     for nome, f in (("C1_trave_appoggiata", c1), ("C2_mensola", c2), ("C3_portale_forza_orizzontale", c3),
                     ("C4_portale_carico_uniforme", c4), ("C5_telaio_due_piani", c5),
@@ -1635,7 +1685,8 @@ if __name__ == "__main__":
                     ("C38_incastro_pattino", c38), ("C39_mensola_tre_molle", c39),
                     ("C40_incastro_pattino_assiale", c40), ("C41_mensola_guidata", c41),
                     ("C42_incastro_cedevole", c42),
-                    ("C43_colonna_carichi_assiali", c43), ("C44_falda_carichi_globali", c44)):
+                    ("C43_colonna_carichi_assiali", c43), ("C44_falda_carichi_globali", c44),
+                    ("C45_trave_carichi_assiali_locali", c45)):
         m, a = f()
         scrivi(nome + ".json", m)
         scrivi(nome + ".atteso.json", a)

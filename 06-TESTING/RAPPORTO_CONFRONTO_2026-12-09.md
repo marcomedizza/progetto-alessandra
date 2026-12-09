@@ -1,6 +1,6 @@
-# Rapporto di confronto del solutore — 08/12/2026
+# Rapporto di confronto del solutore — 09/12/2026
 
-**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 07/12
+**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 08/12
 
 **Calcolo**: telaio2d v0.4 con il convertitore v0.5; schema v1.2.
 
@@ -54,10 +54,11 @@
 | C42 Trave con incastro cedevole (cerniera e molla rotazionale) e carrello | 7 superati, 0 non superati | 0 | 0 |
 | C43 Colonna a mensola, carichi assiali, orizzontali e locali | 7 superati, 0 non superati | 0 | 0 |
 | C44 Falda inclinata, carichi verticali e orizzontali globali | 5 superati, 0 non superati | 0 | 0 |
+| C45 Trave appoggiata, carichi assiali e in direzione locale | 7 superati, 0 non superati | 0 | 0 |
 
-**Novità del 08/12**
-- Casi nuovi **C43** (colonna a mensola: carichi assiali, orizzontali e locali) e **C44** (falda inclinata: carichi verticali e orizzontali globali), Valentina e Daniela: 12 valori a mano superati, segni compresi, 0 scostamenti nei confronti completi.
-- C1–C44 nei tre percorsi: 262 valori attesi, 0 non superati. Le righe C1–C42 sono identiche al 07/12.
-- `copertura.py`: carichi d'asta per tipo, direzione e orientamento coperti da 10 a 17 su 27 (informativo); funzioni dello schema 34 su 34. Sovrapposizione: 56 combinazioni su 56.
+**Novità del 09/12**
+- Caso nuovo **C45**, trave appoggiata con carichi assiali e in direzione locale (Valentina, Daniela): 7 valori a mano superati, 0 scostamenti nei confronti completi.
+- C1–C45 nei tre percorsi: 269 valori attesi, 0 non superati. Le righe C1–C44 sono identiche al 08/12.
+- Carichi d'asta per tipo, direzione e orientamento: 21 su 27 (informativo). Sovrapposizione: 58 combinazioni su 58.
 
-**Altre prove**: `test_app.py` 45 superate (valori a mano C34–C44, 68 valori); `prove_modifica.mjs` 8 e `prove_risultati.mjs` 8; `esegui_scenari.py` 17 script su 17.
+**Altre prove**: `test_app.py` 45 superate (valori a mano C34–C45, 75 valori); `prove_modifica.mjs` 8 e `prove_risultati.mjs` 8; `esegui_scenari.py` 17 script su 17.

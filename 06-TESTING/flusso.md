@@ -286,6 +286,11 @@ Nessun errore nella console. Firefox non provato (non disponibile nell'ambiente 
 | 17 script | superati; viste estese a C43 e C44 |
 | Controllo a vista (Irene, Mariana), combinazione TOT | C43: momento 4 kNm al piede e 6 kNm a metà colonna (|M(2)| = qC·2·1 = 6 kNm), frecce assiali accanto alla colonna dopo D37; C44: 54,5 kNm al piede della falda |
 
+| Scenario | 09/12 (Renata, Vittoria; `esegui_scenari.py`) |
+|---|---|
+| 17 script | superati; viste estese a C45 |
+| Controllo a vista di C45, combinazione TOT (Irene, Mariana) | 33 kNm a metà campata come la soluzione a mano; frecce assiali disegnate di lato (D37). Il massimo vero è 33,08 kNm a √10 m: l'etichetta riporta il valore campionato perché sull'asta c'è una forza concentrata (D28), scarto 0,25 % |
+
 ## Difetti
 
 | N. | Data | Scenario | Descrizione | Gravità | Stato | Assegnata a |

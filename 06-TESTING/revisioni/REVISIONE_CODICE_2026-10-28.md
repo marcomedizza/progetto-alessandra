@@ -586,7 +586,7 @@ Il lavoro del 26/11 era pronto ma non è stato inviato al remoto prima della sos
 
 | # | File | Osservazione | Gravità | Esito |
 |---|---|---|---|---|
-| 145 | `06-TESTING/casi/genera_casi.py` | C45: tutti gli assiali vanno alla cerniera perché il carrello lascia ux libero; il caso prova così anche che il carrello non assorbe forze assiali (Rx2 assente fra le reazioni) | — | nessun intervento |
+| 145 | `06-TESTING/casi/genera_casi.py` | C45: tutti gli assiali vanno alla cerniera perché il carrello lascia ux libero; il caso prova così anche che il carrello non assorbe forze assiali (Rx2 = 0 nel risultato di riferimento) | — | nessun intervento |
 | 146 | `02-FRONTEND-3D/risultati.js` | Su C45 l'etichetta del massimo in campata riporta 33 kNm (valore campionato) invece di 33,08 (massimo vero), per la regola D28 sulle aste con forze concentrate. È lo scarto atteso da quella regola; un massimo interno esatto anche con forze concentrate richiederebbe di spezzare l'interpolazione nei punti di carico | bassa | accettato |
 
 **Punti aperti**: 7, 8 e 9 invariati; 142–144 senza novità.

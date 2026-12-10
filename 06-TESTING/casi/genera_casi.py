@@ -1658,6 +1658,63 @@ def c45():
     return m, atteso
 
 
+def c46():
+    """Colonna IPE 300 a mensola, da (0; 0) a (0; 4), incastrata al piede: trapezi e forza locale su asta verticale
+    (Valentina, Daniela, 10/12). Asse locale x = (0; 1), y locale = (−1; 0). Casi:
+    A trapezio globale_x da 0 (piede) a 6 kN/m (testa), vento crescente con la quota;
+    B trapezio globale_y da −6 a −2 kN/m (assiale, verso il basso);
+    C trapezio locale_y da 0 a 3 kN/m fra 1 e 4 m (verso −x);
+    D forza locale_y 5 kN a 2 m (verso −x).
+    """
+    L = 4.0
+    m = trave("C46", "Colonna a mensola, trapezi e forza normale all'asta",
+              "Colonna IPE 300 da (0; 0) a (0; 4), incastrata al piede; casi: A trapezio orizzontale da 0 a 6 kN/m; "
+              "B trapezio verticale (assiale) da −6 a −2 kN/m; C trapezio normale all'asta da 0 a 3 kN/m fra 1 e 4 m "
+              "(locale_y, verso −x); D forza normale all'asta 5 kN a 2 m; combinazione A + B + C + D (Valentina, Daniela).",
+              [{"id": 1, "x": 0, "y": 0}, {"id": 2, "x": 0, "y": L}],
+              [{"id": 1, "nodo_i": 1, "nodo_j": 2, "materiale": "S275", "sezione": "IPE300"}],
+              [{"nodo": 1, "ux": True, "uy": True, "rz": True}],
+              {"id": "A", "nome": "Vento crescente", "categoria": "vento",
+               "carichi_aste": [{"asta": 1, "tipo": "distribuito_trapezio", "direzione": "globale_x", "q_i": 0.0, "q_j": 6.0,
+                                 "a": 0.0, "b": L}]}, 9)
+    m["schema_version"] = "1.1"
+    m["casi_di_carico"] += [
+        {"id": "B", "nome": "Assiale variabile", "categoria": "G2",
+         "carichi_aste": [{"asta": 1, "tipo": "distribuito_trapezio", "direzione": "globale_y", "q_i": -6.0, "q_j": -2.0,
+                           "a": 0.0, "b": L}]},
+        {"id": "C", "nome": "Trapezio normale all'asta", "categoria": "vento",
+         "carichi_aste": [{"asta": 1, "tipo": "distribuito_trapezio", "direzione": "locale_y", "q_i": 0.0, "q_j": 3.0,
+                           "a": 1.0, "b": L}]},
+        {"id": "D", "nome": "Forza normale all'asta", "categoria": "Q",
+         "carichi_aste": [{"asta": 1, "tipo": "concentrato", "direzione": "locale_y", "P": 5.0, "a": 2.0}]}]
+    m["combinazioni"] = [{"id": "TOT", "nome": "A + B + C + D", "tipo": "SLE_rara", "coefficienti": {"A": 1, "B": 1, "C": 1, "D": 1}}]
+    m["progetto"]["data"] = "2026-12-10"
+    # Risultanti e momenti antiorari attorno al piede (x = 0, quindi momento = −y·Fx); y locale = (−1; 0)
+    FA, yA = 0.5 * 6.0 * L, 2 / 3 * L                    # 12 kN verso +x a 8/3 m
+    FB = -(6.0 + 2.0) / 2 * L                            # −16 kN verticale, nessun momento
+    FC, yC = -0.5 * 3.0 * 3.0, 1.0 + 2 / 3 * 3.0         # −4,5 kN in x a 3 m
+    FD, yD = -5.0, 2.0
+    Fx, Fy = FA + FC + FD, FB
+    Mo = -(yA * FA + yC * FC + yD * FD)
+    N = lambda x: -16.0 + 6.0 * x - x ** 2 / 2           # integrale di q_B(t) = −6 + t fra x e L
+    # momento interno a 2 m: carichi sopra la sezione. A: 9 kN a 28/9 m; C: 4 kN verso −x a 19/6 m; D sulla sezione
+    M2 = -((28 / 9 - 2) * 9.0 + (19 / 6 - 2) * (-4.0))
+    atteso = {"caso": "TOT", "formule": {
+        "risultanti": "A 12 kN a 8/3 m; B −16 kN assiale; C −4,5 kN in x a 3 m; D −5 kN in x a 2 m",
+        "momento al piede": "Mo = −(8/3·12 − 3·4,5 − 2·5) = −8,5 kNm; reazione Mz = 8,5 kNm",
+        "assiale": "N(x) = −16 + 6x − x²/2 (compressione negativa)",
+        "momento a 2 m": "A sopra la sezione: 9 kN a 28/9 m; C: 4 kN a 19/6 m verso −x; |M(2)| = 10 − 14/3 = 16/3 kNm"},
+        "valori": [
+            {"grandezza": "Rx nodo 1", "valore": -Fx, "unita": "kN"},
+            {"grandezza": "Ry nodo 1", "valore": -Fy, "unita": "kN"},
+            {"grandezza": "Mz nodo 1 (reazione)", "valore": -Mo, "unita": "kNm"},
+            {"grandezza": "N asta 1 x=0", "valore": N(0.0), "unita": "kN"},
+            {"grandezza": "N asta 1 x=2", "valore": N(2.0), "unita": "kN"},
+            {"grandezza": "|M| asta 1 x=0", "valore": abs(Mo), "unita": "kNm"},
+            {"grandezza": "|M| asta 1 x=2", "valore": abs(M2), "unita": "kNm"}]}
+    return m, atteso
+
+
 if __name__ == "__main__":
     for nome, f in (("C1_trave_appoggiata", c1), ("C2_mensola", c2), ("C3_portale_forza_orizzontale", c3),
                     ("C4_portale_carico_uniforme", c4), ("C5_telaio_due_piani", c5),
@@ -1686,7 +1743,8 @@ if __name__ == "__main__":
                     ("C40_incastro_pattino_assiale", c40), ("C41_mensola_guidata", c41),
                     ("C42_incastro_cedevole", c42),
                     ("C43_colonna_carichi_assiali", c43), ("C44_falda_carichi_globali", c44),
-                    ("C45_trave_carichi_assiali_locali", c45)):
+                    ("C45_trave_carichi_assiali_locali", c45),
+                    ("C46_colonna_trapezi", c46)):
         m, a = f()
         scrivi(nome + ".json", m)
         scrivi(nome + ".atteso.json", a)

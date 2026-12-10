@@ -368,7 +368,7 @@ Con C34–C38: 38 casi, 32 funzioni coperte su 32. La prova del servizio `test_c
 
 | Funzione | Casi |
 |---|---|
-| vincolo: incastro | C2, C3, C4, C5, C6, C13, C14, C16, C19, C20, C22, C23, C24, C27, C29, C30, C31, C32, C33, C34, C35, C37, C38, C40, C41, C43, C44 |
+| vincolo: incastro | C2, C3, C4, C5, C6, C13, C14, C16, C19, C20, C22, C23, C24, C27, C29, C30, C31, C32, C33, C34, C35, C37, C38, C40, C41, C43, C44, C46 |
 | vincolo: cerniera | C1, C7, C8, C9, C10, C11, C12, C15, C17, C18, C21, C25, C26, C28, C42, C45 |
 | vincolo: carrello (uy impedito) | C1, C6, C7, C8, C10, C11, C12, C15, C16, C17, C18, C19, C20, C21, C26, C36, C42, C45 |
 | vincolo: carrello (ux impedito) | C9 |
@@ -391,19 +391,19 @@ Con C34–C38: 38 casi, 32 funzioni coperte su 32. La prova del servizio `test_c
 | carico d'asta uniforme locale_y | C37, C43 |
 | carico d'asta concentrato globale_x | C37, C43, C45 |
 | carico d'asta concentrato globale_y | C7, C10, C28, C30, C31, C32, C43, C44 |
-| carico d'asta concentrato locale_y | C37, C45 |
-| carico d'asta trapezio globale_x | C37 |
-| carico d'asta trapezio globale_y | C12, C13, C15, C20, C21, C22, C23, C25, C29, C30, C31, C32 |
-| carico d'asta trapezio locale_y | C17, C45 |
-| trapezio parziale | C12, C15, C17, C20, C21, C22 |
+| carico d'asta concentrato locale_y | C37, C45, C46 |
+| carico d'asta trapezio globale_x | C37, C46 |
+| carico d'asta trapezio globale_y | C12, C13, C15, C20, C21, C22, C23, C25, C29, C30, C31, C32, C46 |
+| carico d'asta trapezio locale_y | C17, C45, C46 |
+| trapezio parziale | C12, C15, C17, C20, C21, C22, C46 |
 | cedimento ux | C35 |
 | cedimento uy | C11, C16, C21, C25, C26, C29, C30, C31, C32 |
 | cedimento rz | C35 |
 | ΔT uniforme | C14, C23 |
 | ΔT a farfalla | C14, C18, C19, C23, C27, C31, C32 |
-| combinazione di casi | C10, C23, C24, C26, C27, C30, C31, C32, C34, C37, C43, C44, C45 |
+| combinazione di casi | C10, C23, C24, C26, C27, C30, C31, C32, C34, C37, C43, C44, C45, C46 |
 
-45 casi; 34 funzioni coperte su 34.
+46 casi; 34 funzioni coperte su 34.
 
 ## C39, mensola su tre molle (Valentina, Daniela, 02/12)
 
@@ -482,6 +482,21 @@ Risultati:
 - momento a 3 m: 12·3 − 2·3³/6 + 2·3 = 33 kNm.
 
 7 valori a mano, superati nei tre percorsi. Carichi d'asta coperti per tipo, direzione e orientamento: da 17 a 21 su 27.
+
+## C46, trapezi su una colonna (Valentina, Daniela, 10/12)
+
+Colonna IPE 300 a mensola da (0; 0) a (0; 4), incastrata al piede; asse locale x verso l'alto, y locale = (−1; 0). Combinazione TOT di quattro casi:
+- A trapezio orizzontale da 0 al piede a 6 kN/m in testa: 12 kN a 8/3 m;
+- B trapezio verticale (assiale) da −6 a −2 kN/m: −16 kN;
+- C trapezio normale all'asta da 0 a 3 kN/m fra 1 e 4 m (verso −x): 4,5 kN a 3 m;
+- D forza normale all'asta 5 kN a 2 m (verso −x).
+
+Risultati:
+- reazioni: Rx = −(12 − 4,5 − 5) = −2,5 kN; Ry = 16 kN; Mz = 8/3·12 − 3·4,5 − 2·5 = 8,5 kNm;
+- sforzo normale: N(x) = −16 + 6x − x²/2, quindi −16 kN al piede e −6 kN a 2 m;
+- momento a 2 m: con i soli carichi sopra la sezione, A dà 9 kN a 28/9 m e C 4 kN a 19/6 m in verso opposto, per cui |M(2)| = 10 − 14/3 = 16/3 = 5,33 kNm.
+
+7 valori a mano, superati nei tre percorsi. Carichi d'asta coperti per tipo, direzione e orientamento: da 21 a 25 su 27. Restano l'uniforme in direzione locale su un'asta orizzontale e il trapezio assiale (globale_x) su un'asta orizzontale.
 
 ## File
 

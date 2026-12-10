@@ -1,0 +1,46 @@
+{
+  "caso": "TOT",
+  "formule": {
+    "risultanti": "A 12 kN a 8/3 m; B −16 kN assiale; C −4,5 kN in x a 3 m; D −5 kN in x a 2 m",
+    "momento al piede": "Mo = −(8/3·12 − 3·4,5 − 2·5) = −8,5 kNm; reazione Mz = 8,5 kNm",
+    "assiale": "N(x) = −16 + 6x − x²/2 (compressione negativa)",
+    "momento a 2 m": "A sopra la sezione: 9 kN a 28/9 m; C: 4 kN a 19/6 m verso −x; |M(2)| = 10 − 14/3 = 16/3 kNm"
+  },
+  "valori": [
+    {
+      "grandezza": "Rx nodo 1",
+      "valore": -2.5,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "Ry nodo 1",
+      "valore": 16.0,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "Mz nodo 1 (reazione)",
+      "valore": 8.5,
+      "unita": "kNm"
+    },
+    {
+      "grandezza": "N asta 1 x=0",
+      "valore": -16.0,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "N asta 1 x=2",
+      "valore": -6.0,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "|M| asta 1 x=0",
+      "valore": 8.5,
+      "unita": "kNm"
+    },
+    {
+      "grandezza": "|M| asta 1 x=2",
+      "valore": 5.333333333333334,
+      "unita": "kNm"
+    }
+  ]
+}

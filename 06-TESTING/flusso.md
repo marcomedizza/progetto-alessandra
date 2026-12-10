@@ -294,7 +294,7 @@ Nessun errore nella console. Firefox non provato (non disponibile nell'ambiente 
 | Scenario | 10/12 (Renata, Vittoria; `esegui_scenari.py`) |
 |---|---|
 | 17 script | superati; viste estese a C46 |
-| Controllo a vista di C46, combinazione TOT (Irene, Mariana) | 8,5 kNm al piede come la soluzione a mano; frecce assiali del trapezio B di lato (D37). Le frecce dei trapezi orizzontali A e C, di verso opposto, e il diagramma si sovrappongono in parte dallo stesso lato: leggibile, nessun difetto registrato |
+| Controllo a vista di C46, combinazione TOT (Irene, Mariana) | 8,5 kNm al piede come la soluzione a mano; frecce assiali del trapezio B di lato (D37). Le frecce del trapezio A (verso +x) cadono a sinistra, dallo stesso lato del diagramma, e lo coprono in parte; quelle di C e D (verso −x) sono a destra. Leggibile, nessun difetto registrato |
 
 ## Difetti
 

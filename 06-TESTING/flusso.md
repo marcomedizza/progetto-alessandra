@@ -291,6 +291,11 @@ Nessun errore nella console. Firefox non provato (non disponibile nell'ambiente 
 | 17 script | superati; viste estese a C45 |
 | Controllo a vista di C45, combinazione TOT (Irene, Mariana) | 33 kNm a metà campata come la soluzione a mano; frecce assiali disegnate di lato (D37). Il massimo vero è 33,08 kNm a √10 m: l'etichetta riporta il valore campionato perché sull'asta c'è una forza concentrata (D28), scarto 0,25 % |
 
+| Scenario | 10/12 (Renata, Vittoria; `esegui_scenari.py`) |
+|---|---|
+| 17 script | superati; viste estese a C46 |
+| Controllo a vista di C46, combinazione TOT (Irene, Mariana) | 8,5 kNm al piede come la soluzione a mano; frecce assiali del trapezio B di lato (D37). Le frecce dei trapezi orizzontali A e C, di verso opposto, e il diagramma si sovrappongono in parte dallo stesso lato: leggibile, nessun difetto registrato |
+
 ## Difetti
 
 | N. | Data | Scenario | Descrizione | Gravità | Stato | Assegnata a |

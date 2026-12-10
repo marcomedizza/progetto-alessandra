@@ -1,6 +1,6 @@
-# Rapporto di confronto del solutore — 09/12/2026
+# Rapporto di confronto del solutore — 10/12/2026
 
-**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 08/12
+**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 09/12
 
 **Calcolo**: telaio2d v0.4 con il convertitore v0.5; schema v1.2.
 
@@ -55,10 +55,11 @@
 | C43 Colonna a mensola, carichi assiali, orizzontali e locali | 7 superati, 0 non superati | 0 | 0 |
 | C44 Falda inclinata, carichi verticali e orizzontali globali | 5 superati, 0 non superati | 0 | 0 |
 | C45 Trave appoggiata, carichi assiali e in direzione locale | 7 superati, 0 non superati | 0 | 0 |
+| C46 Colonna a mensola, trapezi e forza normale all'asta | 7 superati, 0 non superati | 0 | 0 |
 
-**Novità del 09/12**
-- Caso nuovo **C45**, trave appoggiata con carichi assiali e in direzione locale (Valentina, Daniela): 7 valori a mano superati, 0 scostamenti nei confronti completi.
-- C1–C45 nei tre percorsi: 269 valori attesi, 0 non superati. Le righe C1–C44 sono identiche al 08/12.
-- Carichi d'asta per tipo, direzione e orientamento: 21 su 27 (informativo). Sovrapposizione: 58 combinazioni su 58.
+**Novità del 10/12**
+- Caso nuovo **C46**, colonna con trapezi e forza normale all'asta (Valentina, Daniela): 7 valori a mano superati, 0 scostamenti nei confronti completi.
+- C1–C46 nei tre percorsi: 276 valori attesi, 0 non superati. Le righe C1–C45 sono identiche al 09/12.
+- Carichi d'asta per tipo, direzione e orientamento: 25 su 27 (informativo). Sovrapposizione: 60 combinazioni su 60.
 
-**Altre prove**: `test_app.py` 45 superate (valori a mano C34–C45, 75 valori); `prove_modifica.mjs` 8 e `prove_risultati.mjs` 8; `esegui_scenari.py` 17 script su 17.
+**Altre prove**: `test_app.py` 45 superate (valori a mano C34–C46, 82 valori); `prove_modifica.mjs` 8 e `prove_risultati.mjs` 8; `esegui_scenari.py` 17 script su 17.

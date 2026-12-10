@@ -169,6 +169,19 @@ Letti il 09/12 dal dizionario e dai sorgenti della documentazione (`group-locati
 
 **Corrispondenze con lo schema strutturale**: nessuna.
 
+## Aggiunta del 10/12: `ZoneControl:Thermostat`, `ThermostatSetpoint:DualSetpoint` (Benedetta)
+
+`Sizing:Zone`, indicato nell'assegnazione, è nel confronto dal 02/12. Letti il 10/12 dallo stesso dizionario (ramo `develop`):
+
+| Oggetto | Campi | Contenuto | Predefiniti |
+|---|---|---|---|
+| `ZoneControl:Thermostat` | 12 | zona o elenco di zone; programma del tipo di controllo (0 nessun termostato, 1 solo riscaldamento, 2 solo raffrescamento, 3 un solo valore per entrambi, 4 doppio punto di regolazione); differenza fra temperatura di intervento e punto di regolazione; fino a 4 coppie tipo-nome degli oggetti di regolazione | differenza 0 |
+| `ThermostatSetpoint:DualSetpoint` | 3 | nome; programma della temperatura di riscaldamento; programma della temperatura di raffrescamento | — |
+
+**Corrispondenze**: nessuna con lo schema strutturale.
+
+**Nota per il modello energetico separato**: con l'impianto ideale (03/12) servono un `ZoneControl:Thermostat` di tipo 4 e un `ThermostatSetpoint:DualSetpoint` con due programmi orari (`Schedule:Compact`, 09/12). Per un calcolo con temperature interne costanti di 20 °C in riscaldamento e 26 °C in raffrescamento, i valori convenzionali italiani, basterebbero due programmi costanti. Resta da verificare che, con impianto ideale e termostato a doppio punto, il fabbisogno dinamico sia confrontabile con quello del calcolo mensile. Questo non è stato verificato.
+
 ## Corrispondenza con lo schema dati v1.2
 
 | Schema v1.2 | Unità | epJSON | Unità | Relazione |

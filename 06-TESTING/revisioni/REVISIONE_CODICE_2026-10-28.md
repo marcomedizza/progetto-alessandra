@@ -590,3 +590,12 @@ Il lavoro del 26/11 era pronto ma non è stato inviato al remoto prima della sos
 | 146 | `02-FRONTEND-3D/risultati.js` | Su C45 l'etichetta del massimo in campata riporta 33 kNm (valore campionato) invece di 33,08 (massimo vero), per la regola D28 sulle aste con forze concentrate. È lo scarto atteso da quella regola; un massimo interno esatto anche con forze concentrate richiederebbe di spezzare l'interpolazione nei punti di carico | bassa | accettato |
 
 **Punti aperti**: 7, 8 e 9 invariati; 142–144 senza novità.
+
+**Revisione del codice nuovo del 10/12** (Marisa)
+
+| # | File | Osservazione | Gravità | Esito |
+|---|---|---|---|---|
+| 147 | `06-TESTING/casi/genera_casi.py` | C46 calcola il momento interno a 2 m con i baricentri dei tratti di trapezio sopra la sezione (28/9 e 19/6 m), scritti come numeri ricavati a mano e non con una formula generale. È una scelta corretta per un valore atteso, perché resta indipendente dal codice da provare | — | nessun intervento |
+| 148 | `06-TESTING/casi/copertura.py` | Restano 2 combinazioni di carico scoperte su 27 (uniforme locale_y e trapezio globale_x su asta orizzontale). La prima equivale a un uniforme globale_y già provato, se l'asta va da sinistra a destra; la seconda è un trapezio assiale su trave, come C46 B ma in orizzontale | bassa | accettato |
+
+**Punti aperti**: 7, 8 e 9 invariati.

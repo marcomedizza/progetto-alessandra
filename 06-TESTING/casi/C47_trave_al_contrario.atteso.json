@@ -1,0 +1,45 @@
+{
+  "caso": "TOT",
+  "formule": {
+    "A": "y locale = (0; −1): q = +5 verso il basso; R1 = R2 = qL/2 = 15 kN; M(L/2) = qL²/8 = 22,5 kNm",
+    "B": "risultante 18 kN verso +x alla cerniera: Rx1 = −18 kN; N(s) = −(36 − s²)/2 (compressione)",
+    "spostamento": "accorciamento ∫|N|ds/EA = 72/EA: il nodo 2 si avvicina al nodo 1, ux2 = +72/EA"
+  },
+  "valori": [
+    {
+      "grandezza": "Rx nodo 1",
+      "valore": -18.0,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "Ry nodo 1",
+      "valore": 15.0,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "Ry nodo 2",
+      "valore": 15.0,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "N asta 1 x=0",
+      "valore": -18.0,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "N asta 1 x=3",
+      "valore": -13.5,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "|M| asta 1 x=3",
+      "valore": 22.5,
+      "unita": "kNm"
+    },
+    {
+      "grandezza": "ux nodo 2",
+      "valore": 6.371625029866992e-05,
+      "unita": "m"
+    }
+  ]
+}

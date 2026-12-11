@@ -114,10 +114,15 @@ def attese_dallo_schema():
     return out
 
 
+# 27 combinazioni di tipo, direzione e orientamento dell'asta; tutte coperte dall'11/12 (C47), controllate da test_app.py
+COMBINAZIONI_CARICO = list(itertools.product(("distribuito_uniforme", "concentrato", "distribuito_trapezio"),
+                                             ("globale_x", "globale_y", "locale_y"), ("orizzontale", "verticale", "inclinata")))
+
+
 def carichi_per_orientamento(modelli):
     """Carichi d'asta per tipo × direzione × orientamento dell'asta (08/12, Valentina, Daniela): 27 combinazioni.
-    Informativo, non entra nel conteggio delle funzioni: mostra dove un errore di proiezione o di segno passerebbe
-    inosservato perché nessun caso lo prova."""
+    Non entra nel conteggio delle funzioni dello schema; dall'11/12 test_app.py richiede che siano tutte coperte,
+    perché una combinazione scoperta è un punto dove un errore di proiezione o di segno passerebbe inosservato."""
     cop = {}
     for m in modelli:
         nodi, aste = {n["id"]: n for n in m["nodi"]}, {a["id"]: a for a in m["aste"]}
@@ -155,10 +160,11 @@ def main():
             with open(p, encoding="utf-8") as fh:
                 modelli.append(json.load(fh))
     cop = carichi_per_orientamento(modelli)
-    tutte = list(itertools.product(("distribuito_uniforme", "concentrato", "distribuito_trapezio"),
-                                   ("globale_x", "globale_y", "locale_y"), ("orizzontale", "verticale", "inclinata")))
-    print(f"\nCarichi d'asta per tipo, direzione e orientamento (informativo): {sum(k in cop for k in tutte)} su {len(tutte)}")
-    print("Senza casi:", "; ".join(" ".join(k) for k in tutte if k not in cop))
+    tutte = COMBINAZIONI_CARICO
+    print(f"\nCarichi d'asta per tipo, direzione e orientamento (controllato da test_app.py dall'11/12): {sum(k in cop for k in tutte)} su {len(tutte)}")
+    scoperte = [" ".join(k) for k in tutte if k not in cop]
+    if scoperte:
+        print("Senza casi:", "; ".join(scoperte))
 
 
 if __name__ == "__main__":

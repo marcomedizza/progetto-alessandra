@@ -1715,6 +1715,49 @@ def c46():
     return m, atteso
 
 
+def c47():
+    """Trave IPE 300 appoggiata, L = 6 m, definita da destra a sinistra: nodo 1 in (6; 0) con cerniera, nodo 2 in (0; 0)
+    con carrello (Valentina, Daniela, 11/12). Asse locale x = (−1; 0), quindi y locale = (0; −1), verso il basso.
+
+    A uniforme locale_y +5 kN/m: con l'asta percorsa al contrario è un carico verso il basso.
+    B trapezio globale_x da 0 (nodo 1) a 6 kN/m (nodo 2), verso +x: spinge verso la cerniera e comprime la trave.
+    """
+    L, q, qx = 6.0, 5.0, 6.0
+    EA = E_ACC * IPE300["A"]
+    m = trave("C47", "Trave appoggiata percorsa da destra a sinistra, carico locale e trapezio assiale",
+              "Trave IPE 300 da (6; 0) a (0; 0), L = 6 m, cerniera nel nodo 1 a destra e carrello nel nodo 2 a sinistra; "
+              "casi: A uniforme normale all'asta +5 kN/m (locale_y, che qui punta verso il basso); B trapezio "
+              "orizzontale verso +x da 0 a 6 kN/m dal nodo 1 al nodo 2; combinazione A + B (Valentina, Daniela).",
+              [{"id": 1, "x": L, "y": 0}, {"id": 2, "x": 0, "y": 0}],
+              [{"id": 1, "nodo_i": 1, "nodo_j": 2, "materiale": "S275", "sezione": "IPE300"}],
+              [{"nodo": 1, "ux": True, "uy": True}, {"nodo": 2, "uy": True}],
+              {"id": "A", "nome": "Uniforme normale all'asta", "categoria": "Q",
+               "carichi_aste": [{"asta": 1, "tipo": "distribuito_uniforme", "direzione": "locale_y", "q": q}]}, 13)
+    m["schema_version"] = "1.1"
+    m["casi_di_carico"] += [
+        {"id": "B", "nome": "Trapezio assiale", "categoria": "Q",
+         "carichi_aste": [{"asta": 1, "tipo": "distribuito_trapezio", "direzione": "globale_x", "q_i": 0.0, "q_j": qx,
+                           "a": 0.0, "b": L}]}]
+    m["combinazioni"] = [{"id": "TOT", "nome": "A + B", "tipo": "SLE_rara", "coefficienti": {"A": 1, "B": 1}}]
+    m["progetto"]["data"] = "2026-12-11"
+    # B: q(s) = s kN/m lungo l'asse locale s dal nodo 1; i carichi oltre la sezione spingono verso la cerniera
+    N = lambda s_: -(L ** 2 - s_ ** 2) / 2 * (qx / L)
+    accorc = (qx / L) * (L ** 3 - L ** 3 / 3) / 2 / EA      # ∫|N| ds / EA = 72/EA
+    atteso = {"caso": "TOT", "formule": {
+        "A": "y locale = (0; −1): q = +5 verso il basso; R1 = R2 = qL/2 = 15 kN; M(L/2) = qL²/8 = 22,5 kNm",
+        "B": "risultante 18 kN verso +x alla cerniera: Rx1 = −18 kN; N(s) = −(36 − s²)/2 (compressione)",
+        "spostamento": "accorciamento ∫|N|ds/EA = 72/EA: il nodo 2 si avvicina al nodo 1, ux2 = +72/EA"},
+        "valori": [
+            {"grandezza": "Rx nodo 1", "valore": -qx * L / 2, "unita": "kN"},
+            {"grandezza": "Ry nodo 1", "valore": q * L / 2, "unita": "kN"},
+            {"grandezza": "Ry nodo 2", "valore": q * L / 2, "unita": "kN"},
+            {"grandezza": "N asta 1 x=0", "valore": N(0.0), "unita": "kN"},
+            {"grandezza": "N asta 1 x=3", "valore": N(3.0), "unita": "kN"},
+            {"grandezza": "|M| asta 1 x=3", "valore": q * L ** 2 / 8, "unita": "kNm"},
+            {"grandezza": "ux nodo 2", "valore": accorc, "unita": "m"}]}
+    return m, atteso
+
+
 if __name__ == "__main__":
     for nome, f in (("C1_trave_appoggiata", c1), ("C2_mensola", c2), ("C3_portale_forza_orizzontale", c3),
                     ("C4_portale_carico_uniforme", c4), ("C5_telaio_due_piani", c5),
@@ -1744,7 +1787,8 @@ if __name__ == "__main__":
                     ("C42_incastro_cedevole", c42),
                     ("C43_colonna_carichi_assiali", c43), ("C44_falda_carichi_globali", c44),
                     ("C45_trave_carichi_assiali_locali", c45),
-                    ("C46_colonna_trapezi", c46)):
+                    ("C46_colonna_trapezi", c46),
+                    ("C47_trave_al_contrario", c47)):
         m, a = f()
         scrivi(nome + ".json", m)
         scrivi(nome + ".atteso.json", a)

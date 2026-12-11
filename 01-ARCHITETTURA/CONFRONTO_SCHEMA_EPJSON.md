@@ -182,6 +182,19 @@ Letti il 09/12 dal dizionario e dai sorgenti della documentazione (`group-locati
 
 **Nota per il modello energetico separato**: con l'impianto ideale (03/12) servono un `ZoneControl:Thermostat` di tipo 4 e un `ThermostatSetpoint:DualSetpoint` con due programmi orari (`Schedule:Compact`, 09/12). Per un calcolo con temperature interne costanti di 20 °C in riscaldamento e 26 °C in raffrescamento, i valori convenzionali italiani, basterebbero due programmi costanti. Resta da verificare che, con impianto ideale e termostato a doppio punto, il fabbisogno dinamico sia confrontabile con quello del calcolo mensile. Questo non è stato verificato.
 
+## Aggiunta del 11/12: `ZoneHVAC:EquipmentList`, `ZoneHVAC:EquipmentConnections` (Benedetta)
+
+`Sizing:Zone` è nel confronto dal 02/12. Letti l'11/12 dallo stesso dizionario (ramo `develop`):
+
+| Oggetto | Campi | Contenuto | Predefiniti |
+|---|---|---|---|
+| `ZoneHVAC:EquipmentList` | 110 (estensibile a gruppi di 6) | nome; schema di ripartizione del carico fra gli impianti (sequenziale, uniforme, a parzializzazione uniforme, misto); per ogni impianto: tipo, nome, ordine in raffrescamento, ordine in riscaldamento o senza carico, frazioni sequenziali | SequentialLoad |
+| `ZoneHVAC:EquipmentConnections` | 8 | zona; elenco degli impianti; nodi d'aria di immissione, di estrazione, della zona e di ripresa; programma e base della frazione di ripresa | — |
+
+**Corrispondenze**: nessuna con lo schema strutturale.
+
+**Nota per il modello energetico separato**: con il solo impianto ideale (03/12) la catena minima per zona è `ZoneHVAC:EquipmentConnections` → `ZoneHVAC:EquipmentList`, con un solo impianto `ZoneHVAC:IdealLoadsAirSystem` in ordine 1 e 1, più i nodi d'aria di immissione e della zona. Il campo «memo» avverte che con più impianti l'ordine conta: quello più regolabile va simulato per ultimo. L'oggetto termostato (10/12) e questi due completano gli oggetti d'impianto necessari a un primo modello di fabbisogno.
+
 ## Corrispondenza con lo schema dati v1.2
 
 | Schema v1.2 | Unità | epJSON | Unità | Relazione |

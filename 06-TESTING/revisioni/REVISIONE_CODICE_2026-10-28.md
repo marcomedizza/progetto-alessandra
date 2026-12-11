@@ -599,3 +599,13 @@ Il lavoro del 26/11 era pronto ma non è stato inviato al remoto prima della sos
 | 148 | `06-TESTING/casi/copertura.py` | Restano 2 combinazioni di carico scoperte su 27 (uniforme locale_y e trapezio globale_x su asta orizzontale). La prima equivale a un uniforme globale_y già provato, se l'asta va da sinistra a destra; la seconda è un trapezio assiale su trave, come C46 B ma in orizzontale | bassa | accettato |
 
 **Punti aperti**: 7, 8 e 9 invariati.
+
+**Revisione del codice nuovo del 11/12** (Marisa)
+
+| # | File | Osservazione | Gravità | Esito |
+|---|---|---|---|---|
+| 148 | `06-TESTING/casi/copertura.py` | (dal 10/12) Due combinazioni di carico scoperte | bassa | **chiuso 11/12**: C47 le copre (27 su 27). Ha anche chiarito il dubbio sull'asta percorsa al contrario: il carico locale_y cambia verso, e convertitore, solutore e vista lo trattano allo stesso modo |
+| 149 | `03-BACKEND/servizio/test_app.py` | La copertura dei carichi è ora una condizione della prova di copertura: un caso tolto o modificato che lasci scoperta una combinazione la fa fallire (prova negativa: togliendo C47 la prova fallisce) | — | nessun intervento |
+| 150 | `06-TESTING/casi/genera_casi.py` | L'accorciamento di C47 è scritto come (qx/L)·(L³ − L³/3)/2/EA: è corretto (72/EA), ma la forma nasconde ∫(36 − s²)/2 ds. Andrebbe semplificato in un commento se lo si tocca ancora | bassa | accettato |
+
+**Punti aperti**: 7, 8 e 9 invariati.

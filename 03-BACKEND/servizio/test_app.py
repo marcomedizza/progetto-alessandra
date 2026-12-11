@@ -490,9 +490,17 @@ def test_copertura_dei_casi():
     assert [f for f in copertura.ATTESE if f not in usate] == []
     # punto 105 (25/11): ogni voce ricavata dallo schema è anche nell'elenco delle funzioni attese
     assert [f for f in copertura.attese_dallo_schema() if f not in copertura.ATTESE] == []
+    # 11/12: ogni combinazione di tipo, direzione e orientamento dei carichi d'asta ha almeno un caso (27 su 27)
+    modelli = []
+    for p in glob.glob(os.path.join(servizio.RADICE, "06-TESTING", "casi", "C*.json")):
+        if not p.endswith((".atteso.json", ".riferimento.json")):
+            with open(p, encoding="utf-8") as fh:
+                modelli.append(json.load(fh))
+    cop = copertura.carichi_per_orientamento(modelli)
+    assert [k for k in copertura.COMBINAZIONI_CARICO if k not in cop] == []
 
 
-def test_casi_c34_c46_dal_servizio():
+def test_casi_c34_c47_dal_servizio():
     # Natalia, 28/11: i valori a mano di C34-C38 (peso proprio e Mz, cedimenti rz e ux, molle, carichi locali
     # su asta inclinata, pattino) letti dalla risposta di /api/calcola, con le letture e le tolleranze di
     # verifica_casi.py
@@ -500,7 +508,7 @@ def test_casi_c34_c46_dal_servizio():
     import verifica_casi as vc
     import glob
     controllati = 0
-    for n in range(34, 47):   # C39 (tre molle) dal 02/12; C40 e C41 (pattino ux libero, mensola guidata) dal 04/12: C42 dal 06/12; C43 e C44 (carichi su colonna e falda) dal 08/12; C45 dal 09/12; C46 dal 10/12
+    for n in range(34, 48):   # C39 (tre molle) dal 02/12; C40 e C41 (pattino ux libero, mensola guidata) dal 04/12: C42 dal 06/12; C43 e C44 (carichi su colonna e falda) dal 08/12; C45 dal 09/12; C46 dal 10/12; C47 dal 11/12
         (p,) = [q for q in glob.glob(os.path.join(servizio.RADICE, "06-TESTING", "casi", f"C{n}_*.json"))
                 if not q.endswith((".atteso.json", ".riferimento.json"))]
         with open(p, encoding="utf-8") as fh:
@@ -515,7 +523,7 @@ def test_casi_c34_c46_dal_servizio():
             calc = vc.LETTURE[f"C{n}"][v["grandezza"]](ris)
             assert abs(calc - v["valore"]) <= max(vc.TOLL_ASS, vc.TOLL_REL * abs(v["valore"])), (n, v, calc)
             controllati += 1
-    assert controllati == 82  # 4 + 5 + 6 + 4 + 4 + 11 + 8 + 7 + 7 + 7 + 5 + 7 + 7 valori a mano
+    assert controllati == 89  # 4 + 5 + 6 + 4 + 4 + 11 + 8 + 7 + 7 + 7 + 5 + 7 + 7 + 7 valori a mano
 
 
 def test_sovrapposizione_con_cedimenti():

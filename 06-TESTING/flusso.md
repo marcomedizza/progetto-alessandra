@@ -296,6 +296,11 @@ Nessun errore nella console. Firefox non provato (non disponibile nell'ambiente 
 | 17 script | superati; viste estese a C46 |
 | Controllo a vista di C46, combinazione TOT (Irene, Mariana) | 8,5 kNm al piede come la soluzione a mano; frecce assiali del trapezio B di lato (D37). Le frecce del trapezio A (verso +x) cadono a sinistra, dallo stesso lato del diagramma, e lo coprono in parte; quelle di C e D (verso −x) sono a destra. Leggibile, nessun difetto registrato |
 
+| Scenario | 11/12 (Renata, Vittoria; `esegui_scenari.py`) |
+|---|---|
+| 17 script | superati; viste estese a C47 |
+| Controllo a vista di C47, combinazione TOT (Irene, Mariana) | trave definita da destra a sinistra: le frecce del carico locale_y positivo puntano in basso, come deve essere con y locale = (0; −1); 22,5 kNm a metà campata; frecce del trapezio assiale di lato (D37), crescenti verso il nodo 2 a sinistra |
+
 ## Difetti
 
 | N. | Data | Scenario | Descrizione | Gravità | Stato | Assegnata a |

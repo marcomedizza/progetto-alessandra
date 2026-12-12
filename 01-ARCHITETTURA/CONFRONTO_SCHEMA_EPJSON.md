@@ -195,6 +195,25 @@ Letti il 09/12 dal dizionario e dai sorgenti della documentazione (`group-locati
 
 **Nota per il modello energetico separato**: con il solo impianto ideale (03/12) la catena minima per zona è `ZoneHVAC:EquipmentConnections` → `ZoneHVAC:EquipmentList`, con un solo impianto `ZoneHVAC:IdealLoadsAirSystem` in ordine 1 e 1, più i nodi d'aria di immissione e della zona. Il campo «memo» avverte che con più impianti l'ordine conta: quello più regolabile va simulato per ultimo. L'oggetto termostato (10/12) e questi due completano gli oggetti d'impianto necessari a un primo modello di fabbisogno.
 
+## Aggiunta del 12/12: `SizingPeriod:DesignDay`, `Output:Table:SummaryReports`, `OutputControl:Table:Style` (Benedetta)
+
+L'assegnazione suggeriva `Sizing:System` e `AirLoopHVAC`. `Sizing:System` è nel confronto dal 02/12. `AirLoopHVAC` (11 campi: rete di distribuzione, controllori, nodi lato fornitura e lato domanda) descrive un impianto centralizzato ad aria. Con l'impianto ideale (03/12 e 11/12) non serve, quindi non è stato analizzato.
+
+Sono stati letti invece i tre oggetti che mancano per far girare il primo modello di fabbisogno e leggerne i risultati. Fonte: dizionario `idd/Energy+.idd.in`, ramo `develop`, letto il 12/12.
+
+| Oggetto | Campi | Contenuto | Predefiniti |
+|---|---|---|---|
+| `SizingPeriod:DesignDay` | 28 | nome, mese, giorno, tipo di giorno (obbligatori); temperatura massima a bulbo secco ed escursione giornaliera; condizione di umidità (bulbo umido, rugiada, titolo, entalpia o programmi); pressione barometrica; velocità e direzione del vento (obbligatori); pioggia, neve, ora legale; modello solare (cielo sereno ASHRAE, Zhang-Huang, ASHRAE tau, programma); numero massimo di giorni di avviamento | escursione 0; modificatore `DefaultMultipliers`; umidità `WetBulb`; modello solare `ASHRAEClearSky` |
+| `Output:Table:SummaryReports` | estensibile, 1 campo per voce | elenco dei prospetti predefiniti da produrre, ad esempio `AllSummary`, `AllSummaryAndSizingPeriod`, `AllMonthly`, `AnnualBuildingUtilityPerformanceSummary`, `InputVerificationandResultsSummary` | nessuno |
+| `OutputControl:Table:Style` | 3 | separatore delle colonne (virgola, tabulazione, fisso, HTML, XML e loro combinazioni); conversione delle unità (J in kWh, MJ o GJ, unità anglosassoni); formattazione dei numeri | `Comma`, `None`, `Yes` |
+
+**Corrispondenze**: nessuna con lo schema strutturale.
+
+**Nota per il modello energetico separato**:
+- `SizingPeriod:DesignDay` è il giorno di progetto con cui EnergyPlus dimensiona `Sizing:Zone` (02/12) e l'impianto ideale. Il profilo giornaliero è costruito dalla temperatura massima e dall'escursione, non da una temperatura minima esterna costante come nel calcolo del carico termico di progetto secondo UNI EN 12831. I due valori quindi non sono confrontabili senza una scelta esplicita: ad esempio escursione 0 e temperatura massima pari alla temperatura esterna di progetto del comune. **È una scelta da far confermare a Marco**; la corrispondenza non è verificata.
+- Per avere il fabbisogno in kWh, come nei prospetti della Legge 10, basta `OutputControl:Table:Style` con conversione `JtoKWH`. Il predefinito `None` lascia i valori in J.
+- `AllSummary` comprende i prospetti annuali. Per i valori mensili serve `AllSummaryAndMonthly`.
+
 ## Corrispondenza con lo schema dati v1.2
 
 | Schema v1.2 | Unità | epJSON | Unità | Relazione |

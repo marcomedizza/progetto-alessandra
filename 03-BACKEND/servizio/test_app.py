@@ -526,6 +526,35 @@ def test_casi_c34_c47_dal_servizio():
     assert controllati == 89  # 4 + 5 + 6 + 4 + 4 + 11 + 8 + 7 + 7 + 7 + 5 + 7 + 7 + 7 valori a mano
 
 
+def test_equilibrio_globale_dal_servizio():
+    # Natalia, 12/12: le reazioni restituite da /api/calcola equilibrano i carichi di ogni caso e combinazione
+    # di C1-C47 (ΣX, ΣY, ΣM attorno all'origine); le risultanti dei carichi sono quelle di prova_equilibrio.py,
+    # integrate dai dati del caso senza passare dal solutore
+    sys.path.insert(0, os.path.join(servizio.RADICE, "06-TESTING", "casi"))
+    import prova_equilibrio as pe
+    import glob
+    import math
+    controllati = 0
+    for p in glob.glob(os.path.join(servizio.RADICE, "06-TESTING", "casi", "C*.json")):
+        if p.endswith((".atteso.json", ".riferimento.json")):
+            continue
+        with open(p, encoding="utf-8") as fh:
+            m = json.load(fh)
+        nodi = {n["id"]: (n["x"], n["y"]) for n in m["nodi"]}
+        dim = max(1.0, max(math.hypot(x, y) for x, y in nodi.values()))
+        for tipo, elenco in (("caso", m["casi_di_carico"]), ("combinazione", m.get("combinazioni", []))):
+            for c in elenco:
+                r = client.post(f"/api/calcola?{tipo}={c['id']}", json=m)
+                assert r.status_code == 200, (p, c["id"], r.text[:200])
+                X, Y, M, scala = pe.risultante(m, c["id"])
+                for re in r.json()["risultati"][0]["reazioni"]:
+                    x, y = nodi[re["nodo"]]
+                    X, Y, M = X + re["Rx"], Y + re["Ry"], M + x * re["Ry"] - y * re["Rx"] + re["Mz"]
+                assert max(abs(X), abs(Y), abs(M)) <= pe.TOLL * max(1.0, scala * dim), (p, c["id"], X, Y, M)
+                controllati += 1
+    assert controllati == 91
+
+
 def test_sovrapposizione_con_cedimenti():
     # Carla, 29/11: ogni combinazione (cedimenti compresi) coincide con un unico caso già scalato risolto dal Fortran
     sys.path.insert(0, os.path.join(servizio.RADICE, "04-FORTRAN-SOLVER"))

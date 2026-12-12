@@ -12,7 +12,7 @@
 | 6 | `04-FORTRAN-SOLVER/src/telaio2d.f90` | Matrice piena ed eliminazione di Gauss: memoria e tempo crescono con il cubo dei gradi di libertà. Adeguato per il prototipo, non per modelli reali (oltre qualche centinaio di nodi) | media | aperto: matrice a banda o LAPACK (Elisa) |
 | 7 | `04-FORTRAN-SOLVER/src/telaio2d.f90` | L'uscita segue l'ordine di ingresso dei nodi; il riferimento Python li ordina per identificativo. Chi legge i risultati deve usare gli identificativi | bassa | aperto, documentato |
 | 8 | `03-BACKEND/converter/converti.py` | La deformabilità assiale trascurata si ottiene moltiplicando l'area per 10⁶: funziona ma peggiora il condizionamento (scarti dell'ordine di 10⁻⁹ kN sulle somme delle reazioni) | bassa | aperto: vincolo cinematico esatto nella versione successiva |
-| 9 | `04-FORTRAN-SOLVER/build.sh` | Compilazione unica con controllo dei limiti degli array: utile in prova, rallenta l'uso reale | bassa | aperto: due configurazioni (prova e rilascio) |
+| 9 | `04-FORTRAN-SOLVER/build.sh` | Compilazione unica con controllo dei limiti degli array: utile in prova, rallenta l'uso reale | bassa | **chiuso 12/12**: due configurazioni (prova e rilascio); il rallentamento misurato è circa il 25 % (vedi punto 152) |
 | 10 | `03-BACKEND/servizio/app.py` | Nessun limite alla dimensione del modello ricevuto | media | aperto: limite di nodi e aste prima della messa in rete |
 | 11 | `02-FRONTEND-3D/risultati.js` | Deformata lungo le aste con cerniere interne ancora approssimata (rotazione di estremità non restituita dal solutore) | bassa | aperto (Mariana, Elisa) |
 
@@ -609,3 +609,16 @@ Il lavoro del 26/11 era pronto ma non è stato inviato al remoto prima della sos
 | 150 | `06-TESTING/casi/genera_casi.py` | L'accorciamento di C47 è scritto come (qx/L)·(L³ − L³/3)/2/EA: è corretto (72/EA), ma la forma nasconde ∫(36 − s²)/2 ds. Andrebbe semplificato in un commento se lo si tocca ancora | bassa | accettato |
 
 **Punti aperti**: 7, 8 e 9 invariati.
+
+**Revisione del codice nuovo del 12/12** (Marisa)
+
+| # | File | Osservazione | Gravità | Esito |
+|---|---|---|---|---|
+| 151 | `06-TESTING/casi/prova_equilibrio.py` | Le risultanti dei carichi sono integrate dai dati del caso, senza le forze d'incastro del solutore: la prova è indipendente da `carichi_locali` di riferimento, convertitore e Fortran. Una direzione o un tipo di carico non previsto solleva un errore invece di essere ignorato. Due prove negative: y locale invertito (14 controlli falliti) e coppie nodali ignorate (3). Limite: l'equilibrio globale non rileva gli errori che lasciano invariate le reazioni, ad esempio un diagramma interno sbagliato; restano necessari i valori a mano e il confronto completo | — | nessun intervento |
+| 152 | `04-FORTRAN-SOLVER/build.sh` | Punto 9 chiuso con due binari. Un argomento sconosciuto termina con codice 2 invece di compilare in silenzio. Il binario di rilascio dà risultati identici (C1–C47, equilibrio, prestazioni). Il guadagno di tempo è modesto: il servizio resta sul binario di prova | bassa | accettato |
+| 153 | `02-FRONTEND-3D/vista.js` | D38: il lato delle frecce assiali è scelto in coordinate globali (sopra; a sinistra per le aste verticali), non più dal verso dell'asta. Fra tutti i casi cambia solo il trapezio di C47. Per N e V resta la convenzione del semipiano +y locale, quindi in C47 sono disegnati sotto; è corretto perché le etichette portano il segno | bassa | accettato |
+
+**Punto 7**: invariato e documentato. **Punto 8** (area ×10⁶ per la rigidezza assiale infinita): la prova dell'equilibrio comprende C33 e gli altri casi con `deformabilita_assiale` falsa. Il residuo resta sotto 1e-6 della scala dei carichi, quindi il condizionamento non pregiudica l'equilibrio globale. Il vincolo cinematico esatto resta da fare.
+
+**Punti aperti**: 7 e 8.
+

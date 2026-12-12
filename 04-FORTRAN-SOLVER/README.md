@@ -3,7 +3,7 @@
 Telai piani, statica lineare, metodo degli spostamenti (Elisa, compilazione Ottavia).
 
 - Sorgente: `src/telaio2d.f90` (Fortran 2008, nessuna libreria esterna)
-- Compilazione: `./build.sh` (richiede gfortran) → `bin/telaio2d`
+- Compilazione: `./build.sh` (richiede gfortran) → `bin/telaio2d` (prova, con controllo dei limiti) e `bin/telaio2d_rilascio` (senza controllo); `./build.sh prova` o `./build.sh rilascio` per una sola. Il binario usato da convertitore e servizio si cambia con `TELAIO2D_BIN`
 - Uso: `bin/telaio2d input.txt output.txt [piena]`; il formato dei file è descritto in testa al sorgente. L'opzione `piena` usa la matrice piena della v0.1, per confronto
 - Uscita `ROTAZIONI_ASTE` (30/10, difetto D8): rotazioni delle due estremità di ogni asta. Alla cerniera interna sono ricavate dall'asta non condensata, imponendo il momento d'estremità nullo
 - Chiamata da Python: `esegui.py` (Ottavia), con tempo massimo di calcolo e messaggi d'errore puliti
@@ -177,3 +177,24 @@ Lo scarto relativo è quello tra gli spostamenti dei due metodi. In tutti i casi
 - la prova controlla anche che il solutore applichi il peso proprio come γ·A;
 - prova negativa: con il peso proprio non moltiplicato per il coefficiente, le due combinazioni di C34 falliscono (scarto 23 %);
 - la prova ora indica quali funzioni dello schema compaiono nelle combinazioni superate. Sono 32 su 32, compresi trapezi parziali, molle kx, ky e kr, cerniere e carichi locali delle aste inclinate (C34–C38).
+
+**Due configurazioni di compilazione (Ottavia, 12/12, punto 9)**: `build.sh` produce due binari dallo stesso sorgente.
+- `bin/telaio2d` (prova) mantiene `-fcheck=bounds` e resta il predefinito per prove, servizio e interfaccia.
+- `bin/telaio2d_rilascio` è compilato senza controllo dei limiti.
+
+Verifiche del binario di rilascio (`TELAIO2D_BIN=…/telaio2d_rilascio`):
+- `verifica_casi.py --fortran`: C1–C47 superati;
+- `prova_equilibrio.py --fortran`: 91 casi e combinazioni su 91;
+- `prova_prestazioni.py`: stessi scarti e stesse somme delle reazioni.
+
+| Telaio | gdl | Prova [s] | Rilascio [s] |
+|---|---|---|---|
+| 12×50 (banda) | 1989 | 0,030 | 0,019 |
+| 12×50 (matrice piena) | 1989 | 0,258 | 0,188 |
+| 20×100 (banda) | 6363 | 0,092 | 0,106 |
+| 30×150 (banda) | 14043 | 0,320 | 0,238 |
+
+Il guadagno è modesto, circa il 25 % sui modelli più grandi, e dentro il rumore della misura su 20×100. Un solo passaggio, quindi le cifre sono indicative. Con tempi sotto il mezzo secondo anche a 14 000 gradi di libertà, il controllo dei limiti costa poco. **Raccomandazione**: il servizio resta sul binario di prova, che intercetta un indice fuori dai limiti invece di produrre risultati sbagliati in silenzio. Il binario di rilascio va usato solo se un modello reale ne dimostra il bisogno.
+
+Compilazione del 12/12: 6,6 s per i due binari; solo i due avvisi `-Wcompare-reals` voluti (righe 165 e 504).
+

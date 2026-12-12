@@ -60,8 +60,8 @@
 
 **Novità del 12/12**
 - Nessun caso nuovo: con 34 funzioni su 34 e 27 combinazioni di carico su 27, Valentina e Daniela hanno consolidato la serie invece di aggiungere un C48.
-- Prova nuova : equilibrio globale (ΣX, ΣY, ΣM) di tutti i 91 casi e combinazioni, con le risultanti integrate dai dati del caso. **91 su 91** nei tre percorsi (riferimento, Fortran, servizio), anche con il binario di rilascio. Lo stesso controllo è in  (Natalia).
+- Prova nuova `06-TESTING/casi/prova_equilibrio.py`: equilibrio globale (ΣX, ΣY, ΣM) di tutti i 91 casi e combinazioni, con le risultanti integrate dai dati del caso. **91 su 91** nei tre percorsi (riferimento, Fortran, servizio), anche con il binario di rilascio. Lo stesso controllo è in `test_app.py` (Natalia).
 - C1–C47 nei tre percorsi: 283 valori attesi, 0 non superati; righe identiche all'11/12.
-- Binario di rilascio (, punto 9): C1–C47 superati, risultati identici al binario di prova.
+- Binario di rilascio (`build.sh`, punto 9): C1–C47 superati, risultati identici al binario di prova.
 
-**Altre prove**:  46 superate;  8 e  8;  17 su 17, prima e dopo D38; sovrapposizione 62 su 62; copertura 34 su 34 per le funzioni e 27 su 27 per i carichi.
+**Altre prove**: `test_app.py` 46 superate; `prove_modifica.mjs` 8 e `prove_risultati.mjs` 8; `esegui_scenari.py` 17 su 17, prima e dopo D38; sovrapposizione 62 su 62; copertura 34 su 34 per le funzioni e 27 su 27 per i carichi.

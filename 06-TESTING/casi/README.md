@@ -508,12 +508,27 @@ Combinazione TOT di due casi:
 
 7 valori a mano, superati nei tre percorsi. Con C47 i carichi d'asta coprono tutte le 27 combinazioni di tipo, direzione e orientamento.
 
+## Equilibrio globale di tutti i casi (Valentina, Daniela, 12/12)
+
+Con 34 funzioni su 34 e 27 combinazioni di carico su 27 coperte, il 12/12 si è scelto di non aggiungere un C48 e di consolidare la serie. Nuova prova: `prova_equilibrio.py`.
+
+Per ogni modello, ogni caso di carico e ogni combinazione, la prova controlla che le reazioni equilibrino i carichi: ΣX = 0, ΣY = 0 e ΣM = 0 attorno all'origine. Le risultanti dei carichi d'asta sono integrate direttamente dai dati del caso. Per il trapezio da a a b, con c = b − a, si usano R = (q_i + q_j)·c/2 e il momento statico c²·(q_i + 2·q_j)/6 rispetto ad a; il peso proprio vale −γ·A. Le forze d'incastro perfetto del solutore non entrano nel calcolo, quindi la prova è indipendente dalla rigidezza e controlla solo la statica.
+
+Le reazioni delle molle sono comprese. Gli 11 casi senza risultante, con soli cedimenti o soli carichi termici, devono dare reazioni autoequilibrate.
+
+Esito del 12/12: 91 casi e combinazioni su 91 nei tre percorsi (riferimento, `--fortran`, `--api`); la tolleranza è 1e-6 rispetto alla scala dei carichi.
+
+Due prove negative:
+- con l'asse y locale invertito falliscono 14 controlli, tra cui C47 TOT con ΣY = 60 kN;
+- ignorando le coppie nodali Mz falliscono C34 M, C34 SLU1 e C39 Q.
+
 ## File
 
 - `C*.json`: modelli di input
 - `C*.atteso.json`: valori attesi con le formule usate
 - `C*.riferimento.json`: risultati completi del risolutore di riferimento (spostamenti, reazioni, N-V-M)
 - `genera_casi.py`: rigenera modelli e valori attesi
+- `prova_equilibrio.py`: equilibrio globale di reazioni e carichi per ogni caso e combinazione, nei tre percorsi
 - `verifica_casi.py`: valida i modelli con lo schema, li risolve e confronta con gli attesi (tolleranza 0,5 %); `--fortran` usa il solutore Fortran, `--api` il percorso completo attraverso il servizio FastAPI
 - `../riferimento/telaio2d.py`: risolutore di riferimento in Python, senza dipendenze
 

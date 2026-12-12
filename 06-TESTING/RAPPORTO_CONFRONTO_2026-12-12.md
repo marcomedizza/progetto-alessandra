@@ -1,6 +1,6 @@
-# Rapporto di confronto del solutore — 11/12/2026
+# Rapporto di confronto del solutore — 12/12/2026
 
-**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 10/12
+**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto dell'11/12
 
 **Calcolo**: telaio2d v0.4 con il convertitore v0.5; schema v1.2.
 
@@ -58,9 +58,10 @@
 | C46 Colonna a mensola, trapezi e forza normale all'asta | 7 superati, 0 non superati | 0 | 0 |
 | C47 Trave appoggiata percorsa da destra a sinistra, carico locale e trapezio assiale | 7 superati, 0 non superati | 0 | 0 |
 
-**Novità del 11/12**
-- Caso nuovo **C47**, trave percorsa da destra a sinistra con carico locale e trapezio assiale (Valentina, Daniela): 7 valori a mano superati, segni compresi, 0 scostamenti nei confronti completi.
-- C1–C47 nei tre percorsi: 283 valori attesi, 0 non superati. Le righe C1–C46 sono identiche al 10/12.
-- Carichi d'asta per tipo, direzione e orientamento: **27 su 27**, ora richiesto da `test_copertura_dei_casi` (prova negativa: senza C47 la prova fallisce). Sovrapposizione: 62 combinazioni su 62.
+**Novità del 12/12**
+- Nessun caso nuovo: con 34 funzioni su 34 e 27 combinazioni di carico su 27, Valentina e Daniela hanno consolidato la serie invece di aggiungere un C48.
+- Prova nuova : equilibrio globale (ΣX, ΣY, ΣM) di tutti i 91 casi e combinazioni, con le risultanti integrate dai dati del caso. **91 su 91** nei tre percorsi (riferimento, Fortran, servizio), anche con il binario di rilascio. Lo stesso controllo è in  (Natalia).
+- C1–C47 nei tre percorsi: 283 valori attesi, 0 non superati; righe identiche all'11/12.
+- Binario di rilascio (, punto 9): C1–C47 superati, risultati identici al binario di prova.
 
-**Altre prove**: `test_app.py` 45 superate (valori a mano C34–C47, 89 valori); `prove_modifica.mjs` 8 e `prove_risultati.mjs` 8; `esegui_scenari.py` 17 script su 17.
+**Altre prove**:  46 superate;  8 e  8;  17 su 17, prima e dopo D38; sovrapposizione 62 su 62; copertura 34 su 34 per le funzioni e 27 su 27 per i carichi.

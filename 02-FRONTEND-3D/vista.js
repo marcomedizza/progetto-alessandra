@@ -295,8 +295,13 @@ export class Vista {
         qmax = Math.max(Math.abs(q.q_i), Math.abs(q.q_j)) || 1;
       }
       // D37 (Irene, 08/12): un carico parallelo all'asta (assiale, C43) si disegnerebbe sopra l'asta stessa;
-      // le sue frecce si spostano di lato, sul semipiano +y locale, a distanza fissa dall'asse
-      const scosta = Math.abs(dirBase.dot(ax)) > Math.cos(10 * Math.PI / 180) ? ny.clone().multiplyScalar(Lf * 0.25) : null;
+      // le sue frecce si spostano di lato, a distanza fissa dall'asse.
+      // D38 (Irene, Mariana, 12/12): il lato non dipende più dal verso dell'asta. Con il semipiano +y locale
+      // un'asta percorsa da destra a sinistra (C47) aveva le frecce sotto, sopra il simbolo del carrello, mentre la
+      // stessa trave definita da sinistra a destra (C45) le aveva sopra. Ora: lato superiore (y > 0); per le aste
+      // verticali, lato sinistro (x < 0)
+      const lato = Math.abs(ny.y) > 1e-9 ? Math.sign(ny.y) : -Math.sign(ny.x);
+      const scosta = Math.abs(dirBase.dot(ax)) > Math.cos(10 * Math.PI / 180) ? ny.clone().multiplyScalar(Lf * 0.25 * lato) : null;
       for (const [t, val] of frecce) {
         if (!val) continue;
         const d = dirBase.clone().multiplyScalar(Math.sign(val)), lv = l * Math.max(0.15, Math.abs(val) / qmax);

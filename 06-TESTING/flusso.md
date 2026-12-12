@@ -301,6 +301,12 @@ Nessun errore nella console. Firefox non provato (non disponibile nell'ambiente 
 | 17 script | superati; viste estese a C47 |
 | Controllo a vista di C47, combinazione TOT (Irene, Mariana) | trave definita da destra a sinistra: le frecce del carico locale_y positivo puntano in basso, come deve essere con y locale = (0; −1); 22,5 kNm a metà campata; frecce del trapezio assiale di lato (D37), crescenti verso il nodo 2 a sinistra |
 
+| Scenario | 12/12 (Renata, Vittoria; `esegui_scenari.py`, prima e dopo D38) |
+|---|---|
+| 17 script | superati sia prima sia dopo la correzione D38 |
+| Diagrammi di C47 nei casi A, B e TOT (Mariana) | N: −18 kN alla cerniera, andamento parabolico fino a 0 al carrello; V: +15 kN a sinistra e −15 kN a destra, lineare, nullo a metà; M: 22,5 kNm a metà campata dal lato delle fibre tese (sotto); pannello: \|M\| = 22,50, \|V\| = 15,00, \|N\| = 18,00 e freccia 4,81 mm = 5qL⁴/384EI. Con l'asta percorsa al contrario N e V sono disegnati sul semipiano +y locale, che qui sta in basso; le etichette riportano il segno, quindi la lettura è corretta |
+| Vista 3D di C47 (Irene) | **D38**: la freccia più lunga del trapezio assiale, al nodo 2, cadeva sopra il simbolo del carrello. Il controllo dell'11/12 non l'aveva notato. Corretto in `vista.js`; ora le frecce assiali stanno sopra la trave, come in C45 |
+
 ## Difetti
 
 | N. | Data | Scenario | Descrizione | Gravità | Stato | Assegnata a |
@@ -341,4 +347,5 @@ Nessun errore nella console. Firefox non provato (non disponibile nell'ambiente 
 | D35 | 04/12 | C41 | Un vincolo con la sola rotazione impedita non aveva simbolo (punto 109 del 25/11, lasciato perché nessun caso lo usava) | bassa | **chiuso 04/12**: quadrato pieno intorno al nodo; a vista C41 con la deformata a tangente orizzontale in punta | Irene |
 | D36 | 04/12 | S1–S13 | Aggiunto C40, la pagina si apriva su C40 invece che sul portale C4: il modello iniziale era il primo nome che inizia con «C4», e «C40_…» precede «C4_…» in ordine (lo 0 viene prima del «_»). Lo scenario generale falliva a S7 (il clic sul traverso non trovava l'asta). Trovato dall'esecuzione automatica degli scenari | media | **chiuso 04/12**: prefisso esatto «C4_» in `app.js`; scenario generale di nuovo superato | Irene |
 | D37 | 08/12 | C43 | I carichi d'asta paralleli all'asta (uniforme e concentrato assiali sulla colonna) erano disegnati sopra l'asta e quasi invisibili; stesso problema di D34 per i carichi d'asta | bassa | **chiuso 08/12**: frecce spostate di lato (semipiano +y locale) quando la direzione del carico è entro 10° dall'asse; a vista C43 con la combinazione TOT | Irene |
+| D38 | 12/12 | C47 | Con l'asta percorsa da destra a sinistra le frecce dei carichi assiali (D37, semipiano +y locale) finivano sotto la trave: la più lunga copriva il carrello. La stessa trave definita da sinistra a destra (C45) le aveva sopra | bassa | **chiuso 12/12**: il lato non dipende più dal verso dell'asta. Le frecce vanno sul lato superiore; sulle aste verticali, sul lato sinistro come prima. Fra tutti i casi cambia solo il trapezio di C47. Controllati a vista C43, C45, C46 e C47; 17 scenari superati | Irene, Mariana |
 | D13 | 30/10 | S17 | Nel disegno non si possono annullare l'ultimo nodo o l'ultima asta (solo «Elimina» dal pannello) | bassa | **chiuso 02/11**: pulsante «Annulla» e Ctrl+Z per ogni modifica (fino a 50) | Lucia |

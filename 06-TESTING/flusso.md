@@ -307,6 +307,11 @@ Nessun errore nella console. Firefox non provato (non disponibile nell'ambiente 
 | Diagrammi di C47 nei casi A, B e TOT (Mariana) | N: −18 kN alla cerniera, andamento parabolico fino a 0 al carrello; V: +15 kN a sinistra e −15 kN a destra, lineare, nullo a metà; M: 22,5 kNm a metà campata dal lato delle fibre tese (sotto); pannello: \|M\| = 22,50, \|V\| = 15,00, \|N\| = 18,00 e freccia 4,81 mm = 5qL⁴/384EI. Con l'asta percorsa al contrario N e V sono disegnati sul semipiano +y locale, che qui sta in basso; le etichette riportano il segno, quindi la lettura è corretta |
 | Vista 3D di C47 (Irene) | **D38**: la freccia più lunga del trapezio assiale, al nodo 2, cadeva sopra il simbolo del carrello. Il controllo dell'11/12 non l'aveva notato. Corretto in `vista.js`; ora le frecce assiali stanno sopra la trave, come in C45 |
 
+| Scenario | 13/12 (Renata, Vittoria, Irene; `esegui_scenari.py` con `TELAIO2D_BIN` sul binario di rilascio) |
+|---|---|
+| 17 script | superati con il binario di rilascio, e di nuovo dopo l'estrazione di `latoFrecceAssiali` |
+| Confronto delle 60 schermate pixel per pixel (Irene) | fra prima di D38, dopo D38, binario di rilascio e funzione estratta: **nessun pixel** con scarto di colore oltre 60 (somma dei tre canali). I file differiscono in byte solo per le sfumature dei bordi. D38 non cambia nessuna schermata degli scenari, perché nessuno mostra il caso B di C47: la scelta del lato è ora coperta dalle prove 9–12 di `prove_risultati.mjs` |
+
 ## Difetti
 
 | N. | Data | Scenario | Descrizione | Gravità | Stato | Assegnata a |

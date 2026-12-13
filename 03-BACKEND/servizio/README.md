@@ -13,4 +13,19 @@ FastAPI. Valida il modello con `01-ARCHITETTURA/DATA_SCHEMA.json`, controlla la 
 | POST | `/api/valida` | errori di schema e di coerenza |
 | POST | `/api/calcola?caso=ID` | risultati (422 con l'elenco degli errori se il modello non è valido o la struttura è labile) |
 
-Prove: `python3 03-BACKEND/servizio/test_app.py` (8 prove, comprese C1 e C3 attraverso il Fortran).
+Prove: `python3 03-BACKEND/servizio/test_app.py`. Sono **46** (aggiornato il 13/12, Natalia; fino a questa data il README ne indicava ancora 8, il numero del 29/10). Tutte passano per `/api/calcola` e quindi per il Fortran. Il binario si sceglie con `TELAIO2D_BIN`; il 13/12 sono state superate anche con il binario di rilascio.
+
+| Gruppo | Prove | Cosa controllano |
+|---|---|---|
+| Servizio | `test_salute`, `test_elenco`, `test_frontend`, `test_limite_nodi_accettato`, `test_limite_dimensione` | punti d'accesso, pagina dell'interfaccia, limiti di dimensione del modello |
+| Dati errati | `test_modello_non_valido`, `test_riferimento_errato`, `test_struttura_labile`, `test_v11_controlli`, `test_cedimento_su_molla_rifiutato`, `test_dati_errati`, `test_validatore_rapido_concorde`, `test_validatori_discordi` | risposta 422 con l'elenco degli errori, mai un errore interno (500) |
+| Avvisi | `test_avvisi_di_plausibilita` | punto 76: oltre le soglie il calcolo procede con un avviso |
+| Soluzioni chiuse | `test_calcola_c1`, `test_calcola_c3`, `test_c9_cerniera_e_molla`, `test_rotazioni_alle_cerniere`, `test_v11_trapezi_e_cedimenti`, `test_trapezio_normale_asta_inclinata`, `test_v12_distorsioni_termiche`, `test_cerniera_e_termica`, `test_trapezio_con_cerniera`, `test_tre_cerniere_cedimento_isostatico`, `test_c27_termica_su_travi_isostatiche`, `test_c31_carichi_misti_e_termica`, `test_una_cerniera_e_vento_reinserito`, `test_combinazione_due_piani`, `test_punto_della_forza_concentrata` | valori a mano o statica dei casi C1–C33 |
+| Valori a mano C34–C47 | `test_casi_c34_c47_dal_servizio` | 89 valori degli `atteso.json`, con le letture e le tolleranze di `verifica_casi.py` |
+| Equilibrio | `test_equilibrio_globale_dal_servizio` | ΣX, ΣY e ΣM di reazioni e carichi per i 91 casi e combinazioni di C1–C47, con le risultanti di `prova_equilibrio.py` |
+| Combinazioni | `test_combinazione_lineare`, `test_combinazione_carico_e_termica`, `test_sovrapposizione_con_cedimenti` | combinazione = somma pesata dei casi; 62 combinazioni su 62 contro il caso unico |
+| Modelli dall'interfaccia | `test_modello_modificato`, `test_sezione_e_materiale_inseriti`, `test_termica_dal_pannello`, `test_identificativi_non_consecutivi_v12`, `test_nodi_in_ordine_qualsiasi` | identificativi non consecutivi, ordine qualsiasi, dati inseriti dal pannello |
+| Modelli grandi e numerica | `test_modello_grande`, `test_modello_grande_con_cedimenti`, `test_assiale_rigida_indipendente_dalla_scala`, `test_rapporto_assiale_uguale`, `test_esponente_a_tre_cifre` | telaio 20 × 100 (6363 gdl), area fittizia, formato dei numeri |
+| Copertura e coerenza | `test_copertura_dei_casi`, `test_nomi_dei_vincoli_uguali_nel_pannello` | 34 funzioni su 34 e 27 combinazioni di carico su 27; nomi dei vincoli uguali nel pannello |
+
+I valori a mano restano 89 e non 92 come chiedeva l'assegnazione del 13/12. Altri valori richiederebbero un caso nuovo, che il 12/12 si è deciso di non aggiungere perché la copertura è completa; l'equilibrio globale controlla invece tutti i casi.

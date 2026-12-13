@@ -622,3 +622,15 @@ Il lavoro del 26/11 era pronto ma non è stato inviato al remoto prima della sos
 
 **Punti aperti**: 7 e 8.
 
+
+**Revisione del 13/12** (Marisa)
+
+| # | File | Osservazione | Gravità | Esito |
+|---|---|---|---|---|
+| 154 | `03-BACKEND/converter/converti.py`, `carichi_locali` | Con la rigidezza assiale infinita la forza termica è NT = E·A·10⁶·α·ΔTu, mentre la rigidezza usa dal 07/11 l'area A_c = max(A, R·12I/L²). L'allungamento libero imposto è quindi NT·L/(E·A_c), non α·ΔTu·L. Non si raggiunge dal servizio, che rifiuta ΔTu con la rigidezza assiale infinita (`test_combinazione_carico_e_termica`), ma sì chiamando direttamente il convertitore | bassa | aperto: proposta di sollevare lo stesso errore del servizio dentro `carichi_locali`, così le due vie restano coerenti |
+| 155 | `02-FRONTEND-3D/vista.js` | La scelta del lato di D38 è estratta in `latoFrecceAssiali` e provata in `prove_risultati.mjs` (prove 9–12, compresa una sul perpendicolare e unitario). Prova negativa: con il lato +y locale di prima la prova fallisce. Le 60 schermate degli scenari sono invariate al pixel | — | nessun intervento |
+| 156 | README di servizio e convertitore | Erano rimasti indietro: il servizio indicava 8 prove invece di 46; il convertitore descriveva la deformabilità assiale trascurata con A × 10⁶. Aggiornati il 13/12 (Natalia, Paola) | bassa | chiuso 13/12 |
+
+**Correzione del punto 8**: il testo originale (28/10) e la nota del 12/12 parlano di «area moltiplicata per 10⁶». Dal 07/11 (v0.5, punto 46) l'area di calcolo è A_c = max(A, R·12I/L²), con R = 10⁸ o 10⁶ per le aste con una cerniera. Il problema di condizionamento resta, attenuato. La nota del 12/12 ha ripetuto la regola vecchia senza controllare il codice. La conclusione non cambia: l'equilibrio globale è entro 1e-6 e il vincolo cinematico esatto resta da fare.
+
+**Punti aperti**: 7, 8 e 154.

@@ -214,6 +214,33 @@ Sono stati letti invece i tre oggetti che mancano per far girare il primo modell
 - Per avere il fabbisogno in kWh, come nei prospetti della Legge 10, basta `OutputControl:Table:Style` con conversione `JtoKWH`. Il predefinito `None` lascia i valori in J.
 - `AllSummary` comprende i prospetti annuali. Per i valori mensili serve `AllSummaryAndMonthly`.
 
+## Aggiunta del 13/12: giorno di progetto EnergyPlus e UNI EN 12831 (Benedetta, Gabriella)
+
+Fonte: guida ai dati d'ingresso di EnergyPlus, `doc/input-output-reference/src/overview/group-location-climate-weather-file-access.tex`, ramo `develop`, letta il 13/12.
+
+**Come EnergyPlus costruisce il giorno**: per ogni passo T = T_max − escursione · moltiplicatore. Il moltiplicatore predefinito viene dall'ASHRAE 2009 HOF e dà il minimo verso le 5 e il massimo verso le 15. Un giorno a temperatura costante si ottiene quindi con escursione 0. È proprio l'esempio invernale della guida: «Htg 99% Condns DB», T_max = −16 °C ed escursione 0,0.
+
+**Radiazione solare**: con i modelli `ASHRAEClearSky` o `ZhangHuang` il campo «Sky Clearness» va da 0,0 a 1,2. La guida scrive: «Traditionally, one uses 0.0 clearness for Winter Design Days», cioè radiazione nulla.
+
+**Impostazione proposta per un confronto con UNI EN 12831**, da far confermare a Marco:
+
+| Campo di `SizingPeriod:DesignDay` | Valore | Motivo |
+|---|---|---|
+| Day Type | `WinterDesignDay` | i programmi d'uso possono distinguere il giorno di progetto invernale |
+| Maximum Dry-Bulb Temperature | θe, temperatura esterna di progetto del comune | stessa grandezza di UNI EN 12831 |
+| Daily Dry-Bulb Temperature Range | 0 | temperatura costante, come nel calcolo stazionario |
+| Solar Model Indicator, Sky Clearness | `ASHRAEClearSky`, 0,0 | nessun apporto solare, come nel carico di progetto |
+| Wind Speed | da decidere | vedi sotto |
+
+**Differenze che restano anche con questa impostazione** (osservazioni dalla documentazione, non ancora quantificate):
+- **Superficie esterna.** UNI EN 12831 usa resistenze superficiali fisse (EN ISO 6946). EnergyPlus calcola la convezione esterna in funzione del vento, campo obbligatorio, e lo scambio radiativo con la volta celeste, che di notte è più fredda dell'aria. Ci si aspettano perdite un po' maggiori; l'entità non è verificata.
+- **Terreno.** UNI EN 12831 tratta il terreno con θe e fattori correttivi (EN ISO 13370). EnergyPlus usa le temperature del terreno di `Site:GroundTemperature:BuildingSurface` (09/12). La conversione è ancora aperta.
+- **Ventilazione e infiltrazioni.** In UNI EN 12831 sono una portata di progetto per zona. In EnergyPlus sono `ZoneInfiltration:DesignFlowRate` (04/12) e la portata dell'aria esterna dell'impianto ideale (03/12). Con i coefficienti di vento e temperatura a zero (C = D = 0, A = 1) la portata d'infiltrazione è costante.
+- **Ripresa dopo attenuazione.** In UNI EN 12831 è una maggiorazione. In EnergyPlus esiste solo se il programma del termostato prevede un'attenuazione; con il termostato costante non c'è.
+- **Regime.** Con condizioni costanti, nessun apporto interno e termostato costante, la simulazione dopo i giorni di avviamento dovrebbe tendere al regime stazionario. È una deduzione, non verificata.
+
+**Prossimo passo proposto**: un locale di prova a parallelepipedo, senza terreno né finestre, calcolato a mano secondo UNI EN 12831 (Φ = H_T · (θint − θe)) e con EnergyPlus con l'impianto ideale. EnergyPlus non è installato nel contenitore. I file di installazione sono pubblicati su GitHub (raggiungibile), ma la dimensione e la compatibilità non sono ancora verificate. Prima di installarlo va chiesto a Marco se il confronto numerico gli interessa.
+
 ## Corrispondenza con lo schema dati v1.2
 
 | Schema v1.2 | Unità | epJSON | Unità | Relazione |

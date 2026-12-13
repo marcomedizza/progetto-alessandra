@@ -19,6 +19,15 @@ function frecciaDalNodo(dx, dy, dirAste) {
   return dietro && !avanti;
 }
 
+// D38 (Irene, Mariana, 12/12; estratta il 13/12 per le prove): lato su cui spostare le frecce di un carico parallelo
+// all'asta (D37). Dipende solo dalla giacitura, non dal verso dell'asta: lato superiore (y > 0); per le aste
+// verticali, lato sinistro (x < 0). ax, ay: versore dell'asta dal nodo_i al nodo_j. Restituisce il versore del lato.
+function latoFrecceAssiali(ax, ay) {
+  const nx = -ay, ny = ax;
+  const s = Math.abs(ny) > 1e-9 ? Math.sign(ny) : -Math.sign(nx);
+  return [nx * s, ny * s];
+}
+
 export class Vista {
   constructor(contenitore, onSeleziona) {
     this.box = contenitore;
@@ -300,8 +309,8 @@ export class Vista {
       // un'asta percorsa da destra a sinistra (C47) aveva le frecce sotto, sopra il simbolo del carrello, mentre la
       // stessa trave definita da sinistra a destra (C45) le aveva sopra. Ora: lato superiore (y > 0); per le aste
       // verticali, lato sinistro (x < 0)
-      const lato = Math.abs(ny.y) > 1e-9 ? Math.sign(ny.y) : -Math.sign(ny.x);
-      const scosta = Math.abs(dirBase.dot(ax)) > Math.cos(10 * Math.PI / 180) ? ny.clone().multiplyScalar(Lf * 0.25 * lato) : null;
+      const [lx, ly] = latoFrecceAssiali(ax.x, ax.y);
+      const scosta = Math.abs(dirBase.dot(ax)) > Math.cos(10 * Math.PI / 180) ? new THREE.Vector3(lx, ly, 0).multiplyScalar(Lf * 0.25) : null;
       for (const [t, val] of frecce) {
         if (!val) continue;
         const d = dirBase.clone().multiplyScalar(Math.sign(val)), lv = l * Math.max(0.15, Math.abs(val) / qmax);

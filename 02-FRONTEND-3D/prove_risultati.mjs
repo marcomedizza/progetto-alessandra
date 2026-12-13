@@ -1,4 +1,4 @@
-// Prove del massimo interno del momento (punto 85; Mariana, 17/11/2026). Uso: node prove_risultati.mjs
+// Prove del massimo interno del momento (punto 85; Mariana, 17/11/2026), del lato delle frecce nodali (D34) e assiali (D38). Uso: node prove_risultati.mjs
 // La funzione massimoInterno è estratta dal sorgente perché risultati.js importa three dal navigatore.
 import fs from 'fs';
 import assert from 'assert';
@@ -45,4 +45,19 @@ assert.equal(frecciaDalNodo(0, -1, [[-1, 0]]), false); n++;
 assert.equal(frecciaDalNodo(1, 0, [[-1, 0], [1, 0]]), false); n++;
 // colonna che sale dal nodo (C3, forza orizzontale in testa a un portale): nessuna asta orizzontale dietro → come prima
 assert.equal(frecciaDalNodo(1, 0, [[0, -1], [1, 0]]), false); n++;
+// 9-12. D38 (Irene, Mariana, 13/12): lato delle frecce assiali indipendente dal verso dell'asta
+const latoFrecceAssiali = new Function(corpoV + '; return latoFrecceAssiali;')();
+const vicino = ([a, b], [c, d]) => Math.abs(a - c) < 1e-12 && Math.abs(b - d) < 1e-12;
+// C45 (sinistra → destra) e C47 (destra → sinistra): sopra in entrambi i casi; prima del 12/12 C47 andava sotto
+assert(vicino(latoFrecceAssiali(1, 0), [0, 1]) && vicino(latoFrecceAssiali(-1, 0), [0, 1])); n++;
+// colonne C43 e C46 (dal basso in alto) e la stessa colonna definita dall'alto in basso: a sinistra
+assert(vicino(latoFrecceAssiali(0, 1), [-1, 0]) && vicino(latoFrecceAssiali(0, -1), [-1, 0])); n++;
+// asta inclinata nei due versi: stesso lato, in alto a sinistra
+assert(vicino(latoFrecceAssiali(0.8, 0.6), [-0.6, 0.8]) && vicino(latoFrecceAssiali(-0.8, -0.6), [-0.6, 0.8])); n++;
+// il lato è sempre perpendicolare all'asta e unitario
+for (const t of [0.1, 1, 2, 3, 4, 5, 6]) {
+  const [ax, ay] = [Math.cos(t), Math.sin(t)], [lx, ly] = latoFrecceAssiali(ax, ay);
+  assert(Math.abs(lx * ax + ly * ay) < 1e-12 && Math.abs(Math.hypot(lx, ly) - 1) < 1e-12);
+}
+n++;
 console.log(`${n} prove superate`);

@@ -522,6 +522,40 @@ Due prove negative:
 - con l'asse y locale invertito falliscono 14 controlli, tra cui C47 TOT con ΣY = 60 kN;
 - ignorando le coppie nodali Mz falliscono C34 M, C34 SLU1 e C39 Q.
 
+## Copertura consolidata al 13/12 (Valentina, Daniela, Carla)
+
+Stato della serie C1–C47:
+- 34 funzioni dello schema su 34;
+- 27 combinazioni di carico d'asta (tipo × direzione × orientamento) su 27;
+- 62 combinazioni sovrapposte su 62, con tutte le 34 funzioni (`04-FORTRAN-SOLVER/prova_sovrapposizione.py`);
+- equilibrio globale di 91 casi e combinazioni su 91.
+
+Tabelle e prove si rigenerano con `copertura.py`, `prova_sovrapposizione.py` e `prova_equilibrio.py`. La copertura è controllata da `test_copertura_dei_casi`, che fallisce se una funzione o una combinazione di carico resta senza casi.
+
+**Punto debole: le funzioni provate da un solo caso.**
+
+| Funzione | Casi |
+|---|---|
+| carrello con ux impedito | C9 |
+| pattino con uy libero | C38 |
+| pattino con ux libero | C40 |
+| sola rotazione impedita | C41 |
+| peso proprio | C34 |
+| cedimento ux, cedimento rz | C35 |
+| molla kx; coppia nodale Mz; ΔT uniforme | due casi ciascuna |
+
+Delle 27 combinazioni di carico, 22 compaiono in un solo caso. Fanno eccezione:
+- uniforme globale_y su asta orizzontale (15 casi);
+- concentrato globale_y su asta orizzontale (6 casi);
+- trapezio globale_y su asta orizzontale (10 casi) e su asta inclinata (C15, C21).
+
+**Che cosa attenua il rischio e che cosa no**:
+- Un errore di proiezione o di segno nella conversione dei carichi cambia la risultante, quindi `prova_equilibrio.py` lo rileva su tutti i casi, indipendentemente da quante volte compare la combinazione. È stata provata alterando il verso di y locale: 14 controlli falliti.
+- Un errore nella **distribuzione** del carico lungo l'asta (forze d'incastro perfetto, diagrammi interni) lascia invariata la risultante. Lo rilevano solo i valori a mano e il confronto completo con il riferimento Python, che però condivide le stesse convenzioni.
+- Per le funzioni con un solo caso, quindi, un errore di convenzione presente sia nel Fortran sia nel riferimento potrebbe passare, se il caso a mano non lo tocca.
+
+**Proposta**: invece di un C48 generico, se servirà un caso nuovo conviene un telaio che riunisca più funzioni oggi presenti in un solo caso (pattini, sola rotazione impedita, cedimenti ux e rz, peso proprio su asta inclinata), con valori a mano calcolati per una via indipendente, ad esempio il principio dei lavori virtuali invece del metodo degli spostamenti. È una proposta, non ancora decisa.
+
 ## File
 
 - `C*.json`: modelli di input

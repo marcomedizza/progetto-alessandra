@@ -10,7 +10,17 @@ Telai piani, statica lineare, metodo degli spostamenti (Elisa, compilazione Otta
 - Ingresso e uscita sono gestiti dal convertitore `03-BACKEND/converter/converti.py`
 - Controlli in lettura (28/10): carichi su aste inesistenti, identificativi duplicati di nodi e aste
 
-Gestisce: aste inclinate, cerniere interne, vincoli e molle, carichi nodali, carichi d'asta uniformi e concentrati, peso proprio (tramite convertitore), deformabilità assiale escludibile.
+Gestisce (stato al 13/12, Elisa):
+- aste inclinate e cerniere interne;
+- vincoli rigidi in ogni combinazione di ux, uy, rz, con o senza molle kx, ky, kr;
+- carichi nodali Fx, Fy, Mz;
+- carichi d'asta uniformi, concentrati e trapezoidali parziali (tipi 1–3), già in componenti locali; la conversione dalle direzioni globali, anche sulle aste percorse al contrario, è nel convertitore;
+- distorsioni termiche uniformi e a farfalla (tipo 4, v0.4);
+- cedimenti dei gradi di libertà vincolati (v0.3);
+- peso proprio (tramite il convertitore);
+- deformabilità assiale escludibile (area di calcolo nel convertitore).
+
+*Fino al 12/12 questa riga elencava solo le funzioni della v0.1.*
 
 **Verifica (26/10/2026)**: `python3 06-TESTING/casi/verifica_casi.py --fortran` supera tutti i controlli sui casi C1–C5. Il confronto completo con il risolutore di riferimento Python dà zero scostamenti, anche su un caso misto con cerniera, molla, asta inclinata e peso proprio.
 
@@ -197,4 +207,6 @@ Verifiche del binario di rilascio (`TELAIO2D_BIN=…/telaio2d_rilascio`):
 Il guadagno è modesto, circa il 25 % sui modelli più grandi, e dentro il rumore della misura su 20×100. Un solo passaggio, quindi le cifre sono indicative. Con tempi sotto il mezzo secondo anche a 14 000 gradi di libertà, il controllo dei limiti costa poco. **Raccomandazione**: il servizio resta sul binario di prova, che intercetta un indice fuori dai limiti invece di produrre risultati sbagliati in silenzio. Il binario di rilascio va usato solo se un modello reale ne dimostra il bisogno.
 
 Compilazione del 12/12: 6,6 s per i due binari; solo i due avvisi `-Wcompare-reals` voluti (righe 165 e 504).
+
+**Compilazione separata (Ottavia, 13/12)**: con la macchina già avviata, `./build.sh prova` richiede 1,08 s e `./build.sh rilascio` 0,91 s. Il 12/12 erano 6,6 s per entrambi, alla prima compilazione su un contenitore nuovo. Ogni configurazione dà gli stessi due avvisi `-Wcompare-reals` voluti. Dimensioni: 55 136 byte il binario di prova, 38 520 byte quello di rilascio. Il 13/12 l'intera catena (C1–C47 nei tre percorsi, equilibrio 91 su 91, 46 prove del servizio, 62 combinazioni, 17 scenari) è stata superata anche con il binario di rilascio, senza differenze.
 

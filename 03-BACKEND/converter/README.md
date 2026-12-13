@@ -23,4 +23,22 @@ Il solutore si compila con `04-FORTRAN-SOLVER/build.sh`; il percorso si può cam
 - **Ordine dei risultati**: spostamenti e reazioni escono nell'ordine dei nodi del modello. Vanno letti per identificativo, non per posizione.
 - **Peso proprio**: è convertito in carico uniforme verticale γ·A per unità di lunghezza dell'asta; sulle aste inclinate agisce sulla lunghezza reale, non sulla proiezione orizzontale.
 - **Carico concentrato all'estremità di un'asta**: è accettato (a = 0 o a = L) ma è preferibile applicarlo come carico nodale.
-- **Deformabilità assiale trascurata**: ottenuta moltiplicando l'area per 10⁶ (vedi revisione di Marisa, punto 8).
+- **Deformabilità assiale trascurata**: area di calcolo A_c = max(A, R·12I/L²), cioè rigidezza assiale EA_c/L pari a R volte la flessionale 12EI/L³ della stessa asta. R = 10⁸ (`RAPPORTO_ASSIALE`), 10⁶ per le aste con una cerniera (`RAPPORTO_ASSIALE_CERNIERE`, punto 79). La regola vale dal 07/11 (v0.5, punto 46); prima l'area era moltiplicata per 10⁶. *Corretto il 13/12 (Paola): fino a questa data il README riportava ancora la regola vecchia.* Il riferimento Python usa lo stesso rapporto (`test_rapporto_assiale_uguale`). L'errore residuo rispetto alla soluzione rigida esatta è circa 1e-5 kN sulle aste incernierate (punto 8 della revisione).
+
+## Funzioni dello schema tradotte (Paola, 13/12)
+
+| Funzione dello schema | Come la scrive il convertitore per il solutore |
+|---|---|
+| carichi d'asta `globale_x`, `globale_y`, `locale_y` | componenti locali (wx, wy) con c = cos α, s = sen α dell'asta: globale_y → (q·s, q·c), globale_x → (q·c, −q·s), locale_y → (0, q). Con l'asta percorsa da destra a sinistra (C47) c = −1, quindi locale_y positivo agisce verso il basso |
+| uniforme, concentrato, trapezio | tipi 1, 2 e 3 del solutore; a e b misurati dal nodo_i lungo l'asta |
+| peso proprio | uniforme globale_y q = −γ·A su ogni asta, per unità di lunghezza reale |
+| distorsioni termiche | tipo 4 con NT = E·A·α·ΔTu e MT = E·I·α·ΔTg/h, calcolati qui perché il file del solutore non contiene α e h |
+| cedimenti | sezione `CEDIMENTI` (ux, uy, rz) |
+| vincoli e molle | per ogni vincolo: tre indicatori (ux, uy, rz) e le rigidezze kx, ky, kr; una componente può essere impedita e avere anche una molla, e in quel caso il servizio dà un avviso |
+| cerniere interne | indicatori rz_i e rz_j dell'asta |
+| deformabilità assiale trascurata | area di calcolo A_c (vedi «Campi in dubbio») |
+
+**Copertura**: tutte le 34 funzioni dello schema e le 27 combinazioni di carico (tipo, direzione e orientamento dell'asta) sono usate da almeno un caso (`06-TESTING/casi/copertura.py`). C1–C47 passano per il convertitore nei percorsi `--fortran` e `--api` con 0 scostamenti dal riferimento Python. Dal 12/12 la prova `prova_equilibrio.py --fortran` controlla l'equilibrio globale di tutti i 91 casi e combinazioni. Il 13/12 tutto è stato superato anche con il binario di rilascio.
+
+**Da sistemare** (punto 154 della revisione): con la rigidezza assiale infinita, `carichi_locali` calcola ancora NT con A × 10⁶, la regola anteriore al 07/11. Il servizio rifiuta un ΔT uniforme con la rigidezza assiale infinita, quindi il ramo non è raggiungibile da `/api/calcola`, ma lo è chiamando direttamente il convertitore.
+

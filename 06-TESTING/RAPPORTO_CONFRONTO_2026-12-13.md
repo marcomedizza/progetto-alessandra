@@ -1,8 +1,8 @@
-# Rapporto di confronto del solutore — 12/12/2026
+# Rapporto di confronto del solutore — 13/12/2026
 
-**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto dell'11/12
+**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 12/12
 
-**Calcolo**: telaio2d v0.4 con il convertitore v0.5; schema v1.2.
+**Calcolo**: telaio2d v0.4, **binario di rilascio** (`bin/telaio2d_rilascio`, senza controllo dei limiti, scelto con `TELAIO2D_BIN`), con il convertitore v0.5; schema v1.2.
 
 **Tolleranze**:
 - valori attesi: 0,5 % relativa, minimo 1·10⁻⁶ assoluto;
@@ -58,10 +58,9 @@
 | C46 Colonna a mensola, trapezi e forza normale all'asta | 7 superati, 0 non superati | 0 | 0 |
 | C47 Trave appoggiata percorsa da destra a sinistra, carico locale e trapezio assiale | 7 superati, 0 non superati | 0 | 0 |
 
-**Novità del 12/12**
-- Nessun caso nuovo: con 34 funzioni su 34 e 27 combinazioni di carico su 27, Valentina e Daniela hanno consolidato la serie invece di aggiungere un C48.
-- Prova nuova `06-TESTING/casi/prova_equilibrio.py`: equilibrio globale (ΣX, ΣY, ΣM) di tutti i 91 casi e combinazioni, con le risultanti integrate dai dati del caso. **91 su 91** nei tre percorsi (riferimento, Fortran, servizio), anche con il binario di rilascio. Lo stesso controllo è in `test_app.py` (Natalia).
-- C1–C47 nei tre percorsi: 283 valori attesi, 0 non superati; righe identiche all'11/12.
-- Binario di rilascio (`build.sh`, punto 9): C1–C47 superati, risultati identici al binario di prova.
+**Novità del 13/12**
+- Tutto il confronto è eseguito con il binario di rilascio: C1–C47, 283 valori attesi, 0 non superati, 0 scostamenti dal riferimento in tutti i 47 confronti completi, sia con il Fortran sia con il servizio. Le righe sono identiche a quelle del 12/12, ottenute con il binario di prova.
+- Con lo stesso binario: `prova_equilibrio.py` 91 su 91 nei tre percorsi; `test_app.py` 46; `prova_sovrapposizione.py` 62 su 62; `esegui_scenari.py` 17 su 17, con le 60 schermate invariate al pixel.
+- Copertura (consolidata): 34 funzioni su 34 e 27 combinazioni di carico su 27 (`copertura.py`), controllate da `test_copertura_dei_casi`; il servizio è ora documentato prova per prova nel suo README.
 
-**Altre prove**: `test_app.py` 46 superate; `prove_modifica.mjs` 8 e `prove_risultati.mjs` 8; `esegui_scenari.py` 17 su 17, prima e dopo D38; sovrapposizione 62 su 62; copertura 34 su 34 per le funzioni e 27 su 27 per i carichi.
+**Binario predefinito**: resta quello di prova (raccomandazione del 12/12, punto 152).

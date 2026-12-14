@@ -64,7 +64,13 @@ def carichi_locali(modello, caso):
         el = next(a for a in modello["aste"] if a["id"] == t["asta"])
         mt, se = mat[el["materiale"]], sez[el["sezione"]]
         alfa = mt.get("alfa_t", 0.0)
-        NT = mt["E"] * se["A"] * (1e6 if rigida else 1.0) * alfa * t.get("dT_u", 0.0)
+        # punto 154 (Paola, 14/12): con la deformabilità assiale trascurata il ΔT uniforme non è calcolabile.
+        # Fino al 13/12 qui NT usava A × 10⁶, regola anteriore al 07/11, incoerente con l'area di calcolo A_c;
+        # ora il convertitore rifiuta il caso come già fa il servizio
+        if rigida and t.get("dT_u"):
+            raise ValueError(f"caso {caso['id']}: asta {t['asta']}: il ΔT uniforme non è calcolabile con "
+                             "deformabilità assiale trascurata")
+        NT = mt["E"] * se["A"] * alfa * t.get("dT_u", 0.0)
         MT = mt["E"] * se["I"] * alfa * t.get("dT_g", 0.0) / se["h"] if t.get("dT_g") else 0.0
         out[el["id"]].append((4, NT, MT, 0.0))
     if caso.get("peso_proprio"):

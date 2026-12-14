@@ -40,5 +40,5 @@ Il solutore si compila con `04-FORTRAN-SOLVER/build.sh`; il percorso si può cam
 
 **Copertura**: tutte le 34 funzioni dello schema e le 27 combinazioni di carico (tipo, direzione e orientamento dell'asta) sono usate da almeno un caso (`06-TESTING/casi/copertura.py`). C1–C47 passano per il convertitore nei percorsi `--fortran` e `--api` con 0 scostamenti dal riferimento Python. Dal 12/12 la prova `prova_equilibrio.py --fortran` controlla l'equilibrio globale di tutti i 91 casi e combinazioni. Il 13/12 tutto è stato superato anche con il binario di rilascio.
 
-**Da sistemare** (punto 154 della revisione): con la rigidezza assiale infinita, `carichi_locali` calcola ancora NT con A × 10⁶, la regola anteriore al 07/11. Il servizio rifiuta un ΔT uniforme con la rigidezza assiale infinita, quindi il ramo non è raggiungibile da `/api/calcola`, ma lo è chiamando direttamente il convertitore.
+**Punto 154, chiuso il 14/12**: con la rigidezza assiale infinita `carichi_locali` calcolava NT con A × 10⁶, regola anteriore al 07/11. Ora il convertitore rifiuta un ΔT uniforme con la rigidezza assiale infinita, con lo stesso messaggio del servizio (`ValueError`); il ΔT a farfalla resta ammesso (C27). Prova: `test_convertitore_rifiuta_dtu_con_assiale_rigida`.
 

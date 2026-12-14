@@ -13,12 +13,12 @@ FastAPI. Valida il modello con `01-ARCHITETTURA/DATA_SCHEMA.json`, controlla la 
 | POST | `/api/valida` | errori di schema e di coerenza |
 | POST | `/api/calcola?caso=ID` | risultati (422 con l'elenco degli errori se il modello non è valido o la struttura è labile) |
 
-Prove: `python3 03-BACKEND/servizio/test_app.py`. Sono **46** (aggiornato il 13/12, Natalia; fino a questa data il README ne indicava ancora 8, il numero del 29/10). Tutte passano per `/api/calcola` e quindi per il Fortran. Il binario si sceglie con `TELAIO2D_BIN`; il 13/12 sono state superate anche con il binario di rilascio.
+Prove: `python3 03-BACKEND/servizio/test_app.py`. Sono **47** (aggiornato il 13/12 e il 14/12, Natalia; fino a questa data il README ne indicava ancora 8, il numero del 29/10). Tutte passano per `/api/calcola` e quindi per il Fortran. Il binario si sceglie con `TELAIO2D_BIN`; il 13/12 sono state superate anche con il binario di rilascio.
 
 | Gruppo | Prove | Cosa controllano |
 |---|---|---|
 | Servizio | `test_salute`, `test_elenco`, `test_frontend`, `test_limite_nodi_accettato`, `test_limite_dimensione` | punti d'accesso, pagina dell'interfaccia, limiti di dimensione del modello |
-| Dati errati | `test_modello_non_valido`, `test_riferimento_errato`, `test_struttura_labile`, `test_v11_controlli`, `test_cedimento_su_molla_rifiutato`, `test_dati_errati`, `test_validatore_rapido_concorde`, `test_validatori_discordi` | risposta 422 con l'elenco degli errori, mai un errore interno (500) |
+| Dati errati | `test_modello_non_valido`, `test_riferimento_errato`, `test_struttura_labile`, `test_v11_controlli`, `test_cedimento_su_molla_rifiutato`, `test_dati_errati`, `test_validatore_rapido_concorde`, `test_validatori_discordi`, `test_convertitore_rifiuta_dtu_con_assiale_rigida` | risposta 422 con l'elenco degli errori, mai un errore interno (500); il convertitore rifiuta da solo ΔT uniforme con assiale rigida (punto 154) |
 | Avvisi | `test_avvisi_di_plausibilita` | punto 76: oltre le soglie il calcolo procede con un avviso |
 | Soluzioni chiuse | `test_calcola_c1`, `test_calcola_c3`, `test_c9_cerniera_e_molla`, `test_rotazioni_alle_cerniere`, `test_v11_trapezi_e_cedimenti`, `test_trapezio_normale_asta_inclinata`, `test_v12_distorsioni_termiche`, `test_cerniera_e_termica`, `test_trapezio_con_cerniera`, `test_tre_cerniere_cedimento_isostatico`, `test_c27_termica_su_travi_isostatiche`, `test_c31_carichi_misti_e_termica`, `test_una_cerniera_e_vento_reinserito`, `test_combinazione_due_piani`, `test_punto_della_forza_concentrata` | valori a mano o statica dei casi C1–C33 |
 | Valori a mano C34–C48 | `test_casi_c34_c48_dal_servizio` | 97 valori degli `atteso.json`, con le letture e le tolleranze di `verifica_casi.py` |

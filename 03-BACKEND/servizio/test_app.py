@@ -343,6 +343,21 @@ def test_combinazione_carico_e_termica():
     assert r.status_code == 422 and any("ΔT uniforme" in e for e in r.json()["detail"]["coerenza"])
 
 
+def test_convertitore_rifiuta_dtu_con_assiale_rigida():
+    # punto 154 (Paola, 14/12): anche chiamato direttamente, il convertitore rifiuta il ΔT uniforme con la
+    # deformabilità assiale trascurata (prima usava A × 10⁶); il ΔT a farfalla resta ammesso (C27)
+    sys.path.insert(0, os.path.join(servizio.RADICE, "03-BACKEND", "converter"))
+    import converti
+    m = modello("C23_combinazione_termica")
+    m["analisi"]["deformabilita_assiale"] = False
+    try:
+        converti.risultati(m, "T")
+        assert False, "ΔT uniforme accettato con deformabilità assiale trascurata"
+    except ValueError as e:
+        assert "ΔT uniforme" in str(e)
+    assert converti.risultati(modello("C27_due_piani_termica"), "T")["reazioni"]
+
+
 def test_combinazione_due_piani():
     # C24: le colonne uguali collegate da travi incernierate rigide si dividono a metà il vento
     c = client.post("/api/calcola?combinazione=SLU1", json=modello("C24_due_piani_combinazione")).json()["risultati"][0]

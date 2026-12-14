@@ -312,6 +312,12 @@ Nessun errore nella console. Firefox non provato (non disponibile nell'ambiente 
 | 17 script | superati con il binario di rilascio, e di nuovo dopo l'estrazione di `latoFrecceAssiali` |
 | Confronto delle 60 schermate pixel per pixel (Irene) | fra prima di D38, dopo D38, binario di rilascio e funzione estratta: **nessun pixel** con scarto di colore oltre 60 (somma dei tre canali). I file differiscono in byte solo per le sfumature dei bordi. D38 non cambia nessuna schermata degli scenari, perché nessuno mostra il caso B di C47: la scelta del lato è ora coperta dalle prove 9–12 di `prove_risultati.mjs` |
 
+| Scenario | 14/12 (Renata, Vittoria; `esegui_scenari.py` con il binario di rilascio, poi di nuovo dopo D39) |
+|---|---|
+| 17 script | superati in entrambe le esecuzioni; `viste.js` comprende C48 |
+| Controllo a vista di C48 (Irene, Mariana, Lucia) | caso G: 4,2 kNm all'incastro (−q_n·L²/2 = −4,224 kNm) dal lato delle fibre superiori, parabolico; deformata verso il basso a destra, come v·n con n = (−0,6; 0,8) e v < 0; TOT: piede spostato a destra di 10 mm e asta ruotata dalla rotazione impressa. **D39**: nel caso G il peso proprio non era disegnato |
+| Confronto pixel prima/dopo D39 | cambiano solo `v_C34.png` e `v_C48.png`, nella fascia delle frecce; le altre 59 schermate sono invariate |
+
 ## Difetti
 
 | N. | Data | Scenario | Descrizione | Gravità | Stato | Assegnata a |
@@ -353,4 +359,5 @@ Nessun errore nella console. Firefox non provato (non disponibile nell'ambiente 
 | D36 | 04/12 | S1–S13 | Aggiunto C40, la pagina si apriva su C40 invece che sul portale C4: il modello iniziale era il primo nome che inizia con «C4», e «C40_…» precede «C4_…» in ordine (lo 0 viene prima del «_»). Lo scenario generale falliva a S7 (il clic sul traverso non trovava l'asta). Trovato dall'esecuzione automatica degli scenari | media | **chiuso 04/12**: prefisso esatto «C4_» in `app.js`; scenario generale di nuovo superato | Irene |
 | D37 | 08/12 | C43 | I carichi d'asta paralleli all'asta (uniforme e concentrato assiali sulla colonna) erano disegnati sopra l'asta e quasi invisibili; stesso problema di D34 per i carichi d'asta | bassa | **chiuso 08/12**: frecce spostate di lato (semipiano +y locale) quando la direzione del carico è entro 10° dall'asse; a vista C43 con la combinazione TOT | Irene |
 | D38 | 12/12 | C47 | Con l'asta percorsa da destra a sinistra le frecce dei carichi assiali (D37, semipiano +y locale) finivano sotto la trave: la più lunga copriva il carrello. La stessa trave definita da sinistra a destra (C45) le aveva sopra | bassa | **chiuso 12/12**: il lato non dipende più dal verso dell'asta. Le frecce vanno sul lato superiore; sulle aste verticali, sul lato sinistro come prima. Fra tutti i casi cambia solo il trapezio di C47. Controllati a vista C43, C45, C46 e C47; 17 scenari superati | Irene, Mariana |
+| D39 | 14/12 | C48, C34 | Nel caso di carico con il solo peso proprio la vista non disegnava alcun carico, mentre nelle combinazioni (`casoEffettivo` in `app.js`) il peso proprio diventava un carico uniforme con le sue frecce. Il pannello lo mostrava già (D33) | bassa | **chiuso 14/12**: `disegnaCarichi` aggiunge q = −γ·A verso −y globale su ogni asta, come le combinazioni. Cambiano solo le schermate di C34 e C48; 17 scenari superati | Irene |
 | D13 | 30/10 | S17 | Nel disegno non si possono annullare l'ultimo nodo o l'ultima asta (solo «Elimina» dal pannello) | bassa | **chiuso 02/11**: pulsante «Annulla» e Ctrl+Z per ogni modifica (fino a 50) | Lucia |

@@ -286,7 +286,13 @@ export class Vista {
       }
     }
     const aste = new Map(modello.aste.map((a) => [a.id, a]));
-    for (const q of caso.carichi_aste || []) {
+    // D39 (Irene, 14/12): il peso proprio di un caso semplice non era disegnato (C34, C48 caso G), mentre nelle
+    // combinazioni app.js lo rende come carico uniforme. Qui lo stesso: q = −γ·A verso −y globale su ogni asta
+    const pesoProprio = caso.peso_proprio ? modello.aste.flatMap((a) => {
+      const mat = modello.materiali.find((x) => x.id === a.materiale), se = modello.sezioni.find((x) => x.id === a.sezione);
+      return mat?.peso_specifico ? [{ asta: a.id, tipo: 'distribuito_uniforme', direzione: 'globale_y', q: -mat.peso_specifico * se.A }] : [];
+    }) : [];
+    for (const q of [...(caso.carichi_aste || []), ...pesoProprio]) {
       const a = aste.get(q.asta), ni = nodi.get(a.nodo_i), nj = nodi.get(a.nodo_j);
       const p1 = new THREE.Vector3(ni.x, ni.y, 0), p2 = new THREE.Vector3(nj.x, nj.y, 0);
       const ax = p2.clone().sub(p1).normalize(), ny = new THREE.Vector3(-ax.y, ax.x, 0);

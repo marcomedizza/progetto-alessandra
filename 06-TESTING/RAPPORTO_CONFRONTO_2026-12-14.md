@@ -1,8 +1,8 @@
-# Rapporto di confronto del solutore — 13/12/2026
+# Rapporto di confronto del solutore — 14/12/2026
 
-**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 12/12
+**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 13/12
 
-**Calcolo**: telaio2d v0.4, **binario di rilascio** (`bin/telaio2d_rilascio`, senza controllo dei limiti, scelto con `TELAIO2D_BIN`), con il convertitore v0.5; schema v1.2.
+**Calcolo**: telaio2d v0.4, binario di prova (predefinito), con il convertitore v0.5; schema v1.2.
 
 **Tolleranze**:
 - valori attesi: 0,5 % relativa, minimo 1·10⁻⁶ assoluto;
@@ -57,10 +57,12 @@
 | C45 Trave appoggiata, carichi assiali e in direzione locale | 7 superati, 0 non superati | 0 | 0 |
 | C46 Colonna a mensola, trapezi e forza normale all'asta | 7 superati, 0 non superati | 0 | 0 |
 | C47 Trave appoggiata percorsa da destra a sinistra, carico locale e trapezio assiale | 7 superati, 0 non superati | 0 | 0 |
+| C48 Mensola inclinata, peso proprio e cedimenti dell'incastro | 8 superati, 0 non superati | 0 | 0 |
 
-**Novità del 13/12**
-- Tutto il confronto è eseguito con il binario di rilascio: C1–C47, 283 valori attesi, 0 non superati, 0 scostamenti dal riferimento in tutti i 47 confronti completi, sia con il Fortran sia con il servizio. Le righe sono identiche a quelle del 12/12, ottenute con il binario di prova.
-- Con lo stesso binario: `prova_equilibrio.py` 91 su 91 nei tre percorsi; `test_app.py` 46; `prova_sovrapposizione.py` 62 su 62; `esegui_scenari.py` 17 su 17, con le 60 schermate invariate al pixel.
-- Copertura (consolidata): 34 funzioni su 34 e 27 combinazioni di carico su 27 (`copertura.py`), controllate da `test_copertura_dei_casi`; il servizio è ora documentato prova per prova nel suo README.
+**Novità del 14/12**
+- Caso nuovo **C48**, mensola inclinata con peso proprio e cedimenti ux e rz dell'incastro (Valentina, Daniela): 8 valori a mano superati, 0 scostamenti nei confronti completi.
+- C1–C48 nei tre percorsi: 291 valori attesi, 0 non superati; le righe C1–C47 sono identiche al 13/12.
+- Equilibrio globale 94 su 94; sovrapposizione 64 su 64; copertura 34 su 34 per le funzioni e 27 su 27 per i carichi.
+- Convertitore: il ΔT uniforme con deformabilità assiale trascurata è ora rifiutato anche fuori dal servizio (punto 154); nessun caso cambia.
 
-**Binario predefinito**: resta quello di prova (raccomandazione del 12/12, punto 152).
+**Altre prove**: `test_app.py` 47; `prove_modifica.mjs` 8 e `prove_risultati.mjs` 12; `esegui_scenari.py` 17 su 17, prima con il binario di rilascio e poi dopo D39.

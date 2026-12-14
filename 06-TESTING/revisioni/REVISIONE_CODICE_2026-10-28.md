@@ -627,10 +627,21 @@ Il lavoro del 26/11 era pronto ma non è stato inviato al remoto prima della sos
 
 | # | File | Osservazione | Gravità | Esito |
 |---|---|---|---|---|
-| 154 | `03-BACKEND/converter/converti.py`, `carichi_locali` | Con la rigidezza assiale infinita la forza termica è NT = E·A·10⁶·α·ΔTu, mentre la rigidezza usa dal 07/11 l'area A_c = max(A, R·12I/L²). L'allungamento libero imposto è quindi NT·L/(E·A_c), non α·ΔTu·L. Non si raggiunge dal servizio, che rifiuta ΔTu con la rigidezza assiale infinita (`test_combinazione_carico_e_termica`), ma sì chiamando direttamente il convertitore | bassa | aperto: proposta di sollevare lo stesso errore del servizio dentro `carichi_locali`, così le due vie restano coerenti |
+| 154 | `03-BACKEND/converter/converti.py`, `carichi_locali` | Con la rigidezza assiale infinita la forza termica è NT = E·A·10⁶·α·ΔTu, mentre la rigidezza usa dal 07/11 l'area A_c = max(A, R·12I/L²). L'allungamento libero imposto è quindi NT·L/(E·A_c), non α·ΔTu·L. Non si raggiunge dal servizio, che rifiuta ΔTu con la rigidezza assiale infinita (`test_combinazione_carico_e_termica`), ma sì chiamando direttamente il convertitore | bassa | **chiuso 14/12**: `carichi_locali` solleva lo stesso errore del servizio; prova `test_convertitore_rifiuta_dtu_con_assiale_rigida` |
 | 155 | `02-FRONTEND-3D/vista.js` | La scelta del lato di D38 è estratta in `latoFrecceAssiali` e provata in `prove_risultati.mjs` (prove 9–12, compresa una sul perpendicolare e unitario). Prova negativa: con il lato +y locale di prima la prova fallisce. Le 60 schermate degli scenari sono invariate al pixel | — | nessun intervento |
 | 156 | README di servizio e convertitore | Erano rimasti indietro: il servizio indicava 8 prove invece di 46; il convertitore descriveva la deformabilità assiale trascurata con A × 10⁶. Aggiornati il 13/12 (Natalia, Paola) | bassa | chiuso 13/12 |
 
 **Correzione del punto 8**: il testo originale (28/10) e la nota del 12/12 parlano di «area moltiplicata per 10⁶». Dal 07/11 (v0.5, punto 46) l'area di calcolo è A_c = max(A, R·12I/L²), con R = 10⁸ o 10⁶ per le aste con una cerniera. Il problema di condizionamento resta, attenuato. La nota del 12/12 ha ripetuto la regola vecchia senza controllare il codice. La conclusione non cambia: l'equilibrio globale è entro 1e-6 e il vincolo cinematico esatto resta da fare.
 
 **Punti aperti**: 7, 8 e 154.
+
+**Revisione del 14/12** (Marisa)
+
+| # | File | Osservazione | Gravità | Esito |
+|---|---|---|---|---|
+| 157 | `06-TESTING/casi/genera_casi.py`, `c48` | I valori attesi vengono da statica, formule chiuse della mensola e moto rigido, non dal metodo degli spostamenti; le componenti locali sono scritte con gli stessi versori (e, n) usati dallo schema. Il peso proprio su un'asta inclinata e i cedimenti su una struttura isostatica non erano provati prima. 8 valori superati al primo calcolo | — | nessun intervento |
+| 158 | `02-FRONTEND-3D/vista.js` | D39: il peso proprio è disegnato con la stessa regola di `casoEffettivo` (`app.js`), ma il codice è duplicato in due punti. Se cambia la regola (ad esempio un coefficiente) vanno corretti entrambi | bassa | accettato; da unificare alla prossima modifica di `app.js` |
+| 159 | `03-BACKEND/converter/converti.py` | Punto 154 chiuso: con `rigida` e `dT_u` il convertitore solleva `ValueError`. Il ramo con il fattore 10⁶ è rimosso, quindi NT = E·A·α·ΔTu vale solo con la deformabilità assiale | — | nessun intervento |
+
+**Punti aperti**: 7, 8 e 158.
+

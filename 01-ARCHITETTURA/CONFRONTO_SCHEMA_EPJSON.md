@@ -241,6 +241,22 @@ Fonte: guida ai dati d'ingresso di EnergyPlus, `doc/input-output-reference/src/o
 
 **Prossimo passo proposto**: un locale di prova a parallelepipedo, senza terreno né finestre, calcolato a mano secondo UNI EN 12831 (Φ = H_T · (θint − θe)) e con EnergyPlus con l'impianto ideale. EnergyPlus non è installato nel contenitore. I file di installazione sono pubblicati su GitHub (raggiungibile), ma la dimensione e la compatibilità non sono ancora verificate. Prima di installarlo va chiesto a Marco se il confronto numerico gli interessa.
 
+## Aggiunta del 14/12: `Sizing:Parameters` e i fattori di dimensionamento (Benedetta, Gabriella)
+
+Fonte: dizionario `idd/Energy+.idd.in`, ramo `develop`, letto il 14/12.
+
+| Oggetto o campo | Contenuto | Predefinito |
+|---|---|---|
+| `Sizing:Parameters` (oggetto unico, 3 campi) | fattore di dimensionamento globale in riscaldamento e in raffrescamento, applicato ai carichi e alle portate di zona prima del dimensionamento di impianto e componenti; ampiezza della finestra di media mobile del carico di picco, in passi di calcolo | 1,0; 1,0; un'ora di passi |
+| `Sizing:Zone`, «Zone Heating Sizing Factor» e «Zone Cooling Sizing Factor» | fattore di zona; se vuoto o nullo vale quello globale | — |
+
+**Verifica dopo la correzione del 13/12**: con A = 1 e B = C = D = 0 l'infiltrazione resta costante. Coincide con i coefficienti predefiniti 1, 0, 0, 0 descritti il 07/12, quindi basta non modificarli.
+
+**Conseguenze per il confronto con UNI EN 12831**:
+- Il carico di progetto di zona riportato da EnergyPlus è già moltiplicato per il fattore di dimensionamento. Per confrontarlo con Φ = H·(θint − θe) il fattore va lasciato a 1,0, o il risultato va diviso per il fattore.
+- La finestra di media mobile, di un'ora per impostazione predefinita, smussa il picco. Con il giorno di progetto a temperatura costante (13/12) il carico dovrebbe essere costante e la media non dovrebbe cambiarlo; è una deduzione, non verificata con una simulazione.
+- La maggiorazione per la ripresa dopo attenuazione di UNI EN 12831 non ha un campo corrispondente. Imitarla con il fattore di dimensionamento sarebbe una scelta convenzionale, da non adottare senza una decisione di Marco.
+
 ## Corrispondenza con lo schema dati v1.2
 
 | Schema v1.2 | Unità | epJSON | Unità | Relazione |

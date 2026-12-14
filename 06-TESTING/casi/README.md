@@ -368,7 +368,7 @@ Con C34–C38: 38 casi, 32 funzioni coperte su 32. La prova del servizio `test_c
 
 | Funzione | Casi |
 |---|---|
-| vincolo: incastro | C2, C3, C4, C5, C6, C13, C14, C16, C19, C20, C22, C23, C24, C27, C29, C30, C31, C32, C33, C34, C35, C37, C38, C40, C41, C43, C44, C46 |
+| vincolo: incastro | C2, C3, C4, C5, C6, C13, C14, C16, C19, C20, C22, C23, C24, C27, C29, C30, C31, C32, C33, C34, C35, C37, C38, C40, C41, C43, C44, C46, C48 |
 | vincolo: cerniera | C1, C7, C8, C9, C10, C11, C12, C15, C17, C18, C21, C25, C26, C28, C42, C45, C47 |
 | vincolo: carrello (uy impedito) | C1, C6, C7, C8, C10, C11, C12, C15, C16, C17, C18, C19, C20, C21, C26, C36, C42, C45, C47 |
 | vincolo: carrello (ux impedito) | C9 |
@@ -380,9 +380,9 @@ Con C34–C38: 38 casi, 32 funzioni coperte su 32. La prova del servizio `test_c
 | molla kr | C36, C39, C42 |
 | asta incernierata a un estremo | C6, C9, C16, C19, C20, C22, C25, C27, C28, C31, C32, C33 |
 | asta incernierata ai due estremi | C24, C29, C30, C31, C32 |
-| asta inclinata | C15, C17, C21, C37, C44 |
+| asta inclinata | C15, C17, C21, C37, C44, C48 |
 | deformabilità assiale trascurata | C3, C4, C24, C27, C29, C30, C31, C32, C33 |
-| peso proprio | C34 |
+| peso proprio | C34, C48 |
 | carico nodale Fx | C3, C5, C9, C24, C27, C28, C30, C32, C33, C36, C39, C40 |
 | carico nodale Fy | C2, C36, C39, C41 |
 | carico nodale Mz | C34, C39 |
@@ -396,14 +396,14 @@ Con C34–C38: 38 casi, 32 funzioni coperte su 32. La prova del servizio `test_c
 | carico d'asta trapezio globale_y | C12, C13, C15, C20, C21, C22, C23, C25, C29, C30, C31, C32, C46 |
 | carico d'asta trapezio locale_y | C17, C45, C46 |
 | trapezio parziale | C12, C15, C17, C20, C21, C22, C46 |
-| cedimento ux | C35 |
+| cedimento ux | C35, C48 |
 | cedimento uy | C11, C16, C21, C25, C26, C29, C30, C31, C32 |
-| cedimento rz | C35 |
+| cedimento rz | C35, C48 |
 | ΔT uniforme | C14, C23 |
 | ΔT a farfalla | C14, C18, C19, C23, C27, C31, C32 |
-| combinazione di casi | C10, C23, C24, C26, C27, C30, C31, C32, C34, C37, C43, C44, C45, C46, C47 |
+| combinazione di casi | C10, C23, C24, C26, C27, C30, C31, C32, C34, C37, C43, C44, C45, C46, C47, C48 |
 
-47 casi; 34 funzioni coperte su 34.
+48 casi; 34 funzioni coperte su 34.
 
 ## C39, mensola su tre molle (Valentina, Daniela, 02/12)
 
@@ -540,11 +540,11 @@ Tabelle e prove si rigenerano con `copertura.py`, `prova_sovrapposizione.py` e `
 | pattino con uy libero | C38 |
 | pattino con ux libero | C40 |
 | sola rotazione impedita | C41 |
-| peso proprio | C34 |
-| cedimento ux, cedimento rz | C35 |
+| peso proprio | C34 (dal 14/12 anche C48) |
+| cedimento ux, cedimento rz | C35 (dal 14/12 anche C48) |
 | molla kx; coppia nodale Mz; ΔT uniforme | due casi ciascuna |
 
-Delle 27 combinazioni di carico, 22 compaiono in un solo caso. Fanno eccezione:
+Delle 27 combinazioni di carico, 22 compaiono in un solo caso (C48 non ne aggiunge: il peso proprio è contato fra le funzioni, non fra i carichi d'asta). Fanno eccezione:
 - uniforme globale_y su asta orizzontale (15 casi);
 - concentrato globale_y su asta orizzontale (6 casi);
 - trapezio globale_y su asta orizzontale (10 casi) e su asta inclinata (C15, C21).
@@ -555,6 +555,24 @@ Delle 27 combinazioni di carico, 22 compaiono in un solo caso. Fanno eccezione:
 - Per le funzioni con un solo caso, quindi, un errore di convenzione presente sia nel Fortran sia nel riferimento potrebbe passare, se il caso a mano non lo tocca.
 
 **Proposta**: invece di un C48 generico, se servirà un caso nuovo conviene un telaio che riunisca più funzioni oggi presenti in un solo caso (pattini, sola rotazione impedita, cedimenti ux e rz, peso proprio su asta inclinata), con valori a mano calcolati per una via indipendente, ad esempio il principio dei lavori virtuali invece del metodo degli spostamenti. È una proposta, non ancora decisa.
+
+## C48, mensola inclinata con peso proprio e cedimenti dell'incastro (Valentina, Daniela, 14/12)
+
+Primo caso della proposta del 13/12, che punta a rinforzare le funzioni provate da un solo caso.
+
+**Geometria e casi**: mensola IPE 300 da (0; 0) a (4; 3), L = 5 m, cos α = 0,8, sen α = 0,6, incastrata nel nodo 1.
+- Caso G, peso proprio: q = γ·A = 78,5 · 0,005381 = 0,4224 kN/m per unità di lunghezza dell'asta.
+- Caso D, cedimenti dell'incastro: ux = 10 mm, rz = 2 mrad.
+- Combinazione TOT = G + D.
+
+La soluzione a mano non usa il metodo degli spostamenti:
+- **G, statica**: la risultante qL = 2,112 kN agisce a x = 2 m, quindi Ry1 = qL e Mz1 = +2qL = 4,224 kNm. Rispetto all'asta il carico ha una componente normale q_n = 0,8q e una assiale 0,6q verso il piede: M(0) = −q_n·L²/2 = −4,224 kNm (fibre superiori tese) e N(0) = −0,6qL = −1,267 kN.
+- **G, spostamenti**: formule chiuse della mensola, cioè v = −q_n·L⁴/8EI, u = −q_a·L²/2EA e θ = −q_n·L³/6EI, riportate in globale con ux = u·cos α − v·sen α e uy = u·sen α + v·cos α.
+- **D, moto rigido**: la mensola è isostatica, quindi nessuna reazione. ux2 = ux1 − θ·Δy = 10 − 6 = 4 mm, uy2 = θ·Δx = 8 mm, rz2 = θ.
+
+8 valori a mano superati nei tre percorsi, segni compresi, al primo calcolo. Il peso proprio era provato solo su un'asta orizzontale (C34): qui un errore di proiezione, ad esempio γ·A·cos α, darebbe Ry1 = 0,8·qL e verrebbe segnalato. I cedimenti ux e rz erano provati solo su una trave iperstatica (C35): qui la struttura è isostatica, e un segno sbagliato nel termine −θ·Δy darebbe 16 mm invece di 4.
+
+Con C48 i casi sono 48, le combinazioni sovrapposte 64 su 64 e l'equilibrio globale 94 su 94. Restano provati da un solo caso: carrello con ux impedito (C9), i due pattini (C38, C40) e la sola rotazione impedita (C41).
 
 ## File
 

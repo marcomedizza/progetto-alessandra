@@ -5,6 +5,7 @@ Uso:  python3 genera_casi.py      (scrive i file C*.json e C*.atteso.json in que
 """
 
 import json
+import math
 import os
 
 QUI = os.path.dirname(os.path.abspath(__file__))
@@ -1758,6 +1759,57 @@ def c47():
     return m, atteso
 
 
+def c48():
+    """Mensola inclinata IPE 300 da (0; 0) a (4; 3), L = 5 m, incastrata nel nodo 1 (Valentina, Daniela, 14/12).
+
+    Rafforza due funzioni provate finora da un solo caso: il peso proprio (solo C34, mensola orizzontale) e i
+    cedimenti ux e rz (solo C35, trave iperstatica). La soluzione a mano non usa il metodo degli spostamenti:
+    G peso proprio: q = γA per unità di lunghezza dell'asta, verso −y. Componenti rispetto all'asta (cos α = 0,8,
+       sen α = 0,6): normale q_n = 0,8·q, assiale 0,6·q verso il piede. Statica della mensola e formule chiuse.
+    D cedimenti dell'incastro: ux = 10 mm, rz = 2 mrad. Struttura isostatica: nessuna reazione, moto rigido
+       u2 = u1 + θ × (r2 − r1), cioè ux2 = ux1 − θ·Δy, uy2 = θ·Δx, rz2 = θ.
+    """
+    dx_, dy_, ux1, th = 4.0, 3.0, 0.010, 0.002
+    L = math.hypot(dx_, dy_)
+    c, s = dx_ / L, dy_ / L
+    q = ACC["peso_specifico"] * IPE300["A"]
+    EI, EA = E_ACC * IPE300["I"], E_ACC * IPE300["A"]
+    m = trave("C48", "Mensola inclinata, peso proprio e cedimenti dell'incastro",
+              "Mensola IPE 300 da (0; 0) a (4; 3), L = 5 m, incastrata nel nodo 1; caso G: peso proprio "
+              "(γ = 78,5 kN/m³); caso D: cedimenti dell'incastro ux = 10 mm e rz = 2 mrad; combinazione G + D "
+              "(Valentina, Daniela).",
+              [{"id": 1, "x": 0, "y": 0}, {"id": 2, "x": dx_, "y": dy_}],
+              [{"id": 1, "nodo_i": 1, "nodo_j": 2, "materiale": "S275", "sezione": "IPE300"}],
+              [{"nodo": 1, "ux": True, "uy": True, "rz": True}],
+              {"id": "G", "nome": "Peso proprio", "categoria": "G1", "peso_proprio": True}, 11)
+    m["schema_version"] = "1.1"
+    m["casi_di_carico"].append({"id": "D", "nome": "Cedimenti dell'incastro", "categoria": "altro",
+                                "cedimenti": [{"nodo": 1, "ux": ux1, "rz": th}]})
+    m["combinazioni"] = [{"id": "TOT", "nome": "G + D", "tipo": "SLE_rara", "coefficienti": {"G": 1, "D": 1}}]
+    m["progetto"]["data"] = "2026-12-14"
+    qn, qa = c * q, s * q                                        # componenti normale e assiale (verso il piede)
+    v = -qn * L ** 4 / (8 * EI)                                  # freccia in punta lungo y locale
+    u = -qa * L ** 2 / (2 * EA)                                  # accorciamento: ∫N/EA con N(s) = −qa(L − s)
+    rot = -qn * L ** 3 / (6 * EI)                                # rotazione in punta (oraria)
+    ex, ey, nx, ny = c, s, -s, c                                 # assi locali x e y
+    atteso = {"caso": "TOT", "formule": {
+        "G statica": "risultante qL in x = 2 m: Ry1 = qL, Rx1 = 0, Mz1 = +qL·2 (antiorario); M(0) = −q_n·L²/2 = −qL·2 "
+                     "(fibre superiori tese); N(0) = −q_a·L (compressione)",
+        "G spostamenti": "v = −q_n·L⁴/8EI normale all'asta, u = −q_a·L²/2EA lungo l'asta, θ = −q_n·L³/6EI; "
+                         "in globale ux = u·cos α − v·sen α, uy = u·sen α + v·cos α",
+        "D moto rigido": "ux2 = ux1 − θ·Δy = 10 − 2·3 = 4 mm; uy2 = θ·Δx = 8 mm; rz2 = θ; nessuna reazione"},
+        "valori": [
+            {"grandezza": "Rx nodo 1", "valore": 0.0, "unita": "kN"},
+            {"grandezza": "Ry nodo 1", "valore": q * L, "unita": "kN"},
+            {"grandezza": "Mz nodo 1", "valore": q * L * dx_ / 2, "unita": "kNm"},
+            {"grandezza": "N asta 1 x=0", "valore": -qa * L, "unita": "kN"},
+            {"grandezza": "M asta 1 x=0", "valore": -qn * L ** 2 / 2, "unita": "kNm"},
+            {"grandezza": "ux nodo 2", "valore": u * ex + v * nx + ux1 - th * dy_, "unita": "m"},
+            {"grandezza": "uy nodo 2", "valore": u * ey + v * ny + th * dx_, "unita": "m"},
+            {"grandezza": "rz nodo 2", "valore": rot + th, "unita": "rad"}]}
+    return m, atteso
+
+
 if __name__ == "__main__":
     for nome, f in (("C1_trave_appoggiata", c1), ("C2_mensola", c2), ("C3_portale_forza_orizzontale", c3),
                     ("C4_portale_carico_uniforme", c4), ("C5_telaio_due_piani", c5),
@@ -1788,7 +1840,8 @@ if __name__ == "__main__":
                     ("C43_colonna_carichi_assiali", c43), ("C44_falda_carichi_globali", c44),
                     ("C45_trave_carichi_assiali_locali", c45),
                     ("C46_colonna_trapezi", c46),
-                    ("C47_trave_al_contrario", c47)):
+                    ("C47_trave_al_contrario", c47),
+                    ("C48_mensola_inclinata_peso_cedimenti", c48)):
         m, a = f()
         scrivi(nome + ".json", m)
         scrivi(nome + ".atteso.json", a)

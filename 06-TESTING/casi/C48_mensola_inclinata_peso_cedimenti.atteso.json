@@ -1,0 +1,50 @@
+{
+  "caso": "TOT",
+  "formule": {
+    "G statica": "risultante qL in x = 2 m: Ry1 = qL, Rx1 = 0, Mz1 = +qL·2 (antiorario); M(0) = −q_n·L²/2 = −qL·2 (fibre superiori tese); N(0) = −q_a·L (compressione)",
+    "G spostamenti": "v = −q_n·L⁴/8EI normale all'asta, u = −q_a·L²/2EA lungo l'asta, θ = −q_n·L³/6EI; in globale ux = u·cos α − v·sen α, uy = u·sen α + v·cos α",
+    "D moto rigido": "ux2 = ux1 − θ·Δy = 10 − 2·3 = 4 mm; uy2 = θ·Δx = 8 mm; rz2 = θ; nessuna reazione"
+  },
+  "valori": [
+    {
+      "grandezza": "Rx nodo 1",
+      "valore": 0.0,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "Ry nodo 1",
+      "valore": 2.1120425000000003,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "Mz nodo 1",
+      "valore": 4.2240850000000005,
+      "unita": "kNm"
+    },
+    {
+      "grandezza": "N asta 1 x=0",
+      "valore": -1.2672255,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "M asta 1 x=0",
+      "valore": -4.2240850000000005,
+      "unita": "kNm"
+    },
+    {
+      "grandezza": "ux nodo 2",
+      "valore": 0.004900462854749368,
+      "unita": "m"
+    },
+    {
+      "grandezza": "uy nodo 2",
+      "valore": 0.006794710241286557,
+      "unita": "m"
+    },
+    {
+      "grandezza": "rz nodo 2",
+      "valore": 0.0015987974613812335,
+      "unita": "rad"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.1",
+  "progetto": {
+    "id": "C48",
+    "nome": "Mensola inclinata, peso proprio e cedimenti dell'incastro",
+    "descrizione": "Mensola IPE 300 da (0; 0) a (4; 3), L = 5 m, incastrata nel nodo 1; caso G: peso proprio (γ = 78,5 kN/m³); caso D: cedimenti dell'incastro ux = 10 mm e rz = 2 mrad; combinazione G + D (Valentina, Daniela).",
+    "autore": "Valentina (casi di prova)",
+    "data": "2026-12-14",
+    "tipo_modello": "telaio_piano",
+    "unita": {
+      "lunghezza": "m",
+      "forza": "kN"
+    }
+  },
+  "materiali": [
+    {
+      "id": "S275",
+      "nome": "Acciaio S275",
+      "tipo": "acciaio",
+      "E": 210000000.0,
+      "peso_specifico": 78.5
+    }
+  ],
+  "nodi": [
+    {
+      "id": 1,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": 2,
+      "x": 4.0,
+      "y": 3.0
+    }
+  ],
+  "sezioni": [
+    {
+      "id": "IPE300",
+      "nome": "IPE 300",
+      "A": 0.005381,
+      "I": 8.356e-05,
+      "W": 0.0005571,
+      "fonte": "sagomario profili IPE, asse forte"
+    }
+  ],
+  "aste": [
+    {
+      "id": 1,
+      "nodo_i": 1,
+      "nodo_j": 2,
+      "materiale": "S275",
+      "sezione": "IPE300"
+    }
+  ],
+  "vincoli": [
+    {
+      "nodo": 1,
+      "ux": true,
+      "uy": true,
+      "rz": true
+    }
+  ],
+  "casi_di_carico": [
+    {
+      "id": "G",
+      "nome": "Peso proprio",
+      "categoria": "G1",
+      "peso_proprio": true
+    },
+    {
+      "id": "D",
+      "nome": "Cedimenti dell'incastro",
+      "categoria": "altro",
+      "cedimenti": [
+        {
+          "nodo": 1,
+          "ux": 0.01,
+          "rz": 0.002
+        }
+      ]
+    }
+  ],
+  "analisi": {
+    "tipo": "statica_lineare",
+    "deformabilita_assiale": true,
+    "punti_diagramma": 11
+  },
+  "combinazioni": [
+    {
+      "id": "TOT",
+      "nome": "G + D",
+      "tipo": "SLE_rara",
+      "coefficienti": {
+        "G": 1,
+        "D": 1
+      }
+    }
+  ]
+}

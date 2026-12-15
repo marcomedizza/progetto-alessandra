@@ -1,6 +1,6 @@
 // Collegamento tra vista (Irene), pannello proprietà (Lucia), risultati (Mariana) e servizio (Natalia).
 import { Vista } from './vista.js';
-import { pannelloProprieta } from './proprieta.js';
+import { pannelloProprieta, pesoProprioAsta } from './proprieta.js';
 import { disegnaRisultati, tabellaRisultati } from './risultati.js';
 import { pannelloModifica, modelloNuovo, aggiungiNodo, aggiungiAsta } from './modifica.js';
 
@@ -22,11 +22,10 @@ function casoEffettivo(m, valore) {
     }
     for (const t of c.carichi_termici || []) out.carichi_termici.push({ asta: t.asta, dT_u: f * (t.dT_u || 0), dT_g: f * (t.dT_g || 0) });
     for (const d of c.cedimenti || []) out.cedimenti.push({ nodo: d.nodo, ux: f * (d.ux || 0), uy: f * (d.uy || 0), rz: f * (d.rz || 0) });
-    if (c.peso_proprio) {   // peso proprio come carico uniforme equivalente su ogni asta
-      for (const a of m.aste) {
-        const mat = m.materiali.find((x) => x.id === a.materiale), se = m.sezioni.find((x) => x.id === a.sezione);
-        if (mat?.peso_specifico) out.carichi_aste.push({ asta: a.id, tipo: 'distribuito_uniforme', direzione: 'globale_y', q: -f * mat.peso_specifico * se.A });
-      }
+    // peso proprio come carico uniforme equivalente su ogni asta (punto 158: regola unica in proprieta.js)
+    for (const a of m.aste) {
+      const pp = pesoProprioAsta(m, c, a);
+      if (pp) out.carichi_aste.push({ asta: a.id, tipo: 'distribuito_uniforme', direzione: 'globale_y', q: -f * pp });
     }
   }
   return out;

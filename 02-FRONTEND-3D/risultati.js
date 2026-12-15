@@ -2,6 +2,7 @@
 // Convenzioni dello schema v1.0: M positivo se tende le fibre dal lato −y locale,
 // quindi il diagramma di M è disegnato dal lato delle fibre tese.
 import * as THREE from 'three';
+import { pesoProprioAsta } from './proprieta.js';
 
 const COLORI = { M: 0x2f5fa7, V: 0x2d7a46, N: 0xc07a1a };
 
@@ -34,10 +35,8 @@ function carichiTrasversali(modello, caso, a, c, s) {
     else if (q.tipo === 'distribuito_trapezio') out.T.push([loc(q.direzione, q.q_i), q.a, loc(q.direzione, q.q_j), q.b]);
     else out.P.push([loc(q.direzione, q.P), q.a]);
   }
-  if (caso?.peso_proprio) {
-    const m = modello.materiali.find((x) => x.id === a.materiale), se = modello.sezioni.find((x) => x.id === a.sezione);
-    if (m?.peso_specifico) out.wy += loc('globale_y', -m.peso_specifico * se.A);
-  }
+  const pp = pesoProprioAsta(modello, caso, a);   // punto 158: regola unica in proprieta.js
+  if (pp) out.wy += loc('globale_y', -pp);
   return out;
 }
 

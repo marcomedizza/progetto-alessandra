@@ -1,6 +1,7 @@
 // Vista 3D del telaio (Irene): scena, telecamere, aste, nodi, vincoli, carichi, selezione.
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/OrbitControls.js';
+import { pesoProprioAsta } from './proprieta.js';
 
 const COL = {
   asta: 0x3b4654, astaSel: 0xd9822b, nodo: 0x1d232b, vincolo: 0x6b7480,
@@ -288,10 +289,11 @@ export class Vista {
     const aste = new Map(modello.aste.map((a) => [a.id, a]));
     // D39 (Irene, 14/12): il peso proprio di un caso semplice non era disegnato (C34, C48 caso G), mentre nelle
     // combinazioni app.js lo rende come carico uniforme. Qui lo stesso: q = −γ·A verso −y globale su ogni asta
-    const pesoProprio = caso.peso_proprio ? modello.aste.flatMap((a) => {
-      const mat = modello.materiali.find((x) => x.id === a.materiale), se = modello.sezioni.find((x) => x.id === a.sezione);
-      return mat?.peso_specifico ? [{ asta: a.id, tipo: 'distribuito_uniforme', direzione: 'globale_y', q: -mat.peso_specifico * se.A }] : [];
-    }) : [];
+    // (punto 158, 15/12: regola unica pesoProprioAsta di proprieta.js, usata anche da app.js e risultati.js)
+    const pesoProprio = modello.aste.flatMap((a) => {
+      const pp = pesoProprioAsta(modello, caso, a);
+      return pp ? [{ asta: a.id, tipo: 'distribuito_uniforme', direzione: 'globale_y', q: -pp }] : [];
+    });
     for (const q of [...(caso.carichi_aste || []), ...pesoProprio]) {
       const a = aste.get(q.asta), ni = nodi.get(a.nodo_i), nj = nodi.get(a.nodo_j);
       const p1 = new THREE.Vector3(ni.x, ni.y, 0), p2 = new THREE.Vector3(nj.x, nj.y, 0);

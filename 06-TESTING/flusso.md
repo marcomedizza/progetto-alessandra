@@ -318,6 +318,12 @@ Nessun errore nella console. Firefox non provato (non disponibile nell'ambiente 
 | Controllo a vista di C48 (Irene, Mariana, Lucia) | caso G: 4,2 kNm all'incastro (−q_n·L²/2 = −4,224 kNm) dal lato delle fibre superiori, parabolico; deformata verso il basso a destra, come v·n con n = (−0,6; 0,8) e v < 0; TOT: piede spostato a destra di 10 mm e asta ruotata dalla rotazione impressa. **D39**: nel caso G il peso proprio non era disegnato |
 | Confronto pixel prima/dopo D39 | cambiano solo `v_C34.png` e `v_C48.png`, nella fascia delle frecce; le altre 59 schermate sono invariate |
 
+| Scenario | 15/12 (Renata, Vittoria; `esegui_scenari.py` con il binario di rilascio) |
+|---|---|
+| 17 script | superati; `viste.js` comprende C49 |
+| Confronto pixel con il 14/12 (dopo D39) | nessuna schermata cambiata oltre la soglia; `v_C49.png` è nuova |
+| Controllo a vista di C49, caso Q (Irene, Mariana, Lucia) | +60 kNm al nodo 1, dal lato delle fibre inferiori; −120 kNm al nodo 2, dal lato superiore; zero vicino a x = L/√3 = 3,46 m. Deformata: il nodo 1 scende con tangente orizzontale. Simboli: pattino con guide verticali nel nodo 1 (uy libero) e orizzontali nel nodo 2 (ux libero). Nessun difetto |
+
 ## Difetti
 
 | N. | Data | Scenario | Descrizione | Gravità | Stato | Assegnata a |

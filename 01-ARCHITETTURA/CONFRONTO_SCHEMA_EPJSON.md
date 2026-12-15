@@ -257,6 +257,24 @@ Fonte: dizionario `idd/Energy+.idd.in`, ramo `develop`, letto il 14/12.
 - La finestra di media mobile, di un'ora per impostazione predefinita, smussa il picco. Con il giorno di progetto a temperatura costante (13/12) il carico dovrebbe essere costante e la media non dovrebbe cambiarlo; è una deduzione, non verificata con una simulazione.
 - La maggiorazione per la ripresa dopo attenuazione di UNI EN 12831 non ha un campo corrispondente. Imitarla con il fattore di dimensionamento sarebbe una scelta convenzionale, da non adottare senza una decisione di Marco.
 
+## Aggiunta del 15/12: `HVACTemplate:Thermostat`, `HVACTemplate:Zone:IdealLoadsAirSystem` (Benedetta, Gabriella)
+
+Fonte: dizionario `idd/Energy+.idd.in`, ramo `develop`, letto il 15/12. L'assegnazione proponeva HVACTemplate oppure le batterie (`Coil:*`). Le batterie non servono con l'impianto ideale, quindi non sono state analizzate.
+
+| Oggetto | Campi | Contenuto | Predefiniti |
+|---|---|---|---|
+| `HVACTemplate:Thermostat` | 5 | nome; programma o valore costante del punto di riscaldamento e di raffrescamento. Termostato a doppio punto con banda morta; basta un oggetto per ogni insieme di programmi, non uno per zona | — |
+| `HVACTemplate:Zone:IdealLoadsAirSystem` | 30 | zona e termostato del modello; temperature e titoli limite dell'aria immessa; limiti di portata e potenza in riscaldamento e raffrescamento; deumidificazione e umidificazione; aria esterna (metodo, portate per persona, per superficie, per zona, oppure un oggetto di specifica); ventilazione su richiesta; economizzatore; recupero di calore sensibile e latente | immissione max 50 °C e min 13 °C; limiti `NoLimit`; metodo dell'aria esterna `None`; recupero `None` (efficienze 0,70 e 0,65 usate solo se attivato) |
+
+**Che cosa sostituisce**: la catena scritta a mano nei giorni scorsi, cioè `ZoneHVAC:IdealLoadsAirSystem` (03/12), `ZoneHVAC:EquipmentList` ed `EquipmentConnections` (11/12), `ZoneControl:Thermostat` e `ThermostatSetpoint:DualSetpoint` (10/12). Con il modello bastano due oggetti per zona, più uno per il termostato. A mio ricordo i modelli HVACTemplate vanno espansi negli oggetti completi da un programma di preelaborazione (ExpandObjects) prima della simulazione; oggi non l'ho verificato sulla documentazione.
+
+**Per il confronto con UNI EN 12831**:
+- Il metodo predefinito per l'aria esterna è `None`, quindi il modello non aggiunge ventilazione: va dichiarata in modo esplicito, coerente con la portata di progetto della norma.
+- La portata per persona predefinita, 0,00944 m³/s (20 cfm), entra in gioco solo se si sceglie un metodo che la usa; è un valore statunitense, non UNI EN 16798-1.
+- Con `NoLimit` la potenza dell'impianto ideale è illimitata. È ciò che serve per leggere il carico di progetto.
+
+**Proposta**: per il primo modello energetico usare i due modelli HVACTemplate. Si scrive meno e la catena dei nodi è meno esposta a errori. Gli oggetti completi restano descritti in questo documento, nel caso servisse un controllo fine.
+
 ## Corrispondenza con lo schema dati v1.2
 
 | Schema v1.2 | Unità | epJSON | Unità | Relazione |

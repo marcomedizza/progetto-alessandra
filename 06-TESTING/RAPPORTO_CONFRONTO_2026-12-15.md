@@ -1,8 +1,8 @@
-# Rapporto di confronto del solutore — 14/12/2026
+# Rapporto di confronto del solutore — 15/12/2026
 
-**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 13/12
+**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 14/12
 
-**Calcolo**: telaio2d v0.4, binario di prova (predefinito), con il convertitore v0.5; schema v1.2.
+**Calcolo**: telaio2d v0.4, **binario di rilascio** (`TELAIO2D_BIN`), con il convertitore v0.5; schema v1.2.
 
 **Tolleranze**:
 - valori attesi: 0,5 % relativa, minimo 1·10⁻⁶ assoluto;
@@ -58,11 +58,12 @@
 | C46 Colonna a mensola, trapezi e forza normale all'asta | 7 superati, 0 non superati | 0 | 0 |
 | C47 Trave appoggiata percorsa da destra a sinistra, carico locale e trapezio assiale | 7 superati, 0 non superati | 0 | 0 |
 | C48 Mensola inclinata, peso proprio e cedimenti dell'incastro | 8 superati, 0 non superati | 0 | 0 |
+| C49 Trave tra due pattini | 7 superati, 0 non superati | 0 | 0 |
 
-**Novità del 14/12**
-- Caso nuovo **C48**, mensola inclinata con peso proprio e cedimenti ux e rz dell'incastro (Valentina, Daniela): 8 valori a mano superati, 0 scostamenti nei confronti completi.
-- C1–C48 nei tre percorsi: 291 valori attesi, 0 non superati; le righe C1–C47 sono identiche al 13/12.
-- Equilibrio globale 94 su 94; sovrapposizione 64 su 64; copertura 34 su 34 per le funzioni e 27 su 27 per i carichi.
-- Convertitore: il ΔT uniforme con deformabilità assiale trascurata è ora rifiutato anche fuori dal servizio (punto 154); nessun caso cambia.
+**Novità del 15/12**
+- Caso nuovo **C49**, trave tra due pattini (Valentina, Daniela): 7 valori a mano superati, 0 scostamenti nei confronti completi.
+- C1–C49 nei tre percorsi, con il binario di rilascio: 298 valori attesi, 0 non superati; righe C1–C48 identiche al 14/12, ottenute con il binario di prova.
+- Equilibrio globale 97 su 97 (anche dal servizio con il binario di rilascio); sovrapposizione 66 su 66; copertura 34 su 34 per le funzioni e 27 su 27 per i carichi.
+- **Funzioni con un solo caso**: ne restano due, il carrello con ux impedito (C9) e la sola rotazione impedita (C41). Erano sette il 13/12.
 
-**Altre prove**: `test_app.py` 47; `prove_modifica.mjs` 8 e `prove_risultati.mjs` 12; `esegui_scenari.py` 17 su 17, prima con il binario di rilascio e poi dopo D39.
+**Altre prove**: `test_app.py` 47; `prove_modifica.mjs` 8 e `prove_risultati.mjs` 12; `esegui_scenari.py` 17 su 17, prima con il binario di rilascio e poi dopo l'unificazione del peso proprio (schermate invariate al pixel).

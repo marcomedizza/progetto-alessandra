@@ -651,7 +651,7 @@ Il lavoro del 26/11 era pronto ma non è stato inviato al remoto prima della sos
 |---|---|---|---|---|
 | 160 | `02-FRONTEND-3D/risultati.js` | Il peso proprio era calcolato in quattro punti, non in due come scritto al punto 158: c'era anche il calcolo dei diagrammi in `risultati.js`. Ora tutti usano `pesoProprioAsta`, già provata in `prove_modifica.mjs` | bassa | chiuso 15/12 |
 | 161 | `03-BACKEND/servizio/test_app.py` | Il 14/12 la sostituzione del commento «di C1-C47» non era andata a buon fine, senza segnalazione, perché lo script non controllava di aver trovato il testo; il commento è stato corretto il 15/12. Le sostituzioni del 15/12 controllano ciascuna di trovare il testo una sola volta | bassa | chiuso 15/12 |
-| 162 | `06-TESTING/casi/genera_casi.py`, `c49` | Valori attesi ricavati per congruenza (mensola con rotazione nulla all'estremo guidato), non con il metodo degli spostamenti. Primo caso con due pattini senza incastro: la stabilità dipende dalle due rotazioni impedite, un caso utile anche per il controllo di labilità | — | nessun intervento |
+| 162 | `06-TESTING/casi/genera_casi.py`, `c49` | Valori attesi ricavati per congruenza (mensola con rotazione nulla all'estremo guidato), non con il metodo degli spostamenti. Primo caso con due pattini senza incastro. Togliendo uno dei due rz la trave resta stabile e diventa isostatica; togliendoli entrambi è labile, perché nessun vincolo ne impedisce la rotazione rigida. Può servire come base per una prova del controllo di labilità | — | nessun intervento |
 
 **Punti aperti**: 7 e 8.
 

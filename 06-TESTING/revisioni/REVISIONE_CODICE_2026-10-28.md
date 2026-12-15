@@ -640,8 +640,18 @@ Il lavoro del 26/11 era pronto ma non è stato inviato al remoto prima della sos
 | # | File | Osservazione | Gravità | Esito |
 |---|---|---|---|---|
 | 157 | `06-TESTING/casi/genera_casi.py`, `c48` | I valori attesi vengono da statica, formule chiuse della mensola e moto rigido, non dal metodo degli spostamenti; le componenti locali sono scritte con gli stessi versori (e, n) usati dallo schema. Il peso proprio su un'asta inclinata e i cedimenti su una struttura isostatica non erano provati prima. 8 valori superati al primo calcolo | — | nessun intervento |
-| 158 | `02-FRONTEND-3D/vista.js` | D39: il peso proprio è disegnato con la stessa regola di `casoEffettivo` (`app.js`), ma il codice è duplicato in due punti. Se cambia la regola (ad esempio un coefficiente) vanno corretti entrambi | bassa | accettato; da unificare alla prossima modifica di `app.js` |
+| 158 | `02-FRONTEND-3D/vista.js` | D39: il peso proprio è disegnato con la stessa regola di `casoEffettivo` (`app.js`), ma il codice è duplicato in due punti. Se cambia la regola (ad esempio un coefficiente) vanno corretti entrambi | bassa | **chiuso 15/12**: la regola è solo in `pesoProprioAsta` (`proprieta.js`), usata da `vista.js`, `app.js` e `risultati.js`; le schermate sono invariate al pixel |
 | 159 | `03-BACKEND/converter/converti.py` | Punto 154 chiuso: con `rigida` e `dT_u` il convertitore solleva `ValueError`. Il ramo con il fattore 10⁶ è rimosso, quindi NT = E·A·α·ΔTu vale solo con la deformabilità assiale | — | nessun intervento |
 
 **Punti aperti**: 7, 8 e 158.
+
+**Revisione del 15/12** (Marisa)
+
+| # | File | Osservazione | Gravità | Esito |
+|---|---|---|---|---|
+| 160 | `02-FRONTEND-3D/risultati.js` | Il peso proprio era calcolato in quattro punti, non in due come scritto al punto 158: c'era anche il calcolo dei diagrammi in `risultati.js`. Ora tutti usano `pesoProprioAsta`, già provata in `prove_modifica.mjs` | bassa | chiuso 15/12 |
+| 161 | `03-BACKEND/servizio/test_app.py` | Il 14/12 la sostituzione del commento «di C1-C47» non era andata a buon fine, senza segnalazione, perché lo script non controllava di aver trovato il testo; il commento è stato corretto il 15/12. Le sostituzioni del 15/12 controllano ciascuna di trovare il testo una sola volta | bassa | chiuso 15/12 |
+| 162 | `06-TESTING/casi/genera_casi.py`, `c49` | Valori attesi ricavati per congruenza (mensola con rotazione nulla all'estremo guidato), non con il metodo degli spostamenti. Primo caso con due pattini senza incastro: la stabilità dipende dalle due rotazioni impedite, un caso utile anche per il controllo di labilità | — | nessun intervento |
+
+**Punti aperti**: 7 e 8.
 

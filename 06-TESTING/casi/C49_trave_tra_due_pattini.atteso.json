@@ -1,0 +1,45 @@
+{
+  "caso": "TOT",
+  "formule": {
+    "Q statica": "nodo 1 libero in y: Ry2 = qL = 60 kN, Ry1 = 0",
+    "Q congruenza": "mensola incastrata in 2 con rotazione nulla in 1: M1 = qL²/6 = 60 kNm (positivo, fibre inferiori tese), M2 = −qL²/3 = −120 kNm, uy1 = −qL⁴/24EI",
+    "H": "N = +H = 20 kN, Rx1 = −H, ux2 = HL/EA"
+  },
+  "valori": [
+    {
+      "grandezza": "Rx nodo 1",
+      "valore": -20.0,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "Ry nodo 2",
+      "valore": 60.0,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "M asta 1 x=0",
+      "valore": 60.0,
+      "unita": "kNm"
+    },
+    {
+      "grandezza": "M asta 1 x=6",
+      "valore": -120.0,
+      "unita": "kNm"
+    },
+    {
+      "grandezza": "N asta 1 x=3",
+      "valore": 20.0,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "uy nodo 1",
+      "valore": -0.030773439102783285,
+      "unita": "m"
+    },
+    {
+      "grandezza": "ux nodo 2",
+      "valore": 0.0001061937504977832,
+      "unita": "m"
+    }
+  ]
+}

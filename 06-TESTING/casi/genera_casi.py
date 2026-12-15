@@ -1810,6 +1810,48 @@ def c48():
     return m, atteso
 
 
+
+def c49():
+    """Trave IPE 300, L = 6 m, con un pattino a ciascun estremo e nessun incastro (Valentina, Daniela, 15/12).
+
+    Nodo 1: pattino con uy libero (ux e rz impediti); nodo 2: pattino con ux libero (uy e rz impediti). Rafforza le due
+    funzioni provate finora da un solo caso (C38, C40), entrambe accanto a un incastro. Una volta iperstatica.
+    Q uniforme −10 kN/m: tutto il carico verticale va al nodo 2. Soluzione per congruenza (mensola incastrata in 2,
+    estremo 1 libero di traslare ma con rotazione nulla): θ1 = qL³/6EI − M1·L/EI = 0 → M1 = qL²/6 (fibre inferiori
+    tese), M2 = qL²/6 − qL²/2 = −qL²/3; freccia del nodo 1 qL⁴/8EI − M1·L²/2EI = qL⁴/24EI verso il basso.
+    H forza orizzontale +20 kN nel nodo 2: l'unico vincolo orizzontale è il nodo 1, N = +20 kN su tutta l'asta,
+    ux2 = H·L/EA.
+    """
+    L, q, H = 6.0, 10.0, 20.0
+    EI, EA = E_ACC * IPE300["I"], E_ACC * IPE300["A"]
+    m = trave("C49", "Trave tra due pattini",
+              "Trave IPE 300, L = 6 m; nodo 1: pattino con uy libero (ux e rz impediti); nodo 2: pattino con ux libero "
+              "(uy e rz impediti); caso Q: uniforme −10 kN/m; caso H: forza orizzontale +20 kN nel nodo 2; "
+              "combinazione Q + H (Valentina, Daniela).",
+              [{"id": 1, "x": 0, "y": 0}, {"id": 2, "x": L, "y": 0}],
+              [{"id": 1, "nodo_i": 1, "nodo_j": 2, "materiale": "S275", "sezione": "IPE300"}],
+              [{"nodo": 1, "ux": True, "rz": True}, {"nodo": 2, "uy": True, "rz": True}],
+              {"id": "Q", "nome": "Uniforme", "categoria": "Q",
+               "carichi_aste": [{"asta": 1, "tipo": "distribuito_uniforme", "direzione": "globale_y", "q": -q}]}, 13)
+    m["casi_di_carico"].append({"id": "H", "nome": "Forza orizzontale", "categoria": "Q",
+                                "carichi_nodali": [{"nodo": 2, "Fx": H}]})
+    m["combinazioni"] = [{"id": "TOT", "nome": "Q + H", "tipo": "SLE_rara", "coefficienti": {"Q": 1, "H": 1}}]
+    m["progetto"]["data"] = "2026-12-15"
+    atteso = {"caso": "TOT", "formule": {
+        "Q statica": "nodo 1 libero in y: Ry2 = qL = 60 kN, Ry1 = 0",
+        "Q congruenza": "mensola incastrata in 2 con rotazione nulla in 1: M1 = qL²/6 = 60 kNm (positivo, fibre "
+                        "inferiori tese), M2 = −qL²/3 = −120 kNm, uy1 = −qL⁴/24EI",
+        "H": "N = +H = 20 kN, Rx1 = −H, ux2 = HL/EA"},
+        "valori": [
+            {"grandezza": "Rx nodo 1", "valore": -H, "unita": "kN"},
+            {"grandezza": "Ry nodo 2", "valore": q * L, "unita": "kN"},
+            {"grandezza": "M asta 1 x=0", "valore": q * L ** 2 / 6, "unita": "kNm"},
+            {"grandezza": "M asta 1 x=6", "valore": -q * L ** 2 / 3, "unita": "kNm"},
+            {"grandezza": "N asta 1 x=3", "valore": H, "unita": "kN"},
+            {"grandezza": "uy nodo 1", "valore": -q * L ** 4 / (24 * EI), "unita": "m"},
+            {"grandezza": "ux nodo 2", "valore": H * L / EA, "unita": "m"}]}
+    return m, atteso
+
 if __name__ == "__main__":
     for nome, f in (("C1_trave_appoggiata", c1), ("C2_mensola", c2), ("C3_portale_forza_orizzontale", c3),
                     ("C4_portale_carico_uniforme", c4), ("C5_telaio_due_piani", c5),
@@ -1841,7 +1883,8 @@ if __name__ == "__main__":
                     ("C45_trave_carichi_assiali_locali", c45),
                     ("C46_colonna_trapezi", c46),
                     ("C47_trave_al_contrario", c47),
-                    ("C48_mensola_inclinata_peso_cedimenti", c48)):
+                    ("C48_mensola_inclinata_peso_cedimenti", c48),
+                    ("C49_trave_tra_due_pattini", c49)):
         m, a = f()
         scrivi(nome + ".json", m)
         scrivi(nome + ".atteso.json", a)

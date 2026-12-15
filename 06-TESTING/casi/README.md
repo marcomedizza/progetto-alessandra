@@ -372,8 +372,8 @@ Con C34–C38: 38 casi, 32 funzioni coperte su 32. La prova del servizio `test_c
 | vincolo: cerniera | C1, C7, C8, C9, C10, C11, C12, C15, C17, C18, C21, C25, C26, C28, C42, C45, C47 |
 | vincolo: carrello (uy impedito) | C1, C6, C7, C8, C10, C11, C12, C15, C16, C17, C18, C19, C20, C21, C26, C36, C42, C45, C47 |
 | vincolo: carrello (ux impedito) | C9 |
-| vincolo: pattino (uy libero) | C38 |
-| vincolo: pattino (ux libero) | C40 |
+| vincolo: pattino (uy libero) | C38, C49 |
+| vincolo: pattino (ux libero) | C40, C49 |
 | vincolo: sola rotazione impedita | C41 |
 | molla kx | C36, C39 |
 | molla ky | C8, C9, C22, C39 |
@@ -383,11 +383,11 @@ Con C34–C38: 38 casi, 32 funzioni coperte su 32. La prova del servizio `test_c
 | asta inclinata | C15, C17, C21, C37, C44, C48 |
 | deformabilità assiale trascurata | C3, C4, C24, C27, C29, C30, C31, C32, C33 |
 | peso proprio | C34, C48 |
-| carico nodale Fx | C3, C5, C9, C24, C27, C28, C30, C32, C33, C36, C39, C40 |
+| carico nodale Fx | C3, C5, C9, C24, C27, C28, C30, C32, C33, C36, C39, C40, C49 |
 | carico nodale Fy | C2, C36, C39, C41 |
 | carico nodale Mz | C34, C39 |
 | carico d'asta uniforme globale_x | C28, C44, C45 |
-| carico d'asta uniforme globale_y | C1, C4, C5, C6, C8, C10, C24, C26, C27, C30, C31, C32, C38, C40, C42, C43, C44 |
+| carico d'asta uniforme globale_y | C1, C4, C5, C6, C8, C10, C24, C26, C27, C30, C31, C32, C38, C40, C42, C43, C44, C49 |
 | carico d'asta uniforme locale_y | C37, C43, C47 |
 | carico d'asta concentrato globale_x | C37, C43, C45 |
 | carico d'asta concentrato globale_y | C7, C10, C28, C30, C31, C32, C43, C44 |
@@ -401,9 +401,9 @@ Con C34–C38: 38 casi, 32 funzioni coperte su 32. La prova del servizio `test_c
 | cedimento rz | C35, C48 |
 | ΔT uniforme | C14, C23 |
 | ΔT a farfalla | C14, C18, C19, C23, C27, C31, C32 |
-| combinazione di casi | C10, C23, C24, C26, C27, C30, C31, C32, C34, C37, C43, C44, C45, C46, C47, C48 |
+| combinazione di casi | C10, C23, C24, C26, C27, C30, C31, C32, C34, C37, C43, C44, C45, C46, C47, C48, C49 |
 
-48 casi; 34 funzioni coperte su 34.
+49 casi; 34 funzioni coperte su 34.
 
 ## C39, mensola su tre molle (Valentina, Daniela, 02/12)
 
@@ -537,8 +537,8 @@ Tabelle e prove si rigenerano con `copertura.py`, `prova_sovrapposizione.py` e `
 | Funzione | Casi |
 |---|---|
 | carrello con ux impedito | C9 |
-| pattino con uy libero | C38 |
-| pattino con ux libero | C40 |
+| pattino con uy libero | C38 (dal 15/12 anche C49) |
+| pattino con ux libero | C40 (dal 15/12 anche C49) |
 | sola rotazione impedita | C41 |
 | peso proprio | C34 (dal 14/12 anche C48) |
 | cedimento ux, cedimento rz | C35 (dal 14/12 anche C48) |
@@ -572,7 +572,29 @@ La soluzione a mano non usa il metodo degli spostamenti:
 
 8 valori a mano superati nei tre percorsi, segni compresi, al primo calcolo. Il peso proprio era provato solo su un'asta orizzontale (C34): qui un errore di proiezione, ad esempio γ·A·cos α, darebbe Ry1 = 0,8·qL e verrebbe segnalato. I cedimenti ux e rz erano provati solo su una trave iperstatica (C35): qui la struttura è isostatica, e un segno sbagliato nel termine −θ·Δy darebbe 16 mm invece di 4.
 
-Con C48 i casi sono 48, le combinazioni sovrapposte 64 su 64 e l'equilibrio globale 94 su 94. Restano provati da un solo caso: carrello con ux impedito (C9), i due pattini (C38, C40) e la sola rotazione impedita (C41).
+Con C48 i casi sono 48, le combinazioni sovrapposte 64 su 64 e l'equilibrio globale 94 su 94. Restano provati da un solo caso: carrello con ux impedito (C9), i due pattini (C38, C40; vedi C49) e la sola rotazione impedita (C41).
+
+## C49, trave tra due pattini (Valentina, Daniela, 15/12)
+
+Secondo caso della proposta del 13/12. Trave IPE 300, L = 6 m, con un pattino a ciascun estremo e nessun incastro:
+- nodo 1: pattino con uy libero (ux e rz impediti);
+- nodo 2: pattino con ux libero (uy e rz impediti).
+
+In C38 e C40 ciascun pattino stava accanto a un incastro; qui la struttura regge solo sui due pattini. È iperstatica di grado 1.
+
+Casi di carico:
+- Q: uniforme −10 kN/m;
+- H: forza orizzontale +20 kN nel nodo 2;
+- TOT = Q + H.
+
+Soluzione a mano per congruenza, senza il metodo degli spostamenti:
+- **Q, equilibrio verticale**: il nodo 1 è libero in y, quindi tutto il carico va al nodo 2: Ry2 = qL = 60 kN.
+- **Q, congruenza**: la trave equivale a una mensola incastrata nel nodo 2, con l'estremo 1 libero di traslare ma a rotazione nulla. Da θ1 = qL³/6EI − M1·L/EI = 0 si ricava M1 = qL²/6 = +60 kNm (fibre inferiori tese) e M2 = qL²/6 − qL²/2 = −qL²/3 = −120 kNm. Freccia del nodo 1: qL⁴/8EI − M1·L²/2EI = qL⁴/24EI = 30,8 mm verso il basso.
+- **H**: il solo vincolo orizzontale è nel nodo 1, quindi N = +20 kN su tutta l'asta, Rx1 = −20 kN e ux2 = HL/EA.
+
+7 valori a mano superati nei tre percorsi, segni compresi, al primo calcolo. Con C49 i due pattini hanno due casi ciascuno.
+
+Restano provati da un solo caso il carrello con ux impedito (C9) e la sola rotazione impedita (C41). Casi totali 49, combinazioni sovrapposte 66 su 66, equilibrio globale 97 su 97.
 
 ## File
 

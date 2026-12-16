@@ -275,6 +275,21 @@ Fonte: dizionario `idd/Energy+.idd.in`, ramo `develop`, letto il 15/12. L'assegn
 
 **Proposta**: per il primo modello energetico usare i due modelli HVACTemplate. Si scrive meno e la catena dei nodi è meno esposta a errori. Gli oggetti completi restano descritti in questo documento, nel caso servisse un controllo fine.
 
+## Aggiunta del 16/12: `Schedule:Constant`, `Schedule:File` (Benedetta, Gabriella)
+
+Fonte: dizionario `idd/Energy+.idd.in`, ramo `develop`, letto il 16/12. L'assegnazione proponeva programmi orari oppure batterie e scambiatori; questi ultimi non servono con l'impianto ideale.
+
+| Oggetto | Campi | Contenuto | Predefiniti |
+|---|---|---|---|
+| `Schedule:Constant` | 3 | nome; limiti di tipo (`ScheduleTypeLimits`, 01/12); un valore costante per tutto l'anno | valore 0 |
+| `Schedule:File` | 9 (minimo 10 elementi, nome compreso) | nome; limiti di tipo; file di testo con 8760 o 8784 valori; colonna e righe d'intestazione da saltare (obbligatorie); separatore; interpolazione al passo di calcolo; minuti per valore (divisore di 60); correzione per l'ora legale | 8760 ore; `Comma`; interpolazione `No`; 60 minuti |
+
+**Contraddizione nel dizionario**: per la correzione dell'ora legale di `Schedule:File` la nota dice che «No» è il predefinito, ma il campo `\default` vale «Yes». Va dichiarato sempre in modo esplicito: con un profilo orario preparato in ora solare il valore giusto è «No». Quale dei due valga davvero nel programma non è verificato.
+
+**Uso per il modello energetico**:
+- Per il confronto con UNI EN 12831 i punti di funzionamento costanti (ad esempio 20 °C) si scrivono con `Schedule:Constant`, un oggetto per valore. È più semplice di `Schedule:Compact` (09/12) e non lascia margine a errori di periodo.
+- `Schedule:File` serve per profili orari annuali già pronti, ad esempio apporti interni o occupazione da una norma o da un rilievo. Il file deve stare accanto al modello, quindi va gestito insieme a esso.
+
 ## Corrispondenza con lo schema dati v1.2
 
 | Schema v1.2 | Unità | epJSON | Unità | Relazione |

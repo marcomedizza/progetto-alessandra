@@ -515,7 +515,7 @@ def test_copertura_dei_casi():
     assert [k for k in copertura.COMBINAZIONI_CARICO if k not in cop] == []
 
 
-def test_casi_c34_c49_dal_servizio():
+def test_casi_c34_c50_dal_servizio():
     # Natalia, 28/11: i valori a mano di C34-C38 (peso proprio e Mz, cedimenti rz e ux, molle, carichi locali
     # su asta inclinata, pattino) letti dalla risposta di /api/calcola, con le letture e le tolleranze di
     # verifica_casi.py
@@ -523,7 +523,7 @@ def test_casi_c34_c49_dal_servizio():
     import verifica_casi as vc
     import glob
     controllati = 0
-    for n in range(34, 50):   # C39 (tre molle) dal 02/12; C40 e C41 (pattino ux libero, mensola guidata) dal 04/12: C42 dal 06/12; C43 e C44 (carichi su colonna e falda) dal 08/12; C45 dal 09/12; C46 dal 10/12; C47 dal 11/12; C48 dal 14/12; C49 dal 15/12
+    for n in range(34, 51):   # C39 (tre molle) dal 02/12; C40 e C41 (pattino ux libero, mensola guidata) dal 04/12: C42 dal 06/12; C43 e C44 (carichi su colonna e falda) dal 08/12; C45 dal 09/12; C46 dal 10/12; C47 dal 11/12; C48 dal 14/12; C49 dal 15/12; C50 dal 16/12
         (p,) = [q for q in glob.glob(os.path.join(servizio.RADICE, "06-TESTING", "casi", f"C{n}_*.json"))
                 if not q.endswith((".atteso.json", ".riferimento.json"))]
         with open(p, encoding="utf-8") as fh:
@@ -538,12 +538,12 @@ def test_casi_c34_c49_dal_servizio():
             calc = vc.LETTURE[f"C{n}"][v["grandezza"]](ris)
             assert abs(calc - v["valore"]) <= max(vc.TOLL_ASS, vc.TOLL_REL * abs(v["valore"])), (n, v, calc)
             controllati += 1
-    assert controllati == 104  # 4 + 5 + 6 + 4 + 4 + 11 + 8 + 7 + 7 + 7 + 5 + 7 + 7 + 7 + 8 + 7 valori a mano
+    assert controllati == 112  # 4 + 5 + 6 + 4 + 4 + 11 + 8 + 7 + 7 + 7 + 5 + 7 + 7 + 7 + 8 + 7 + 8 valori a mano
 
 
 def test_equilibrio_globale_dal_servizio():
     # Natalia, 12/12: le reazioni restituite da /api/calcola equilibrano i carichi di ogni caso e combinazione
-    # di C1-C49 (ΣX, ΣY, ΣM attorno all'origine); le risultanti dei carichi sono quelle di prova_equilibrio.py,
+    # di C1-C50 (ΣX, ΣY, ΣM attorno all'origine); le risultanti dei carichi sono quelle di prova_equilibrio.py,
     # integrate dai dati del caso senza passare dal solutore
     sys.path.insert(0, os.path.join(servizio.RADICE, "06-TESTING", "casi"))
     import prova_equilibrio as pe
@@ -567,7 +567,7 @@ def test_equilibrio_globale_dal_servizio():
                     X, Y, M = X + re["Rx"], Y + re["Ry"], M + x * re["Ry"] - y * re["Rx"] + re["Mz"]
                 assert max(abs(X), abs(Y), abs(M)) <= pe.TOLL * max(1.0, scala * dim), (p, c["id"], X, Y, M)
                 controllati += 1
-    assert controllati == 97  # 91 fino al 13/12; C48 aggiunge G, D e TOT; C49 Q, H e TOT
+    assert controllati == 98  # 91 fino al 13/12; C48 aggiunge G, D e TOT; C49 Q, H e TOT; C50 il caso P
 
 
 def test_sovrapposizione_con_cedimenti():

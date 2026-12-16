@@ -369,12 +369,12 @@ Con C34–C38: 38 casi, 32 funzioni coperte su 32. La prova del servizio `test_c
 | Funzione | Casi |
 |---|---|
 | vincolo: incastro | C2, C3, C4, C5, C6, C13, C14, C16, C19, C20, C22, C23, C24, C27, C29, C30, C31, C32, C33, C34, C35, C37, C38, C40, C41, C43, C44, C46, C48 |
-| vincolo: cerniera | C1, C7, C8, C9, C10, C11, C12, C15, C17, C18, C21, C25, C26, C28, C42, C45, C47 |
+| vincolo: cerniera | C1, C7, C8, C9, C10, C11, C12, C15, C17, C18, C21, C25, C26, C28, C42, C45, C47, C50 |
 | vincolo: carrello (uy impedito) | C1, C6, C7, C8, C10, C11, C12, C15, C16, C17, C18, C19, C20, C21, C26, C36, C42, C45, C47 |
-| vincolo: carrello (ux impedito) | C9 |
+| vincolo: carrello (ux impedito) | C9, C50 |
 | vincolo: pattino (uy libero) | C38, C49 |
 | vincolo: pattino (ux libero) | C40, C49 |
-| vincolo: sola rotazione impedita | C41 |
+| vincolo: sola rotazione impedita | C41, C50 |
 | molla kx | C36, C39 |
 | molla ky | C8, C9, C22, C39 |
 | molla kr | C36, C39, C42 |
@@ -384,7 +384,7 @@ Con C34–C38: 38 casi, 32 funzioni coperte su 32. La prova del servizio `test_c
 | deformabilità assiale trascurata | C3, C4, C24, C27, C29, C30, C31, C32, C33 |
 | peso proprio | C34, C48 |
 | carico nodale Fx | C3, C5, C9, C24, C27, C28, C30, C32, C33, C36, C39, C40, C49 |
-| carico nodale Fy | C2, C36, C39, C41 |
+| carico nodale Fy | C2, C36, C39, C41, C50 |
 | carico nodale Mz | C34, C39 |
 | carico d'asta uniforme globale_x | C28, C44, C45 |
 | carico d'asta uniforme globale_y | C1, C4, C5, C6, C8, C10, C24, C26, C27, C30, C31, C32, C38, C40, C42, C43, C44, C49 |
@@ -403,7 +403,7 @@ Con C34–C38: 38 casi, 32 funzioni coperte su 32. La prova del servizio `test_c
 | ΔT a farfalla | C14, C18, C19, C23, C27, C31, C32 |
 | combinazione di casi | C10, C23, C24, C26, C27, C30, C31, C32, C34, C37, C43, C44, C45, C46, C47, C48, C49 |
 
-49 casi; 34 funzioni coperte su 34.
+50 casi; 34 funzioni coperte su 34.
 
 ## C39, mensola su tre molle (Valentina, Daniela, 02/12)
 
@@ -536,10 +536,10 @@ Tabelle e prove si rigenerano con `copertura.py`, `prova_sovrapposizione.py` e `
 
 | Funzione | Casi |
 |---|---|
-| carrello con ux impedito | C9 |
+| carrello con ux impedito | C9 (dal 16/12 anche C50) |
 | pattino con uy libero | C38 (dal 15/12 anche C49) |
 | pattino con ux libero | C40 (dal 15/12 anche C49) |
-| sola rotazione impedita | C41 |
+| sola rotazione impedita | C41 (dal 16/12 anche C50) |
 | peso proprio | C34 (dal 14/12 anche C48) |
 | cedimento ux, cedimento rz | C35 (dal 14/12 anche C48) |
 | molla kx; coppia nodale Mz; ΔT uniforme | due casi ciascuna |
@@ -595,6 +595,22 @@ Soluzione a mano per congruenza, senza il metodo degli spostamenti:
 7 valori a mano superati nei tre percorsi, segni compresi, al primo calcolo. Con C49 i due pattini hanno due casi ciascuno.
 
 Restano provati da un solo caso il carrello con ux impedito (C9) e la sola rotazione impedita (C41). Casi totali 49, combinazioni sovrapposte 66 su 66, equilibrio globale 97 su 97.
+
+## C50, telaio a L con carrello orizzontale e rotazione impedita in punta (Valentina, Carla, 16/12)
+
+Terzo e ultimo caso della proposta del 13/12. Telaio IPE 300:
+- colonna 1-2 da (0; 0) a (0; 4), h = 4 m, con cerniera al piede e, in testa, un carrello con il solo ux impedito;
+- trave a sbalzo 2-3 fino a (5; 4), b = 5 m, con la sola rotazione impedita in punta;
+- forza P = 10 kN verso il basso nel nodo 3.
+
+È iperstatica di grado 1. La soluzione a mano usa i lavori virtuali, con incognita il momento X del vincolo nel nodo 3:
+- **struttura principale** (senza X): Ry1 = P, Rx2 = −Pb/h. M0 cresce da 0 a Pb lungo la colonna e scende da Pb a 0 lungo la trave;
+- **coppia unitaria nel nodo 3**: m vale 1, costante, nella trave e cresce da 0 a 1 nella colonna;
+- **congruenza**: δ10 = P(b²/2 + bh/3)/EI e δ11 = (b + h/3)/EI, quindi X = δ10/δ11 = 30,26 kNm, antiorario;
+- **momenti e reazioni**: nel nodo 2 M = Pb − X = 19,74 kNm, sulla trave e in testa alla colonna; Rx2 = (X − Pb)/h = −4,93 kN; N = −P nella colonna;
+- **freccia della punta**: uy3 = −[(∫M0²/P − X·δ10/P)/EI + Ph/EA] = −9,72 mm. La trave non ha forza normale, quindi la sua deformabilità assiale non entra.
+
+8 valori a mano superati nei tre percorsi al primo calcolo. Con C50 **nessuna funzione dello schema è più provata da un solo caso** (erano 7 il 13/12). Casi 50, combinazioni sovrapposte 67 su 67, equilibrio globale 98 su 98.
 
 ## File
 

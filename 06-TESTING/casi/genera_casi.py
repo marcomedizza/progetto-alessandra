@@ -1852,6 +1852,53 @@ def c49():
             {"grandezza": "ux nodo 2", "valore": H * L / EA, "unita": "m"}]}
     return m, atteso
 
+
+def c50():
+    """Telaio a L IPE 300 (Valentina, Carla, 16/12): colonna 1-2 da (0; 0) a (0; 4), trave a sbalzo 2-3 fino a (5; 4).
+
+    Nodo 1 cerniera; nodo 2 carrello con il solo ux impedito; nodo 3 con la sola rotazione impedita. Rafforza le due
+    funzioni provate finora da un solo caso (C9, C41). Forza P = 10 kN verso il basso nel nodo 3. Iperstatica di
+    grado 1, risolta con i lavori virtuali (incognita: il momento X del vincolo nel nodo 3).
+    Struttura principale (senza X): Ry1 = P, Rx2 = −Pb/h, momento lineare da 0 a Pb nella colonna e da Pb a 0 nella
+    trave. Con m = diagramma di una coppia unitaria nel nodo 3 (1 costante nella trave, da 0 a 1 nella colonna):
+    δ10 = ∫M0·m/EI = P·(b²/2 + b·h/3)/EI, δ11 = ∫m²/EI = (b + h/3)/EI, X = δ10/δ11 (antiorario).
+    Freccia del nodo 3: ∫M·m_v/EI con m_v = M0/P, più l'accorciamento della colonna P·h/EA; la trave non ha forza
+    normale, quindi la sua deformabilità assiale non entra.
+    """
+    h, b, P = 4.0, 5.0, 10.0
+    EI, EA = E_ACC * IPE300["I"], E_ACC * IPE300["A"]
+    X = P * (b ** 2 / 2 + b * h / 3) / (b + h / 3)          # momento nel nodo 3 [kNm], antiorario
+    M2 = P * b - X                                          # momento nel nodo 2 (trave e colonna)
+    d10 = P * (b ** 2 / 2 + b * h / 3)                       # ×1/EI
+    d_P = P * (b ** 3 / 3 + b ** 2 * h / 3)                  # ∫M0²/P ds ×1/EI
+    uy3 = -((d_P - X * (b ** 2 / 2 + b * h / 3)) / EI + P * h / EA)
+    m = trave("C50", "Telaio a L con carrello orizzontale e rotazione impedita in punta",
+              "IPE 300: colonna da (0; 0) a (0; 4) con cerniera al piede e carrello orizzontale in testa (solo ux "
+              "impedito); trave a sbalzo fino a (5; 4) con la sola rotazione impedita in punta; forza di 10 kN verso il "
+              "basso in punta (Valentina, Carla).",
+              [{"id": 1, "x": 0, "y": 0}, {"id": 2, "x": 0, "y": h}, {"id": 3, "x": b, "y": h}],
+              [{"id": 1, "nodo_i": 1, "nodo_j": 2, "materiale": "S275", "sezione": "IPE300"},
+               {"id": 2, "nodo_i": 2, "nodo_j": 3, "materiale": "S275", "sezione": "IPE300"}],
+              [{"nodo": 1, "ux": True, "uy": True}, {"nodo": 2, "ux": True}, {"nodo": 3, "rz": True}],
+              {"id": "P", "nome": "Forza in punta", "categoria": "Q", "carichi_nodali": [{"nodo": 3, "Fy": -P}]}, 11)
+    m["progetto"]["data"] = "2026-12-16"
+    atteso = {"caso": "P", "formule": {
+        "struttura principale": "Ry1 = P; Rx2 = −Pb/h; M0 da 0 a Pb nella colonna, da Pb a 0 nella trave",
+        "lavori virtuali": "X = δ10/δ11 = P(b²/2 + bh/3)/(b + h/3) = 30,26 kNm (antiorario, reazione Mz nel nodo 3)",
+        "momenti finali": "M nel nodo 2 = Pb − X = 19,74 kNm, sulla trave e in testa alla colonna",
+        "equilibrio alla rotazione attorno al nodo 1": "−P·b + X − h·Rx2 = 0 → Rx2 = (X − Pb)/h; Rx1 = −Rx2",
+        "freccia": "uy3 = −[(∫M0²/P − X·δ10/P)/EI + Ph/EA]"},
+        "valori": [
+            {"grandezza": "Ry nodo 1", "valore": P, "unita": "kN"},
+            {"grandezza": "Rx nodo 1", "valore": -(X - P * b) / h, "unita": "kN"},
+            {"grandezza": "Rx nodo 2", "valore": (X - P * b) / h, "unita": "kN"},
+            {"grandezza": "Mz nodo 3", "valore": X, "unita": "kNm"},
+            {"grandezza": "|M| asta 2 x=0", "valore": M2, "unita": "kNm"},
+            {"grandezza": "|M| asta 1 x=4", "valore": M2, "unita": "kNm"},
+            {"grandezza": "N asta 1 x=2", "valore": -P, "unita": "kN"},
+            {"grandezza": "uy nodo 3", "valore": uy3, "unita": "m"}]}
+    return m, atteso
+
 if __name__ == "__main__":
     for nome, f in (("C1_trave_appoggiata", c1), ("C2_mensola", c2), ("C3_portale_forza_orizzontale", c3),
                     ("C4_portale_carico_uniforme", c4), ("C5_telaio_due_piani", c5),
@@ -1884,7 +1931,8 @@ if __name__ == "__main__":
                     ("C46_colonna_trapezi", c46),
                     ("C47_trave_al_contrario", c47),
                     ("C48_mensola_inclinata_peso_cedimenti", c48),
-                    ("C49_trave_tra_due_pattini", c49)):
+                    ("C49_trave_tra_due_pattini", c49),
+                    ("C50_telaio_carrello_rotazione", c50)):
         m, a = f()
         scrivi(nome + ".json", m)
         scrivi(nome + ".atteso.json", a)

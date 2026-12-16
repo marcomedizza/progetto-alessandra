@@ -206,6 +206,9 @@ LETTURE = {
             "M asta 1 x=0": S(1, "M", 0.0), "ux nodo 2": U(2, "ux"), "uy nodo 2": U(2, "uy"), "rz nodo 2": U(2, "rz")},
     "C49": {"Rx nodo 1": R(1, "Rx"), "Ry nodo 2": R(2, "Ry"), "M asta 1 x=0": S(1, "M", 0.0), "M asta 1 x=6": S(1, "M", 6.0),
             "N asta 1 x=3": S(1, "N", 3.0), "uy nodo 1": U(1, "uy"), "ux nodo 2": U(2, "ux")},
+    "C50": {"Ry nodo 1": R(1, "Ry"), "Rx nodo 1": R(1, "Rx"), "Rx nodo 2": R(2, "Rx"), "Mz nodo 3": R(3, "Mz"),
+            "|M| asta 2 x=0": ABS(S(2, "M", 0.0)), "|M| asta 1 x=4": ABS(S(1, "M", 4.0)), "N asta 1 x=2": S(1, "N", 2.0),
+            "uy nodo 3": U(3, "uy")},
     "C7": {
         "Ry nodo 1": R(1, "Ry"), "Ry nodo 2": R(2, "Ry"), "M asta 1 x=2 (sotto il carico)": S(1, "M", 2.0),
         "rz nodo 1": U(1, "rz"), "rz nodo 2": U(2, "rz")},

@@ -1,0 +1,52 @@
+{
+  "caso": "P",
+  "formule": {
+    "struttura principale": "Ry1 = P; Rx2 = −Pb/h; M0 da 0 a Pb nella colonna, da Pb a 0 nella trave",
+    "lavori virtuali": "X = δ10/δ11 = P(b²/2 + bh/3)/(b + h/3) = 30,26 kNm (antiorario, reazione Mz nel nodo 3)",
+    "momenti finali": "M nel nodo 2 = Pb − X = 19,74 kNm, sulla trave e in testa alla colonna",
+    "equilibrio alla rotazione attorno al nodo 1": "−P·b + X − h·Rx2 = 0 → Rx2 = (X − Pb)/h; Rx1 = −Rx2",
+    "freccia": "uy3 = −[(∫M0²/P − X·δ10/P)/EI + Ph/EA]"
+  },
+  "valori": [
+    {
+      "grandezza": "Ry nodo 1",
+      "valore": 10.0,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "Rx nodo 1",
+      "valore": 4.9342105263157885,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "Rx nodo 2",
+      "valore": -4.9342105263157885,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "Mz nodo 3",
+      "valore": 30.263157894736846,
+      "unita": "kNm"
+    },
+    {
+      "grandezza": "|M| asta 2 x=0",
+      "valore": 19.736842105263154,
+      "unita": "kNm"
+    },
+    {
+      "grandezza": "|M| asta 1 x=4",
+      "valore": 19.736842105263154,
+      "unita": "kNm"
+    },
+    {
+      "grandezza": "N asta 1 x=2",
+      "valore": -10.0,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "uy nodo 3",
+      "valore": -0.009720832982076674,
+      "unita": "m"
+    }
+  ]
+}

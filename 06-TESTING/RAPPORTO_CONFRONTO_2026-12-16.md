@@ -1,6 +1,6 @@
-# Rapporto di confronto del solutore — 15/12/2026
+# Rapporto di confronto del solutore — 16/12/2026
 
-**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 14/12
+**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 15/12
 
 **Calcolo**: telaio2d v0.4, **binario di rilascio** (`TELAIO2D_BIN`), con il convertitore v0.5; schema v1.2.
 
@@ -59,11 +59,12 @@
 | C47 Trave appoggiata percorsa da destra a sinistra, carico locale e trapezio assiale | 7 superati, 0 non superati | 0 | 0 |
 | C48 Mensola inclinata, peso proprio e cedimenti dell'incastro | 8 superati, 0 non superati | 0 | 0 |
 | C49 Trave tra due pattini | 7 superati, 0 non superati | 0 | 0 |
+| C50 Telaio a L con carrello orizzontale e rotazione impedita in punta | 8 superati, 0 non superati | 0 | 0 |
 
-**Novità del 15/12**
-- Caso nuovo **C49**, trave tra due pattini (Valentina, Daniela): 7 valori a mano superati, 0 scostamenti nei confronti completi.
-- C1–C49 nei tre percorsi, con il binario di rilascio: 298 valori attesi, 0 non superati; righe C1–C48 identiche al 14/12, ottenute con il binario di prova.
-- Equilibrio globale 97 su 97 (anche dal servizio con il binario di rilascio); sovrapposizione 66 su 66; copertura 34 su 34 per le funzioni e 27 su 27 per i carichi.
-- **Funzioni con un solo caso**: ne restano due, il carrello con ux impedito (C9) e la sola rotazione impedita (C41). Erano sette il 13/12.
+**Novità del 16/12**
+- Caso nuovo **C50**, telaio a L con carrello orizzontale e rotazione impedita in punta (Valentina, Carla): 8 valori a mano (lavori virtuali) superati, 0 scostamenti.
+- C1–C50 nei tre percorsi, con il binario di rilascio: 306 valori attesi, 0 non superati; righe C1–C49 identiche al 15/12.
+- **Nessuna funzione dello schema è più provata da un solo caso** (erano 7 il 13/12; C48, C49 e C50 le hanno raddoppiate).
+- Equilibrio globale 98 su 98; sovrapposizione 67 su 67; copertura 34 su 34 per le funzioni e 27 su 27 per i carichi.
 
-**Altre prove**: `test_app.py` 47; `prove_modifica.mjs` 8 e `prove_risultati.mjs` 12; `esegui_scenari.py` 17 su 17, prima con il binario di rilascio e poi dopo l'unificazione del peso proprio (schermate invariate al pixel).
+**Altre prove**: `test_app.py` 47; `prove_modifica.mjs` 8 e `prove_risultati.mjs` 12; `esegui_scenari.py` 17 su 17 prima e dopo D40.

@@ -210,3 +210,50 @@ Compilazione del 12/12: 6,6 s per i due binari; solo i due avvisi `-Wcompare-rea
 
 **Compilazione separata (Ottavia, 13/12)**: con la macchina già avviata, `./build.sh prova` richiede 1,08 s e `./build.sh rilascio` 0,91 s. Il 12/12 erano 6,6 s per entrambi, alla prima compilazione su un contenitore nuovo. Ogni configurazione dà gli stessi due avvisi `-Wcompare-reals` voluti. Dimensioni: 55 136 byte il binario di prova, 38 520 byte quello di rilascio. Il 13/12 l'intera catena (C1–C47 nei tre percorsi, equilibrio 91 su 91, 46 prove del servizio, 62 combinazioni, 17 scenari) è stata superata anche con il binario di rilascio, senza differenze.
 
+## Esempio d'uso completo (Elisa, 16/12)
+
+Caso C2: mensola HE 200 A, L = 3 m, incastrata nel nodo 1, forza di 10 kN verso il basso in punta. Il file d'ingresso è quello che scrive il convertitore (`converti.scrivi_input(modello, "Q")`):
+
+```
+TELAIO2D 1
+NODI 2
+2 3 0
+1 0 0
+ASTE 1
+1 1 2 210000000.0 0.005383 3.692e-05 0 0
+VINCOLI 1
+1 1 1 1 0.0 0.0 0.0
+CARICHI_NODALI 1
+2 0.0 -10.0 0.0
+CARICHI_ASTE 0
+FINE
+```
+
+Da notare:
+- i nodi sono scritti nell'ordine di Cuthill-McKee inverso (prima il 2, poi l'1), quindi vanno letti per identificativo;
+- l'asta riporta E [kN/m²], A [m²], I [m⁴] e i due indicatori di cerniera;
+- il vincolo riporta ux uy rz impediti (1 1 1) e le tre rigidezze delle molle, qui nulle.
+
+Esecuzione: `bin/telaio2d ingresso.txt uscita.txt`, codice d'uscita 0. Uscita:
+
+```
+SPOSTAMENTI 2
+2   0.0000000000000000E+000  -1.1608110199659486E-002  -5.8040550998297432E-003
+1   0.0000000000000000E+000   0.0000000000000000E+000   0.0000000000000000E+000
+REAZIONI 1
+1   0.0000000000000000E+000   9.9999999999999929E+000   2.9999999999999964E+001
+ESTREMITA 1
+1   0.0000000000000000E+000   9.9999999999999929E+000   2.9999999999999964E+001   0.0000000000000000E+000  -9.9999999999999929E+000  -1.4210854715202004E-014
+ROTAZIONI_ASTE 1
+1   0.0000000000000000E+000  -5.8040550998297432E-003
+FINE
+```
+
+Confronto con la soluzione a mano (`06-TESTING/casi/C2_mensola.atteso.json`):
+- reazioni del nodo 1: Ry = P = 10 kN, Mz = PL = 30 kNm;
+- forze d'estremità locali dell'asta (`ESTREMITA`, f1…f6 agenti sull'asta): M_i = +30 e M_j ≈ 0; nella convenzione dei diagrammi il convertitore le rende come M(0) = −30 kNm, fibre superiori tese;
+- freccia in punta: PL³/3EI = 10·27/(3·210·10⁶·3,692·10⁻⁵) = 0,011608 m, uguale al valore di `SPOSTAMENTI`;
+- rotazione in punta: PL²/2EI = 0,005804 rad.
+
+I residui di 10⁻¹⁴ sono arrotondamenti.
+

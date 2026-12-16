@@ -324,6 +324,12 @@ Nessun errore nella console. Firefox non provato (non disponibile nell'ambiente 
 | Confronto pixel con il 14/12 (dopo D39) | nessuna schermata cambiata oltre la soglia; `v_C49.png` è nuova |
 | Controllo a vista di C49, caso Q (Irene, Mariana, Lucia) | +60 kNm al nodo 1, dal lato delle fibre inferiori; −120 kNm al nodo 2, dal lato superiore; zero vicino a x = L/√3 = 3,46 m. Deformata: il nodo 1 scende con tangente orizzontale. Simboli: pattino con guide verticali nel nodo 1 (uy libero) e orizzontali nel nodo 2 (ux libero). Nessun difetto |
 
+| Scenario | 16/12 (Renata, Vittoria; `esegui_scenari.py` con il binario di rilascio, poi dopo D40) |
+|---|---|
+| 17 script | superati in entrambe le esecuzioni; `viste.js` comprende C50 |
+| Controllo a vista di C50 (Irene, Mariana) | trave: 19,7 kNm dal lato superiore al nodo 2 e 30,3 kNm dal lato inferiore in punta, zero a circa 1,97 m dal nodo 2 (Pb − X = 19,74 su P = 10 kN di taglio); colonna: da 0 al piede a 19,7 kNm in testa, dal lato esterno, come richiede il nodo rigido; deformata con la punta che scende a tangente orizzontale. **D40**: la linea del carrello orizzontale era dalla parte sbagliata del nodo |
+| Confronto pixel prima/dopo D40 | cambiano solo `k_C9_.png` e `v_C50.png`, nella zona del carrello (riquadri di circa 54 × 36 px) |
+
 ## Difetti
 
 | N. | Data | Scenario | Descrizione | Gravità | Stato | Assegnata a |
@@ -366,4 +372,5 @@ Nessun errore nella console. Firefox non provato (non disponibile nell'ambiente 
 | D37 | 08/12 | C43 | I carichi d'asta paralleli all'asta (uniforme e concentrato assiali sulla colonna) erano disegnati sopra l'asta e quasi invisibili; stesso problema di D34 per i carichi d'asta | bassa | **chiuso 08/12**: frecce spostate di lato (semipiano +y locale) quando la direzione del carico è entro 10° dall'asse; a vista C43 con la combinazione TOT | Irene |
 | D38 | 12/12 | C47 | Con l'asta percorsa da destra a sinistra le frecce dei carichi assiali (D37, semipiano +y locale) finivano sotto la trave: la più lunga copriva il carrello. La stessa trave definita da sinistra a destra (C45) le aveva sopra | bassa | **chiuso 12/12**: il lato non dipende più dal verso dell'asta. Le frecce vanno sul lato superiore; sulle aste verticali, sul lato sinistro come prima. Fra tutti i casi cambia solo il trapezio di C47. Controllati a vista C43, C45, C46 e C47; 17 scenari superati | Irene, Mariana |
 | D39 | 14/12 | C48, C34 | Nel caso di carico con il solo peso proprio la vista non disegnava alcun carico, mentre nelle combinazioni (`casoEffettivo` in `app.js`) il peso proprio diventava un carico uniforme con le sue frecce. Il pannello lo mostrava già (D33) | bassa | **chiuso 14/12**: `disegnaCarichi` aggiunge q = −γ·A verso −y globale su ogni asta, come le combinazioni. Cambiano solo le schermate di C34 e C48; 17 scenari superati | Irene |
+| D40 | 16/12 | C50, C9 | Nel carrello con il solo ux impedito il triangolo, ruotato di −90°, ha la base a sinistra del nodo, ma la linea del carrello era disegnata a destra e attraversava l'asta. Il difetto esisteva già su C9 (nodo 4, insieme alla molla) e non era stato notato | bassa | **chiuso 16/12**: linea a −1,7d, dietro il triangolo, come nel carrello verticale. Cambiano solo le schermate di C9 e C50; 17 scenari superati | Irene |
 | D13 | 30/10 | S17 | Nel disegno non si possono annullare l'ultimo nodo o l'ultima asta (solo «Elimina» dal pannello) | bassa | **chiuso 02/11**: pulsante «Annulla» e Ctrl+Z per ogni modifica (fino a 50) | Lucia |

@@ -222,7 +222,9 @@ export class Vista {
       if (!(v.ux && v.uy)) {                        // carrello: linea sotto
         const l = new THREE.Mesh(new THREE.PlaneGeometry(d * 2.4, d * 0.15), mat);
         l.position.set(n.x, n.y - d * 1.7, 0);
-        if (!v.uy) { l.rotation.z = -Math.PI / 2; l.position.set(n.x + d * 1.7, n.y, 0); }
+        // D40 (Irene, 16/12): ruotato di −90° il triangolo ha la base a x = −1,4d, a sinistra del nodo; la linea
+        // era a +1,7d, dalla parte opposta, e attraversava l'asta (C50, e già C9)
+        if (!v.uy) { l.rotation.z = -Math.PI / 2; l.position.set(n.x - d * 1.7, n.y, 0); }
         g.add(l);
       }
     } else if (v.rz) {                             // D35 (Irene, 04/12): sola rotazione impedita (C41)

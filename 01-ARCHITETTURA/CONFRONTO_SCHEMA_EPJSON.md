@@ -284,7 +284,7 @@ Fonte: dizionario `idd/Energy+.idd.in`, ramo `develop`, letto il 16/12. L'assegn
 | `Schedule:Constant` | 3 | nome; limiti di tipo (`ScheduleTypeLimits`, 01/12); un valore costante per tutto l'anno | valore 0 |
 | `Schedule:File` | 9 (minimo 10 elementi, nome compreso) | nome; limiti di tipo; file di testo con 8760 o 8784 valori; colonna e righe d'intestazione da saltare (obbligatorie); separatore; interpolazione al passo di calcolo; minuti per valore (divisore di 60); correzione per l'ora legale | 8760 ore; `Comma`; interpolazione `No`; 60 minuti |
 
-**Contraddizione nel dizionario**: per la correzione dell'ora legale di `Schedule:File` la nota dice che «No» è il predefinito, ma il campo `\default` vale «Yes». Va dichiarato sempre in modo esplicito: con un profilo orario preparato in ora solare il valore giusto è «No». Quale dei due valga davvero nel programma non è verificato.
+**Contraddizione nel dizionario**: per la correzione dell'ora legale di `Schedule:File` la nota dice che «No» è il predefinito, ma il campo `\default` vale «Yes». Va quindi dichiarato sempre in modo esplicito. Dalla sola nota non è chiaro quale valore corrisponda a un profilo preparato in ora solare, né quale predefinito applichi davvero il programma; va verificato sulla guida o con una prova prima di usare un profilo orario.
 
 **Uso per il modello energetico**:
 - Per il confronto con UNI EN 12831 i punti di funzionamento costanti (ad esempio 20 °C) si scrivono con `Schedule:Constant`, un oggetto per valore. È più semplice di `Schedule:Compact` (09/12) e non lascia margine a errori di periodo.

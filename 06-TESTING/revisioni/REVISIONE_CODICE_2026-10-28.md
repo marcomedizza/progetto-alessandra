@@ -655,3 +655,13 @@ Il lavoro del 26/11 era pronto ma non è stato inviato al remoto prima della sos
 
 **Punti aperti**: 7 e 8.
 
+
+**Revisione del 16/12** (Marisa)
+
+| # | File | Osservazione | Gravità | Esito |
+|---|---|---|---|---|
+| 163 | `06-TESTING/casi/genera_casi.py`, `c50` | X = δ10/δ11 è scritto con le formule chiuse degli integrali (b²/2 + bh/3 e b + h/3), non calcolato numericamente; la freccia usa lo stesso schema più l'accorciamento della colonna. La trave non ha forza normale, quindi l'assenza della sua deformabilità assiale nella formula è esatta. 8 valori al primo calcolo | — | nessun intervento |
+| 164 | `02-FRONTEND-3D/vista.js`, `simboloVincolo` | D40: la posizione della linea del carrello orizzontale era sbagliata da quando esiste il simbolo, ed era visibile su C9 negli scenari (`k_C9_.png`) senza che nessuno la notasse. I controlli a vista esaminano il caso nuovo, non i simboli già presenti. Proposta: ricavare dal triangolo ruotato, in una funzione pura come `latoFrecceAssiali`, la posizione della base e provarla per i quattro orientamenti | bassa | aperto, proposta |
+| 165 | `04-FORTRAN-SOLVER/build.sh` | La compilazione di prova richiede circa 2,8 s dal 15/12, contro 1,0 s fino al 14/12; quella di rilascio resta intorno a 0,7–0,8 s. Il sorgente e le opzioni non sono cambiati, quindi la differenza viene dalla macchina; da tenere d'occhio, non da correggere | — | osservazione |
+
+**Punti aperti**: 7, 8 e 164.

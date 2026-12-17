@@ -257,3 +257,28 @@ Confronto con la soluzione a mano (`06-TESTING/casi/C2_mensola.atteso.json`):
 
 I residui di 10⁻¹⁴ sono arrotondamenti.
 
+## Vincoli parziali: pattini, carrello orizzontale, sola rotazione impedita (Elisa, 17/12)
+
+Ogni riga della sezione `VINCOLI` porta tre indicatori (ux, uy, rz: 1 impedito, 0 libero) e tre rigidezze di molla. Il solutore non distingue «tipi» di vincolo: ogni grado di libertà con indicatore 1 è tolto dalle incognite e ne nasce una reazione; quelli con indicatore 0 restano incogniti (con la molla, se c'è). Pattini, carrelli e la sola rotazione impedita sono quindi solo combinazioni diverse degli stessi indicatori; i nomi li assegnano `copertura.py` e il pannello dell'interfaccia.
+
+Righe reali scritte dal convertitore (16–17/12):
+
+C49, trave tra due pattini:
+```
+VINCOLI 2
+1 1 0 1 0.0 0.0 0.0
+2 0 1 1 0.0 0.0 0.0
+```
+nodo 1: ux e rz impediti (pattino con uy libero); nodo 2: uy e rz impediti (pattino con ux libero).
+
+C50, telaio a L:
+```
+VINCOLI 3
+1 1 1 0 0.0 0.0 0.0
+2 1 0 0 0.0 0.0 0.0
+3 0 0 1 0.0 0.0 0.0
+```
+nodo 1: cerniera (ux, uy); nodo 2: carrello con il solo ux impedito; nodo 3: sola rotazione impedita. Nel nodo 3 nasce solo la reazione Mz, che in C50 è il momento iperstatico X = 30,26 kNm.
+
+**Labilità**: se gli indicatori non bastano a impedire i moti rigidi, la matrice ridotta è singolare. Il solutore termina con «matrice singolare: struttura labile o vincoli insufficienti», che il servizio restituisce con il codice 422. Verificato il 15/12 su C49: senza le due rotazioni impedite la trave è labile, con una sola resta isostatica.
+

@@ -290,6 +290,24 @@ Fonte: dizionario `idd/Energy+.idd.in`, ramo `develop`, letto il 16/12. L'assegn
 - Per il confronto con UNI EN 12831 i punti di funzionamento costanti (ad esempio 20 °C) si scrivono con `Schedule:Constant`, un oggetto per valore. È più semplice di `Schedule:Compact` (09/12) e non lascia margine a errori di periodo.
 - `Schedule:File` serve per profili orari annuali già pronti, ad esempio apporti interni o occupazione da una norma o da un rilievo. Il file deve stare accanto al modello, quindi va gestito insieme a esso.
 
+## Aggiunta del 17/12: recupero di calore dell'impianto ideale e UNI EN 12831 (Benedetta, Gabriella)
+
+Fonti: dizionario `idd/Energy+.idd.in` e guida ai dati d'ingresso `group-zone-forced-air-units.tex`, ramo `develop`, letti il 17/12.
+
+L'assegnazione chiedeva batterie e scambiatori. Con l'impianto ideale non ci sono batterie. L'unico scambiatore che conta per il carico di progetto è il recupero di calore sull'aria di ventilazione, già compreso in `ZoneHVAC:IdealLoadsAirSystem` (03/12) e nel modello HVACTemplate (15/12).
+
+| Campo | Contenuto | Predefinito |
+|---|---|---|
+| Heat Recovery Type | `None`, `Sensible` (recupero sensibile quando l'aria estratta è più favorevole di quella esterna), `Enthalpy` (sensibile e latente, sulla base dell'entalpia) | `None` |
+| Sensible Heat Recovery Effectiveness | aumento della temperatura dell'aria immessa diviso per la differenza fra aria estratta e aria esterna in ingresso | 0,70 |
+| Latent Heat Recovery Effectiveness | lo stesso sul titolo, solo con `Enthalpy` | 0,65 |
+
+Avvertenza della guida: se non è indicato un oggetto `DesignSpecification:OutdoorAir`, l'impianto non ha aria esterna e **tutte le opzioni di recupero sono ignorate**, senza errore.
+
+**Corrispondenza con UNI EN 12831**: dalla definizione dell'efficienza, la temperatura dell'aria immessa dopo il recuperatore è θ_su = θe + ε·(θ_estratta − θe). Con θ_estratta = θint di progetto, è la grandezza con cui il recupero riduce la dispersione per ventilazione meccanica. Non è verificato, perché il testo della norma non è disponibile, se UNI EN 12831-1 usi esattamente questa θ_su o un fattore di riduzione equivalente. È da confermare con Marco prima del confronto numerico.
+
+**Per il confronto**: per il carico di progetto conviene `Sensible`, con l'efficienza dichiarata dal costruttore del recuperatore; `Enthalpy` sposta anche il latente, che UNI EN 12831 non considera.
+
 ## Corrispondenza con lo schema dati v1.2
 
 | Schema v1.2 | Unità | epJSON | Unità | Relazione |

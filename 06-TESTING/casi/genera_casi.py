@@ -1899,6 +1899,79 @@ def c50():
             {"grandezza": "uy nodo 3", "valore": uy3, "unita": "m"}]}
     return m, atteso
 
+
+def c51():
+    """Mensola inclinata IPE 300 da (0; 0) a (3; 4), L = 5 m, incastrata nel nodo 1 (Valentina, Daniela, Carla, 17/12).
+
+    Porta tutte le combinazioni di carico su asta inclinata che il 16/12 comparivano in un solo caso (C17, C37, C44):
+    A (direzioni globali): uniforme globale_x +2 e globale_y −3 kN/m; concentrati globale_x +5 e globale_y −6 kN in
+       s = 4 m; trapezio globale_x da 1 a 3 kN/m tra s = 3 e 5 m.
+    B (direzione locale y, n = (−0,8; 0,6)): uniforme −2 kN/m; concentrato +4 kN in s = 4 m; trapezio da 2 a 0 kN/m
+       tra s = 3 e 5 m.
+    Soluzione a mano: solo statica della mensola. Ogni carico è sostituito dalla sua risultante, applicata nel
+    baricentro della distribuzione (uniforme: a metà; trapezio: a + c·(q_i + 2q_j)/(3(q_i + q_j))). Reazioni = −Σ F e
+    −Σ r × F. Nella sezione s0 = 2,5 m contano solo i carichi oltre la sezione (degli uniformi la metà esterna):
+    N = Σ F·e (trazione positiva), M = Σ (r − r0) × F (positivo se tende le fibre dal lato −y locale; verificato
+    su C2: P verso il basso in punta dà M(0) = −PL).
+    """
+    L, s0 = 5.0, 2.5
+    e, n = (0.6, 0.8), (-0.8, 0.6)
+    gx, gy = (1.0, 0.0), (0.0, 1.0)
+    pt = lambda s_: (s_ * e[0], s_ * e[1])
+    cross = lambda r, f: r[0] * f[1] - r[1] * f[0]
+    # (vettore direzione, risultante, ascissa della risultante, quota oltre s0, ascissa della quota oltre s0)
+    def unif(d, q):
+        return (d, q * L, L / 2, q * (L - s0), (L + s0) / 2)
+    def conc(d, P, a):
+        return (d, P, a, P if a > s0 else 0.0, a)
+    def trap(d, qi, qj, a, b):                                   # tutto oltre s0 (a ≥ s0)
+        c = b - a
+        R = (qi + qj) * c / 2
+        sb = a + c * (qi + 2 * qj) / (3 * (qi + qj))
+        return (d, R, sb, R, sb)
+    A = [unif(gx, 2.0), unif(gy, -3.0), conc(gx, 5.0, 4.0), conc(gy, -6.0, 4.0), trap(gx, 1.0, 3.0, 3.0, L)]
+    B = [unif(n, -2.0), conc(n, 4.0, 4.0), trap(n, 2.0, 0.0, 3.0, L)]
+    Fx = Fy = M1 = N0 = M0 = 0.0
+    r0 = pt(s0)
+    for d, R, sb, Rf, sf in A + B:
+        F = (R * d[0], R * d[1]); Fx += F[0]; Fy += F[1]; M1 += cross(pt(sb), F)
+        Ff = (Rf * d[0], Rf * d[1]); rf = pt(sf)
+        N0 += Ff[0] * e[0] + Ff[1] * e[1]
+        M0 += cross((rf[0] - r0[0], rf[1] - r0[1]), Ff)
+    m = trave("C51", "Mensola inclinata, carichi globali e locali",
+              "Mensola IPE 300 da (0; 0) a (3; 4), L = 5 m, incastrata nel nodo 1; caso A: uniformi globale_x +2 e "
+              "globale_y −3 kN/m, concentrati globale_x +5 e globale_y −6 kN a 4 m, trapezio globale_x da 1 a 3 kN/m "
+              "tra 3 e 5 m; caso B: uniforme locale_y −2 kN/m, concentrato locale_y +4 kN a 4 m, trapezio locale_y "
+              "da 2 a 0 kN/m tra 3 e 5 m; combinazione A + B (Valentina, Daniela, Carla).",
+              [{"id": 1, "x": 0, "y": 0}, {"id": 2, "x": 3.0, "y": 4.0}],
+              [{"id": 1, "nodo_i": 1, "nodo_j": 2, "materiale": "S275", "sezione": "IPE300"}],
+              [{"nodo": 1, "ux": True, "uy": True, "rz": True}],
+              {"id": "A", "nome": "Carichi in direzione globale", "categoria": "Q", "carichi_aste": [
+                  {"asta": 1, "tipo": "distribuito_uniforme", "direzione": "globale_x", "q": 2.0},
+                  {"asta": 1, "tipo": "distribuito_uniforme", "direzione": "globale_y", "q": -3.0},
+                  {"asta": 1, "tipo": "concentrato", "direzione": "globale_x", "P": 5.0, "a": 4.0},
+                  {"asta": 1, "tipo": "concentrato", "direzione": "globale_y", "P": -6.0, "a": 4.0},
+                  {"asta": 1, "tipo": "distribuito_trapezio", "direzione": "globale_x", "q_i": 1.0, "q_j": 3.0,
+                   "a": 3.0, "b": L}]}, 11)
+    m["schema_version"] = "1.1"
+    m["casi_di_carico"].append({"id": "B", "nome": "Carichi normali all'asta", "categoria": "Q", "carichi_aste": [
+        {"asta": 1, "tipo": "distribuito_uniforme", "direzione": "locale_y", "q": -2.0},
+        {"asta": 1, "tipo": "concentrato", "direzione": "locale_y", "P": 4.0, "a": 4.0},
+        {"asta": 1, "tipo": "distribuito_trapezio", "direzione": "locale_y", "q_i": 2.0, "q_j": 0.0, "a": 3.0, "b": L}]})
+    m["combinazioni"] = [{"id": "TOT", "nome": "A + B", "tipo": "SLE_rara", "coefficienti": {"A": 1, "B": 1}}]
+    m["progetto"]["data"] = "2026-12-17"
+    atteso = {"caso": "TOT", "formule": {
+        "reazioni": "Rx1 = −ΣFx, Ry1 = −ΣFy, Mz1 = −Σ r × F con le risultanti nei baricentri delle distribuzioni",
+        "sezione s0 = 2,5 m": "carichi oltre la sezione: N = Σ F·e, M = Σ (r − r0) × F",
+        "baricentri": "uniforme a metà; trapezio a + c(q_i + 2q_j)/(3(q_i + q_j)): globale_x 3 + 2·7/12, locale_y 3 + 2/3"},
+        "valori": [
+            {"grandezza": "Rx nodo 1", "valore": -Fx, "unita": "kN"},
+            {"grandezza": "Ry nodo 1", "valore": -Fy, "unita": "kN"},
+            {"grandezza": "Mz nodo 1", "valore": -M1, "unita": "kNm"},
+            {"grandezza": "N asta 1 x=2.5", "valore": N0, "unita": "kN"},
+            {"grandezza": "M asta 1 x=2.5", "valore": M0, "unita": "kNm"}]}
+    return m, atteso
+
 if __name__ == "__main__":
     for nome, f in (("C1_trave_appoggiata", c1), ("C2_mensola", c2), ("C3_portale_forza_orizzontale", c3),
                     ("C4_portale_carico_uniforme", c4), ("C5_telaio_due_piani", c5),
@@ -1932,7 +2005,8 @@ if __name__ == "__main__":
                     ("C47_trave_al_contrario", c47),
                     ("C48_mensola_inclinata_peso_cedimenti", c48),
                     ("C49_trave_tra_due_pattini", c49),
-                    ("C50_telaio_carrello_rotazione", c50)):
+                    ("C50_telaio_carrello_rotazione", c50),
+                    ("C51_mensola_inclinata_carichi", c51)):
         m, a = f()
         scrivi(nome + ".json", m)
         scrivi(nome + ".atteso.json", a)

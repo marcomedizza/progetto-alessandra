@@ -368,7 +368,7 @@ Con C34–C38: 38 casi, 32 funzioni coperte su 32. La prova del servizio `test_c
 
 | Funzione | Casi |
 |---|---|
-| vincolo: incastro | C2, C3, C4, C5, C6, C13, C14, C16, C19, C20, C22, C23, C24, C27, C29, C30, C31, C32, C33, C34, C35, C37, C38, C40, C41, C43, C44, C46, C48 |
+| vincolo: incastro | C2, C3, C4, C5, C6, C13, C14, C16, C19, C20, C22, C23, C24, C27, C29, C30, C31, C32, C33, C34, C35, C37, C38, C40, C41, C43, C44, C46, C48, C51 |
 | vincolo: cerniera | C1, C7, C8, C9, C10, C11, C12, C15, C17, C18, C21, C25, C26, C28, C42, C45, C47, C50 |
 | vincolo: carrello (uy impedito) | C1, C6, C7, C8, C10, C11, C12, C15, C16, C17, C18, C19, C20, C21, C26, C36, C42, C45, C47 |
 | vincolo: carrello (ux impedito) | C9, C50 |
@@ -380,30 +380,30 @@ Con C34–C38: 38 casi, 32 funzioni coperte su 32. La prova del servizio `test_c
 | molla kr | C36, C39, C42 |
 | asta incernierata a un estremo | C6, C9, C16, C19, C20, C22, C25, C27, C28, C31, C32, C33 |
 | asta incernierata ai due estremi | C24, C29, C30, C31, C32 |
-| asta inclinata | C15, C17, C21, C37, C44, C48 |
+| asta inclinata | C15, C17, C21, C37, C44, C48, C51 |
 | deformabilità assiale trascurata | C3, C4, C24, C27, C29, C30, C31, C32, C33 |
 | peso proprio | C34, C48 |
 | carico nodale Fx | C3, C5, C9, C24, C27, C28, C30, C32, C33, C36, C39, C40, C49 |
 | carico nodale Fy | C2, C36, C39, C41, C50 |
 | carico nodale Mz | C34, C39 |
-| carico d'asta uniforme globale_x | C28, C44, C45 |
-| carico d'asta uniforme globale_y | C1, C4, C5, C6, C8, C10, C24, C26, C27, C30, C31, C32, C38, C40, C42, C43, C44, C49 |
-| carico d'asta uniforme locale_y | C37, C43, C47 |
-| carico d'asta concentrato globale_x | C37, C43, C45 |
-| carico d'asta concentrato globale_y | C7, C10, C28, C30, C31, C32, C43, C44 |
-| carico d'asta concentrato locale_y | C37, C45, C46 |
-| carico d'asta trapezio globale_x | C37, C46, C47 |
+| carico d'asta uniforme globale_x | C28, C44, C45, C51 |
+| carico d'asta uniforme globale_y | C1, C4, C5, C6, C8, C10, C24, C26, C27, C30, C31, C32, C38, C40, C42, C43, C44, C49, C51 |
+| carico d'asta uniforme locale_y | C37, C43, C47, C51 |
+| carico d'asta concentrato globale_x | C37, C43, C45, C51 |
+| carico d'asta concentrato globale_y | C7, C10, C28, C30, C31, C32, C43, C44, C51 |
+| carico d'asta concentrato locale_y | C37, C45, C46, C51 |
+| carico d'asta trapezio globale_x | C37, C46, C47, C51 |
 | carico d'asta trapezio globale_y | C12, C13, C15, C20, C21, C22, C23, C25, C29, C30, C31, C32, C46 |
-| carico d'asta trapezio locale_y | C17, C45, C46 |
-| trapezio parziale | C12, C15, C17, C20, C21, C22, C46 |
+| carico d'asta trapezio locale_y | C17, C45, C46, C51 |
+| trapezio parziale | C12, C15, C17, C20, C21, C22, C46, C51 |
 | cedimento ux | C35, C48 |
 | cedimento uy | C11, C16, C21, C25, C26, C29, C30, C31, C32 |
 | cedimento rz | C35, C48 |
 | ΔT uniforme | C14, C23 |
 | ΔT a farfalla | C14, C18, C19, C23, C27, C31, C32 |
-| combinazione di casi | C10, C23, C24, C26, C27, C30, C31, C32, C34, C37, C43, C44, C45, C46, C47, C48, C49 |
+| combinazione di casi | C10, C23, C24, C26, C27, C30, C31, C32, C34, C37, C43, C44, C45, C46, C47, C48, C49, C51 |
 
-50 casi; 34 funzioni coperte su 34.
+51 casi; 34 funzioni coperte su 34.
 
 ## C39, mensola su tre molle (Valentina, Daniela, 02/12)
 
@@ -544,7 +544,7 @@ Tabelle e prove si rigenerano con `copertura.py`, `prova_sovrapposizione.py` e `
 | cedimento ux, cedimento rz | C35 (dal 14/12 anche C48) |
 | molla kx; coppia nodale Mz; ΔT uniforme | due casi ciascuna |
 
-Delle 27 combinazioni di carico, 22 compaiono in un solo caso (C48 non ne aggiunge: il peso proprio è contato fra le funzioni, non fra i carichi d'asta). Fanno eccezione:
+Delle 27 combinazioni di carico, 23 compaiono in un solo caso (*il 13/12 era scritto 22 per un errore di conto: le eccezioni elencate sotto sono 4, e 27 − 4 = 23; corretto il 17/12*) (C48 non ne aggiunge: il peso proprio è contato fra le funzioni, non fra i carichi d'asta). Fanno eccezione:
 - uniforme globale_y su asta orizzontale (15 casi);
 - concentrato globale_y su asta orizzontale (6 casi);
 - trapezio globale_y su asta orizzontale (10 casi) e su asta inclinata (C15, C21).
@@ -611,6 +611,21 @@ Terzo e ultimo caso della proposta del 13/12. Telaio IPE 300:
 - **freccia della punta**: uy3 = −[(∫M0²/P − X·δ10/P)/EI + Ph/EA] = −9,72 mm. La trave non ha forza normale, quindi la sua deformabilità assiale non entra.
 
 8 valori a mano superati nei tre percorsi al primo calcolo. Con C50 **nessuna funzione dello schema è più provata da un solo caso** (erano 7 il 13/12). Casi 50, combinazioni sovrapposte 67 su 67, equilibrio globale 98 su 98.
+
+## C51, mensola inclinata con carichi globali e locali (Valentina, Daniela, Carla, 17/12)
+
+Primo caso dedicato alle combinazioni di carico d'asta provate da un solo caso. Mensola IPE 300 da (0; 0) a (3; 4), L = 5 m, con e = (0,6; 0,8) e n = (−0,8; 0,6), incastrata nel nodo 1. Porta le otto combinazioni su asta inclinata che erano in un solo caso:
+- caso A, direzioni globali: uniforme globale_x +2 e globale_y −3 kN/m; concentrati globale_x +5 e globale_y −6 kN in s = 4 m; trapezio globale_x da 1 a 3 kN/m tra 3 e 5 m;
+- caso B, direzione locale y: uniforme −2 kN/m; concentrato +4 kN in s = 4 m; trapezio da 2 a 0 kN/m tra 3 e 5 m;
+- combinazione TOT = A + B.
+
+**Soluzione a mano, sola statica della mensola**: ogni carico è sostituito dalla risultante nel baricentro della sua distribuzione.
+- Reazioni: Rx1 = −22,2 kN, Ry1 = 23,4 kN, Mz1 = 87,9 kNm. Ad esempio ΣFx = 10 + 5 + 4 (globali) + 8 − 3,2 − 1,6 (locali, componente x di n = −0,8) = 22,2 kN.
+- Sezione s0 = 2,5 m, con i soli carichi oltre la sezione: N = Σ F·e = −2,4 kN, M = Σ (r − r0) × F = −25,275 kNm. La convenzione del segno di M è verificata su C2.
+
+I valori interni dipendono da **dove** il carico agisce lungo l'asta, non solo dalla risultante: controllano la distribuzione, che l'equilibrio globale non vede. Ad esempio, con il trapezio globale_x rovesciato (baricentro a 3,83 invece di 4,17 m) M(2,5) cambierebbe di circa 1,07 kNm, il 4 %, oltre la tolleranza dello 0,5 %.
+
+5 valori a mano superati nei tre percorsi al primo calcolo. Le combinazioni di carico con un solo caso scendono da 23 a 15; restano quelle su aste orizzontali e verticali (C43, C45, C46, C47, C28). Casi 51, combinazioni sovrapposte 69 su 69, equilibrio globale 101 su 101.
 
 ## File
 

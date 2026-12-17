@@ -1,0 +1,35 @@
+{
+  "caso": "TOT",
+  "formule": {
+    "reazioni": "Rx1 = −ΣFx, Ry1 = −ΣFy, Mz1 = −Σ r × F con le risultanti nei baricentri delle distribuzioni",
+    "sezione s0 = 2,5 m": "carichi oltre la sezione: N = Σ F·e, M = Σ (r − r0) × F",
+    "baricentri": "uniforme a metà; trapezio a + c(q_i + 2q_j)/(3(q_i + q_j)): globale_x 3 + 2·7/12, locale_y 3 + 2/3"
+  },
+  "valori": [
+    {
+      "grandezza": "Rx nodo 1",
+      "valore": -22.2,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "Ry nodo 1",
+      "valore": 23.400000000000002,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "Mz nodo 1",
+      "valore": 87.90000000000002,
+      "unita": "kNm"
+    },
+    {
+      "grandezza": "N asta 1 x=2.5",
+      "valore": -2.4000000000000012,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "M asta 1 x=2.5",
+      "valore": -25.275000000000002,
+      "unita": "kNm"
+    }
+  ]
+}

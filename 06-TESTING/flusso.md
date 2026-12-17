@@ -330,6 +330,12 @@ Nessun errore nella console. Firefox non provato (non disponibile nell'ambiente 
 | Controllo a vista di C50 (Irene, Mariana) | trave: 19,7 kNm dal lato superiore al nodo 2 e 30,3 kNm dal lato inferiore in punta, zero a circa 1,97 m dal nodo 2 (Pb − X = 19,74 su P = 10 kN di taglio); colonna: da 0 al piede a 19,7 kNm in testa, dal lato esterno, come richiede il nodo rigido; deformata con la punta che scende a tangente orizzontale. **D40**: la linea del carrello orizzontale era dalla parte sbagliata del nodo |
 | Confronto pixel prima/dopo D40 | cambiano solo `k_C9_.png` e `v_C50.png`, nella zona del carrello (riquadri di circa 54 × 36 px) |
 
+| Scenario | 17/12 (Renata, Vittoria; `esegui_scenari.py` con il binario di rilascio, dopo il punto 164) |
+|---|---|
+| 17 script | superati; `viste.js` comprende C51 |
+| Confronto pixel con il 16/12 (dopo D40) | nessuna schermata cambiata: l'estrazione di `geometriaCarrello` non modifica il disegno |
+| Controllo a vista di C51, caso A (Irene, Mariana) | 86,2 kNm all'incastro, pari a Mz1 della combinazione (87,9) meno il contributo del caso B (1,67 kNm, calcolato a mano); diagramma dal lato superiore; frecce globale_x verso destra e globale_y verso il basso, fitte ma leggibili. Nessun difetto |
+
 ## Difetti
 
 | N. | Data | Scenario | Descrizione | Gravità | Stato | Assegnata a |

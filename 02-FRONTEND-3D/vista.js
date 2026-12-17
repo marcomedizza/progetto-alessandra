@@ -29,6 +29,17 @@ function latoFrecceAssiali(ax, ay) {
   return [nx * s, ny * s];
 }
 
+// Punto 164 (Irene, Marisa, 17/12): geometria del carrello, estratta da simboloVincolo per poterla provare (D40).
+// Il triangolo ha la punta nel nodo e la base a distanza 1,4d lungo −y; per il carrello con il solo ux impedito è
+// ruotato di −90°, (x, y) → (y, −x). La linea del carrello sta dietro la base, a 1,7d dal nodo, dalla stessa parte.
+// Restituisce la rotazione del triangolo, il centro della sua base e la posizione della linea (relativi al nodo).
+function geometriaCarrello(uxImpedito, uyImpedito, d) {
+  const rot = uyImpedito ? 0 : -Math.PI / 2;
+  const ruota = ([x, y]) => [x * Math.cos(rot) - y * Math.sin(rot), x * Math.sin(rot) + y * Math.cos(rot)];
+  const base = ruota([0, -d * 1.4]), linea = ruota([0, -d * 1.7]);
+  return { rot, base, linea, conLinea: !(uxImpedito && uyImpedito) };
+}
+
 export class Vista {
   constructor(contenitore, onSeleziona) {
     this.box = contenitore;
@@ -216,15 +227,14 @@ export class Vista {
     } else if (v.uy || v.ux) {                     // cerniera o carrello
       const sh = new THREE.Shape([new THREE.Vector2(0, 0), new THREE.Vector2(-d, -d * 1.4), new THREE.Vector2(d, -d * 1.4)]);
       const t = new THREE.Mesh(new THREE.ShapeGeometry(sh), mat);
+      const gc = geometriaCarrello(!!v.ux, !!v.uy, d);   // D40 e punto 164: linea dietro la base del triangolo
       t.position.set(n.x, n.y, 0);
-      if (!v.uy) t.rotation.z = -Math.PI / 2;      // vincolo solo orizzontale
+      t.rotation.z = gc.rot;                          // −90° per il vincolo solo orizzontale
       g.add(t);
-      if (!(v.ux && v.uy)) {                        // carrello: linea sotto
+      if (gc.conLinea) {                              // carrello: linea dietro la base
         const l = new THREE.Mesh(new THREE.PlaneGeometry(d * 2.4, d * 0.15), mat);
-        l.position.set(n.x, n.y - d * 1.7, 0);
-        // D40 (Irene, 16/12): ruotato di −90° il triangolo ha la base a x = −1,4d, a sinistra del nodo; la linea
-        // era a +1,7d, dalla parte opposta, e attraversava l'asta (C50, e già C9)
-        if (!v.uy) { l.rotation.z = -Math.PI / 2; l.position.set(n.x - d * 1.7, n.y, 0); }
+        l.rotation.z = gc.rot;
+        l.position.set(n.x + gc.linea[0], n.y + gc.linea[1], 0);
         g.add(l);
       }
     } else if (v.rz) {                             // D35 (Irene, 04/12): sola rotazione impedita (C41)

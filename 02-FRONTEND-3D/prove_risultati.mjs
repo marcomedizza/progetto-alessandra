@@ -60,4 +60,19 @@ for (const t of [0.1, 1, 2, 3, 4, 5, 6]) {
   assert(Math.abs(lx * ax + ly * ay) < 1e-12 && Math.abs(Math.hypot(lx, ly) - 1) < 1e-12);
 }
 n++;
+// 13-15. Punto 164 (Irene, Marisa, 17/12): la linea del carrello sta dietro la base del triangolo (D40)
+const geometriaCarrello = new Function(corpoV + '; return geometriaCarrello;')();
+const d = 1;
+// carrello con uy impedito: base e linea sotto il nodo
+let gc = geometriaCarrello(false, true, d);
+assert(vicino(gc.base, [0, -1.4]) && vicino(gc.linea, [0, -1.7]) && gc.conLinea); n++;
+// carrello con ux impedito (C9, C50): base e linea a sinistra; prima del 16/12 la linea era a +1,7, a destra
+gc = geometriaCarrello(true, false, d);
+assert(vicino(gc.base, [-1.4, 0]) && vicino(gc.linea, [-1.7, 0]) && gc.conLinea); n++;
+// in ogni caso linea e base dalla stessa parte, la linea più lontana dal nodo; la cerniera non ha linea
+for (const [ux, uy] of [[false, true], [true, false]]) {
+  const g = geometriaCarrello(ux, uy, d);
+  assert(g.base[0] * g.linea[0] + g.base[1] * g.linea[1] > 0 && Math.hypot(...g.linea) > Math.hypot(...g.base));
+}
+assert.equal(geometriaCarrello(true, true, d).conLinea, false); n++;
 console.log(`${n} prove superate`);

@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.1",
+  "progetto": {
+    "id": "C52",
+    "nome": "Colonna a mensola, carichi globali e locali",
+    "descrizione": "Colonna IPE 300 da (0; 0) a (0; 4), incastrata al piede; caso A: uniformi globale_x +3 e globale_y −2 kN/m, concentrati globale_x +6 e globale_y −5 kN a 3 m, trapezi globale_x da 2 a 4 e globale_y da −1 a −3 kN/m tra 2 e 4 m; caso B: uniforme locale_y −1,5 kN/m, concentrato locale_y +4 kN a 3 m, trapezio locale_y da 0 a 2 kN/m tra 2,5 e 4 m; combinazione A + B (Valentina, Daniela).",
+    "autore": "Valentina (casi di prova)",
+    "data": "2026-12-18",
+    "tipo_modello": "telaio_piano",
+    "unita": {
+      "lunghezza": "m",
+      "forza": "kN"
+    }
+  },
+  "materiali": [
+    {
+      "id": "S275",
+      "nome": "Acciaio S275",
+      "tipo": "acciaio",
+      "E": 210000000.0,
+      "peso_specifico": 78.5
+    }
+  ],
+  "nodi": [
+    {
+      "id": 1,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": 2,
+      "x": 0.0,
+      "y": 4.0
+    }
+  ],
+  "sezioni": [
+    {
+      "id": "IPE300",
+      "nome": "IPE 300",
+      "A": 0.005381,
+      "I": 8.356e-05,
+      "W": 0.0005571,
+      "fonte": "sagomario profili IPE, asse forte"
+    }
+  ],
+  "aste": [
+    {
+      "id": 1,
+      "nodo_i": 1,
+      "nodo_j": 2,
+      "materiale": "S275",
+      "sezione": "IPE300"
+    }
+  ],
+  "vincoli": [
+    {
+      "nodo": 1,
+      "ux": true,
+      "uy": true,
+      "rz": true
+    }
+  ],
+  "casi_di_carico": [
+    {
+      "id": "A",
+      "nome": "Carichi in direzione globale",
+      "categoria": "Q",
+      "carichi_aste": [
+        {
+          "asta": 1,
+          "tipo": "distribuito_uniforme",
+          "direzione": "globale_x",
+          "q": 3.0
+        },
+        {
+          "asta": 1,
+          "tipo": "distribuito_uniforme",
+          "direzione": "globale_y",
+          "q": -2.0
+        },
+        {
+          "asta": 1,
+          "tipo": "concentrato",
+          "direzione": "globale_x",
+          "P": 6.0,
+          "a": 3.0
+        },
+        {
+          "asta": 1,
+          "tipo": "concentrato",
+          "direzione": "globale_y",
+          "P": -5.0,
+          "a": 3.0
+        },
+        {
+          "asta": 1,
+          "tipo": "distribuito_trapezio",
+          "direzione": "globale_x",
+          "q_i": 2.0,
+          "q_j": 4.0,
+          "a": 2.0,
+          "b": 4.0
+        },
+        {
+          "asta": 1,
+          "tipo": "distribuito_trapezio",
+          "direzione": "globale_y",
+          "q_i": -1.0,
+          "q_j": -3.0,
+          "a": 2.0,
+          "b": 4.0
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "nome": "Carichi normali all'asta",
+      "categoria": "Q",
+      "carichi_aste": [
+        {
+          "asta": 1,
+          "tipo": "distribuito_uniforme",
+          "direzione": "locale_y",
+          "q": -1.5
+        },
+        {
+          "asta": 1,
+          "tipo": "concentrato",
+          "direzione": "locale_y",
+          "P": 4.0,
+          "a": 3.0
+        },
+        {
+          "asta": 1,
+          "tipo": "distribuito_trapezio",
+          "direzione": "locale_y",
+          "q_i": 0.0,
+          "q_j": 2.0,
+          "a": 2.5,
+          "b": 4.0
+        }
+      ]
+    }
+  ],
+  "analisi": {
+    "tipo": "statica_lineare",
+    "deformabilita_assiale": true,
+    "punti_diagramma": 9
+  },
+  "combinazioni": [
+    {
+      "id": "TOT",
+      "nome": "A + B",
+      "tipo": "SLE_rara",
+      "coefficienti": {
+        "A": 1,
+        "B": 1
+      }
+    }
+  ]
+}

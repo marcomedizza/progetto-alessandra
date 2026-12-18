@@ -1,0 +1,35 @@
+{
+  "caso": "TOT",
+  "formule": {
+    "reazioni": "Rx1 = −ΣFx, Ry1 = −ΣFy, Mz1 = −Σ r × F con le risultanti nei baricentri delle distribuzioni",
+    "sezione s0 = 2 m": "carichi oltre la sezione: N = Σ F·e, M = Σ (r − r0) × F",
+    "asse locale": "e = (0; 1), n = (−1; 0): locale_y positivo spinge verso −x"
+  },
+  "valori": [
+    {
+      "grandezza": "Rx nodo 1",
+      "valore": -24.5,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "Ry nodo 1",
+      "valore": 17.0,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "Mz nodo 1",
+      "valore": 55.41666666666667,
+      "unita": "kNm"
+    },
+    {
+      "grandezza": "N asta 1 x=2",
+      "valore": -13.0,
+      "unita": "kN"
+    },
+    {
+      "grandezza": "M asta 1 x=2",
+      "valore": -15.416666666666668,
+      "unita": "kNm"
+    }
+  ]
+}

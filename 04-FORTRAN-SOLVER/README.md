@@ -282,3 +282,36 @@ nodo 1: cerniera (ux, uy); nodo 2: carrello con il solo ux impedito; nodo 3: sol
 
 **Labilità**: se gli indicatori non bastano a impedire i moti rigidi, la matrice ridotta è singolare. Il solutore termina con «matrice singolare: struttura labile o vincoli insufficienti», che il servizio restituisce con il codice 422. Verificato il 15/12 su C49: senza le due rotazioni impedite la trave è labile, con una sola resta isostatica.
 
+## Carichi d'asta su un'asta inclinata: come arrivano al solutore (Elisa, 18/12)
+
+Il solutore riceve i carichi d'asta **già in componenti locali** (wx lungo l'asta, wy normale). La scomposizione la fa il convertitore, con c = cos α e s = sen α dell'asta:
+- globale_x → (q·c, −q·s);
+- globale_y → (q·s, q·c);
+- locale_y → (0, q).
+
+Righe reali di C51 (mensola da (0; 0) a (3; 4), c = 0,6, s = 0,8). Formato: `asta tipo wx wy a` per uniformi (1) e concentrati (2); `asta 3 wxi wyi a wxj wyj b` per i trapezi.
+
+Caso A (direzioni globali):
+```
+CARICHI_ASTE 5
+1 1 1.2 -1.6 0.0
+1 1 -2.4000000000000004 -1.7999999999999998 0.0
+1 2 3.0 -4.0 4.0
+1 2 -4.800000000000001 -3.5999999999999996 4.0
+1 3 0.6 -0.8 3.0 1.7999999999999998 -2.4000000000000004 5.0
+```
+Caso B (direzione locale y):
+```
+CARICHI_ASTE 3
+1 1 0.0 -2.0 0.0
+1 2 0.0 4.0 4.0
+1 3 0.0 2.0 3.0 0.0 0.0 5.0
+```
+
+Lettura delle righe:
+- l'uniforme globale_x +2 kN/m diventa wx = 2·0,6 = 1,2 e wy = −2·0,8 = −1,6;
+- l'uniforme globale_y −3 kN/m diventa wx = −3·0,8 = −2,4 e wy = −3·0,6 = −1,8;
+- i carichi locale_y passano invariati in wy.
+
+Un errore di questa scomposizione (segno, seno al posto del coseno) cambierebbe la risultante. Lo rilevano sia `prova_equilibrio.py` sia i valori a mano di C51–C53, ricavati con la sola statica.
+

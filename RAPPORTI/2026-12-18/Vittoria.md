@@ -1,0 +1,5 @@
+# Rapporto di Vittoria — 18/12/2026
+
+**Fatto** (commit 4560b6a): suite completa su C1–C53. `verifica_casi.py` nei tre percorsi, `prova_equilibrio.py` 107 su 107, `test_app.py` 47, `prova_sovrapposizione.py` 73 su 73, `prove_modifica.mjs` 8, `prove_risultati.mjs` 15, scenari 17 su 17: 0 regressioni.
+
+*Rapporto scritto dall'esecuzione giornaliera; il lavoro indicato è nei commit citati.*

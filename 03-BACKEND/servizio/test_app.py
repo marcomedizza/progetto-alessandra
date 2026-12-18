@@ -497,12 +497,14 @@ def test_copertura_dei_casi():
     import glob
     sys.path.insert(0, os.path.join(servizio.RADICE, "06-TESTING", "casi"))
     import copertura
-    usate = set()
+    from collections import Counter
+    usate = Counter()
     for p in glob.glob(os.path.join(servizio.RADICE, "06-TESTING", "casi", "C*.json")):
         if not p.endswith((".atteso.json", ".riferimento.json")):
             with open(p, encoding="utf-8") as fh:
-                usate |= copertura.funzioni(json.load(fh))
-    assert [f for f in copertura.ATTESE if f not in usate] == []
+                usate.update(copertura.funzioni(json.load(fh)))
+    # punto 171 (Natalia, 18/12): dal 16/12 ogni funzione ha almeno due casi; la prova lo richiede
+    assert [f for f in copertura.ATTESE if usate[f] < 2] == []
     # punto 105 (25/11): ogni voce ricavata dallo schema è anche nell'elenco delle funzioni attese
     assert [f for f in copertura.attese_dallo_schema() if f not in copertura.ATTESE] == []
     # 11/12: ogni combinazione di tipo, direzione e orientamento dei carichi d'asta ha almeno un caso (27 su 27)
@@ -512,7 +514,8 @@ def test_copertura_dei_casi():
             with open(p, encoding="utf-8") as fh:
                 modelli.append(json.load(fh))
     cop = copertura.carichi_per_orientamento(modelli)
-    assert [k for k in copertura.COMBINAZIONI_CARICO if k not in cop] == []
+    # punto 171 (18/12): almeno due casi anche per ogni combinazione di carico (dal 18/12, con C51-C53)
+    assert [k for k in copertura.COMBINAZIONI_CARICO if len(cop.get(k, ())) < 2] == []
 
 
 def test_casi_c34_c53_dal_servizio():

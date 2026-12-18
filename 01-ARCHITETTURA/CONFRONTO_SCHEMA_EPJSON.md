@@ -308,6 +308,21 @@ Avvertenza della guida: se non è indicato un oggetto `DesignSpecification:Outdo
 
 **Per il confronto**: per il carico di progetto conviene `Sensible`, con l'efficienza dichiarata dal costruttore del recuperatore; `Enthalpy` sposta anche il latente, che UNI EN 12831 non considera.
 
+## Aggiunta del 18/12: `Output:Meter` e contatori dell'impianto ideale (Benedetta, Gabriella)
+
+Fonti: dizionario `idd/Energy+.idd.in` e guida `group-zone-forced-air-units.tex`, ramo `develop`, letti il 18/12. Non ho analizzato i circuiti idronici, proposti dall'assegnazione: con l'impianto ideale non ce ne sono.
+
+| Oggetto | Campi | Contenuto | Predefinito |
+|---|---|---|---|
+| `Output:Meter` | 2 | nome del contatore, nella forma `TipoDiEnergia:…` (ad esempio `Electricity:*`) o `UsoFinale:…`; frequenza di uscita (dettagliata, passo, oraria, giornaliera, mensile, periodo di simulazione, annuale). L'elenco dei contatori disponibili si ottiene solo dopo un calcolo, nel file `.mdd`, se è stato chiesto `Output:VariableDictionary` | frequenza oraria |
+
+**A che cosa va l'energia dell'impianto ideale** (guida): l'energia di riscaldamento, sensibile e latente, è contata come **DistrictHeatingWater**; quella di raffrescamento come **DistrictCooling**. La guida avverte che dalla versione 7.0 anche umidificazione e deumidificazione finiscono su questi contatori: con il controllo di umidità attivo, il fabbisogno contato non è più solo sensibile.
+
+**Per il fabbisogno da confrontare con la Legge 10 e UNI/TS 11300**:
+- `Output:Meter` con `DistrictHeatingWater:Facility` e frequenza `Monthly` dà il fabbisogno mensile di energia utile per il riscaldamento. Il nome esatto del contatore va letto dal file `.mdd` dopo il primo calcolo: non l'ho verificato.
+- Il controllo dell'umidità va lasciato su `None`, altrimenti il latente si somma al sensibile e il confronto con un fabbisogno solo sensibile viene falsato.
+- Nel dizionario l'impianto ideale ha anche un tipo di combustibile e un programma di rendimento (letti il 17/12). Come cambino il contatore, cioè se l'energia passi da DistrictHeatingWater al combustibile scelto, non è verificato.
+
 ## Corrispondenza con lo schema dati v1.2
 
 | Schema v1.2 | Unità | epJSON | Unità | Relazione |

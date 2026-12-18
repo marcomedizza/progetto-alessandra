@@ -1,6 +1,6 @@
-# Rapporto di confronto del solutore — 17/12/2026
+# Rapporto di confronto del solutore — 18/12/2026
 
-**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 16/12
+**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 17/12
 
 **Calcolo**: telaio2d v0.4, **binario di rilascio** (`TELAIO2D_BIN`), con il convertitore v0.5; schema v1.2.
 
@@ -61,11 +61,13 @@
 | C49 Trave tra due pattini | 7 superati, 0 non superati | 0 | 0 |
 | C50 Telaio a L con carrello orizzontale e rotazione impedita in punta | 8 superati, 0 non superati | 0 | 0 |
 | C51 Mensola inclinata, carichi globali e locali | 5 superati, 0 non superati | 0 | 0 |
+| C52 Colonna a mensola, carichi globali e locali | 5 superati, 0 non superati | 0 | 0 |
+| C53 Mensola orizzontale percorsa da destra a sinistra, carichi assiali e locali | 5 superati, 0 non superati | 0 | 0 |
 
-**Novità del 17/12**
-- Caso nuovo **C51**, mensola inclinata con otto carichi in direzione globale e locale (Valentina, Daniela, Carla): 5 valori a mano (statica, compresi N e M a metà asta) superati, 0 scostamenti.
-- C1–C51 nei tre percorsi, con il binario di rilascio: 311 valori attesi, 0 non superati; righe C1–C50 identiche al 16/12.
-- Combinazioni di carico d'asta con un solo caso: da 23 a 15 (il 13/12 era scritto 22 per un errore di conto). Funzioni con un solo caso: 0.
-- Equilibrio globale 101 su 101; sovrapposizione 69 su 69; copertura 34 su 34 e 27 su 27.
+**Novità del 18/12**
+- Casi nuovi **C52** (colonna) e **C53** (mensola orizzontale percorsa al contrario), con carichi globali e locali (Valentina, Daniela): 10 valori a mano (statica) superati, 0 scostamenti.
+- C1–C53 nei tre percorsi, con il binario di rilascio: 321 valori attesi, 0 non superati; righe C1–C51 identiche al 17/12 (anche C51, dopo lo spostamento del calcolo statico in `statica_mensola`).
+- **Ogni combinazione di carico d'asta e ogni funzione dello schema sono provate da almeno due casi.**
+- Equilibrio globale 107 su 107; sovrapposizione 73 su 73; copertura 34 su 34 e 27 su 27.
 
-**Altre prove**: `test_app.py` 47; `prove_modifica.mjs` 8 e `prove_risultati.mjs` 15 (3 nuove per la geometria del carrello); `esegui_scenari.py` 17 su 17, schermate invariate al pixel.
+**Altre prove**: `test_app.py` 47; `prove_modifica.mjs` 8 e `prove_risultati.mjs` 15; `esegui_scenari.py` 17 su 17.

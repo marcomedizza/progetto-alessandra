@@ -336,6 +336,11 @@ Nessun errore nella console. Firefox non provato (non disponibile nell'ambiente 
 | Confronto pixel con il 16/12 (dopo D40) | nessuna schermata cambiata: l'estrazione di `geometriaCarrello` non modifica il disegno |
 | Controllo a vista di C51, caso A (Irene, Mariana) | 86,2 kNm all'incastro, pari a Mz1 della combinazione (87,9) meno il contributo del caso B (1,67 kNm, calcolato a mano); diagramma dal lato superiore; frecce globale_x verso destra e globale_y verso il basso, fitte ma leggibili. Nessun difetto |
 
+| Scenario | 18/12 (Renata, Vittoria; `esegui_scenari.py` con il binario di rilascio) |
+|---|---|
+| 17 script | superati; `viste.js` comprende C52 e C53; nessuna schermata esistente cambiata rispetto al 17/12 |
+| Controllo a vista di C52 e C53, caso A (Irene, Mariana) | C52: 60,7 kNm al piede, pari a Mz1 della combinazione (55,42) più i 5,25 kNm che il caso B toglie (calcolati a mano); frecce globale_x a sinistra della colonna verso destra, globale_y spostate di lato (D37). C53: solo carichi assiali, quindi nessun diagramma di M; frecce sopra la trave anche con l'asta percorsa al contrario (D38); incastro a destra. Nessun difetto |
+
 ## Difetti
 
 | N. | Data | Scenario | Descrizione | Gravità | Stato | Assegnata a |

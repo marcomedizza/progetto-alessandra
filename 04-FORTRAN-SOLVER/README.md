@@ -315,3 +315,47 @@ Lettura delle righe:
 
 Un errore di questa scomposizione (segno, seno al posto del coseno) cambierebbe la risultante. Lo rilevano sia `prova_equilibrio.py` sia i valori a mano di C51–C53, ricavati con la sola statica.
 
+## Colonna e asta percorsa al contrario: C52 e C53 (Elisa, 19/12)
+
+Le stesse regole di scomposizione della sezione precedente, sui due casi limite dell'orientamento.
+
+**C52, colonna da (0; 0) a (0; 4)**: c = 0, s = 1, quindi globale_x → (0, −q) e globale_y → (q, 0). Un carico orizzontale diventa **normale** all'asta, uno verticale diventa **assiale**.
+
+Caso A:
+```
+CARICHI_ASTE 6
+1 1 0.0 -3.0 0.0
+1 1 -2.0 -0.0 0.0
+1 2 0.0 -6.0 3.0
+1 2 -5.0 -0.0 3.0
+1 3 0.0 -2.0 2.0 0.0 -4.0 4.0
+1 3 -1.0 -0.0 2.0 -3.0 -0.0 4.0
+```
+Caso B (locale_y):
+```
+CARICHI_ASTE 3
+1 1 0.0 -1.5 0.0
+1 2 0.0 4.0 3.0
+1 3 0.0 0.0 2.5 0.0 2.0 4.0
+```
+L'uniforme globale_x +3 kN/m compare come wy = −3: l'asse y locale della colonna che sale punta verso −x, quindi un carico verso +x è negativo in locale.
+
+**C53, mensola da (6; 0) a (0; 0)**: c = −1, s = 0, quindi globale_x → (−q, 0). Un carico verso +x è assiale e diretto verso il nodo i, cioè di compressione per una mensola incastrata in i.
+
+Caso A:
+```
+CARICHI_ASTE 3
+1 1 -2.0 -0.0 0.0
+1 2 -4.0 -0.0 4.0
+1 3 -1.0 -0.0 3.0 -3.0 -0.0 6.0
+```
+Caso B (locale_y):
+```
+CARICHI_ASTE 3
+1 1 0.0 -2.0 0.0
+1 2 0.0 5.0 4.0
+1 3 0.0 0.0 3.0 0.0 3.0 6.0
+```
+
+Gli zeri con segno (`-0.0`) sono il prodotto di un valore per cos 90° o sen 180° calcolati in virgola mobile: il solutore li legge come zero. I valori a mano di C52 (Rx1 = −24,5 kN, N(2) = −13 kN) e di C53 (N(3) = −16 kN, compressione) confermano i segni.
+

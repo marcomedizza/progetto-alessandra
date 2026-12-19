@@ -323,6 +323,28 @@ Fonti: dizionario `idd/Energy+.idd.in` e guida `group-zone-forced-air-units.tex`
 - Il controllo dell'umidità va lasciato su `None`, altrimenti il latente si somma al sensibile e il confronto con un fabbisogno solo sensibile viene falsato.
 - Nel dizionario l'impianto ideale ha anche un tipo di combustibile e un programma di rendimento (letti il 17/12). Come cambino il contatore, cioè se l'energia passi da DistrictHeatingWater al combustibile scelto, non è verificato.
 
+## Aggiunta del 19/12: `Output:VariableDictionary`, `Output:Table:Monthly` e variabili dell'impianto ideale (Benedetta, Gabriella)
+
+Fonti: dizionario `idd/Energy+.idd.in` e guida `group-zone-forced-air-units.tex`, ramo `develop`, letti il 19/12.
+
+L'assegnazione chiedeva di verificare il nome del contatore `DistrictHeatingWater:Facility` sul file `.mdd`. Non è possibile: il file viene prodotto solo da un calcolo, ed EnergyPlus non è installato (decisione in attesa di Marco). Ho letto invece gli oggetti che lo producono e le variabili documentate, che non richiedono di conoscere il nome del contatore.
+
+| Oggetto | Campi | Contenuto | Predefinito |
+|---|---|---|---|
+| `Output:VariableDictionary` | 2 | produce l'elenco delle variabili e dei contatori disponibili per il modello calcolato; con `IDF` li scrive già come oggetti `Output:Variable` da copiare; ordinamento per nome o nessuno | `regular` |
+| `Output:Table:Monthly` | estensibile, a coppie | nome della tabella; cifre decimali; per ogni colonna, una variabile o un contatore e il tipo di aggregazione (somma o media, massimo, minimo, ore non nulle, ecc.). Produce una tabella per ogni istanza, per esempio una per zona | 2 decimali |
+
+**Variabili dell'impianto ideale per il riscaldamento** (nomi dalla guida, energia in J):
+
+| Variabile | Significato (guida) | Corrispondenza proposta con UNI EN 12831 / UNI/TS 11300 |
+|---|---|---|
+| `Zone Ideal Loads Zone Sensible Heating Energy` | calore sensibile fornito alla zona | dispersioni della zona: trasmissione e infiltrazioni. Le infiltrazioni sono un carico di zona in EnergyPlus; è una deduzione, non verificata |
+| `Zone Ideal Loads Outdoor Air Sensible Heating Energy` | calore per portare l'aria esterna alla temperatura dell'aria estratta; calcolato solo in riscaldamento | ventilazione meccanica |
+| `Zone Ideal Loads Heat Recovery Sensible Heating Energy` | parte coperta dal recuperatore | riduzione della dispersione per ventilazione (17/12) |
+| `Zone Ideal Loads Supply Air Sensible Heating Energy` | carico della «batteria ideale» per portare l'aria miscelata alla temperatura di mandata | totale sensibile fornito dall'impianto |
+
+**Proposta**: un `Output:Table:Monthly` per zona con le quattro variabili, aggregazione `SumOrAverage`. Dà il fabbisogno mensile già scomposto come nei prospetti della Legge 10, senza dipendere dal nome del contatore. Il contatore mensile del 18/12 resta utile come totale dell'edificio. In tabella i valori sono in J, a meno che `OutputControl:Table:Style` converta in kWh (12/12).
+
 ## Corrispondenza con lo schema dati v1.2
 
 | Schema v1.2 | Unità | epJSON | Unità | Relazione |

@@ -643,6 +643,17 @@ Completano il lavoro di C51 sulle combinazioni di carico d'asta provate da un so
 
 10 valori a mano superati nei tre percorsi al primo calcolo. **Ogni combinazione di carico d'asta è ora provata da almeno due casi**: erano 23 con un solo caso il 13/12, 15 il 17/12, 0 il 18/12. Lo stesso vale per le 34 funzioni dello schema dal 16/12. Casi 53, combinazioni sovrapposte 73 su 73, equilibrio globale 107 su 107.
 
+## Copertura chiusa al 18/12 e criterio per i casi futuri (Valentina, 19/12)
+
+**Stato**: 53 casi; 34 funzioni dello schema e 27 combinazioni di carico d'asta, ciascuna con almeno due casi. Il controllo è automatico in `test_copertura_dei_casi`, dal 18/12 con la soglia «almeno due». Un C54 per la copertura non serve, e oggi non viene aggiunto.
+
+**Quando aggiungere un caso**, in ordine di priorità:
+1. **Lo schema cambia** (una funzione nuova, ad esempio un tipo di carico o di vincolo): `attese_dallo_schema()` la segnala e `test_copertura_dei_casi` fallisce finché non ci sono due casi che la usano, almeno uno con valori a mano.
+2. **Si trova un difetto** nel solutore, nel convertitore o nell'interfaccia: un caso che lo riproduce, con valori a mano, va aggiunto prima della correzione e fallisce finché il difetto c'è.
+3. **Convenzioni condivise** (punto 170): i valori di C51–C53 usano per locale_y lo stesso versore del convertitore. Se servisse una prova davvero indipendente, il caso dovrebbe essere ricavato da un'altra persona, o da un testo, senza usare il codice del progetto.
+
+**Che cosa non fa la serie**: non prova i limiti numerici (strutture quasi labili, rapporti di rigidezza estremi oltre quelli del punto 46), né modelli grandi con valori a mano. Per questi ci sono `prova_prestazioni.py` e le prove sui modelli 20 × 100 del servizio, che però controllano solo l'equilibrio e il confronto fra matrice a banda e matrice piena.
+
 ## File
 
 - `C*.json`: modelli di input

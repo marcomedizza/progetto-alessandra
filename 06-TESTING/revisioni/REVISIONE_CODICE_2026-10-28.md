@@ -10,7 +10,7 @@
 | 4 | `02-FRONTEND-3D/app.js` | Nomi di casi e modelli inseriti nella pagina senza protezione: un modello aperto da file poteva iniettare codice HTML | alta | **corretto oggi**: testi protetti |
 | 5 | `02-FRONTEND-3D/vista.js` | Nodi difficili da selezionare col mouse (sfera di pochi pixel) | bassa | **corretto oggi**: area di selezione più ampia |
 | 6 | `04-FORTRAN-SOLVER/src/telaio2d.f90` | Matrice piena ed eliminazione di Gauss: memoria e tempo crescono con il cubo dei gradi di libertà. Adeguato per il prototipo, non per modelli reali (oltre qualche centinaio di nodi) | media | aperto: matrice a banda o LAPACK (Elisa) |
-| 7 | `04-FORTRAN-SOLVER/src/telaio2d.f90` | L'uscita segue l'ordine di ingresso dei nodi; il riferimento Python li ordina per identificativo. Chi legge i risultati deve usare gli identificativi | bassa | aperto, documentato |
+| 7 | `04-FORTRAN-SOLVER/src/telaio2d.f90` | L'uscita segue l'ordine di ingresso dei nodi; il riferimento Python li ordina per identificativo. Chi legge i risultati deve usare gli identificativi | bassa | **chiuso 19/12**: il solutore resta così, ma il convertitore rimette i risultati nell'ordine del modello (`converti.py`, riga 241) e `test_nodi_in_ordine_qualsiasi` lo controlla con 4681 nodi mescolati; verifiche, servizio e interfaccia leggono per identificativo |
 | 8 | `03-BACKEND/converter/converti.py` | La deformabilità assiale trascurata si ottiene moltiplicando l'area per 10⁶: funziona ma peggiora il condizionamento (scarti dell'ordine di 10⁻⁹ kN sulle somme delle reazioni) | bassa | aperto: vincolo cinematico esatto nella versione successiva |
 | 9 | `04-FORTRAN-SOLVER/build.sh` | Compilazione unica con controllo dei limiti degli array: utile in prova, rallenta l'uso reale | bassa | **chiuso 12/12**: due configurazioni (prova e rilascio); il rallentamento misurato è circa il 25 % (vedi punto 152) |
 | 10 | `03-BACKEND/servizio/app.py` | Nessun limite alla dimensione del modello ricevuto | media | aperto: limite di nodi e aste prima della messa in rete |
@@ -686,3 +686,14 @@ Il lavoro del 26/11 era pronto ma non è stato inviato al remoto prima della sos
 | 171 | `06-TESTING/casi/README.md` | Il 18/12 ogni combinazione di carico d'asta e ogni funzione dello schema hanno almeno due casi. Il controllo automatico (`test_copertura_dei_casi`) chiede però solo «almeno uno». Proposta: portarlo a «almeno due», così una regressione della copertura sarebbe segnalata | bassa | **chiuso 18/12** (Natalia): `test_copertura_dei_casi` chiede almeno due casi per funzione e per combinazione di carico; prova negativa: senza C53 fallisce |
 
 **Punti aperti**: 7 e 8.
+
+**Revisione del 19/12** (Marisa)
+
+| # | File | Osservazione | Gravità | Esito |
+|---|---|---|---|---|
+| 7 | vedi tabella iniziale | Chiuso: l'ordine d'uscita del solutore non arriva mai all'utente, perché il convertitore lo riporta all'ordine del modello. È controllato dalla prova con i nodi mescolati | — | chiuso |
+| 172 | `02-FRONTEND-3D/risultati.js` (D28) | Su C53, con una forza concentrata sull'asta, l'etichetta del massimo di M riporta il valore campionato, 8,00 kNm, contro il massimo vero 8,0625 kNm (V = 0 a 1,25 m; integrazione indipendente del 19/12). Scarto 0,8 %, conforme alla scelta di D28. Con più punti di diagramma lo scarto si riduce, ma non sparisce | bassa | accettato; da valutare un'interpolazione a tratti fra le forze concentrate |
+| 173 | `04-FORTRAN-SOLVER/README.md` | Le sezioni del 17–19/12 riportano righe d'ingresso reali, prodotte dal convertitore in quel momento. Se il formato cambia, vanno rigenerate: oggi nessuna prova controlla che il README resti allineato | bassa | osservazione |
+
+**Punti aperti**: 8 e 172.
+

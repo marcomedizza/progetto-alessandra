@@ -341,6 +341,8 @@ Nessun errore nella console. Firefox non provato (non disponibile nell'ambiente 
 | 17 script | superati; `viste.js` comprende C52 e C53; nessuna schermata esistente cambiata rispetto al 17/12 |
 | Controllo a vista di C52 e C53, caso A (Irene, Mariana) | C52: 60,7 kNm al piede, pari a Mz1 della combinazione (55,42) più i 5,25 kNm che il caso B toglie (calcolati a mano); frecce globale_x a sinistra della colonna verso destra, globale_y spostate di lato (D37). C53: solo carichi assiali, quindi nessun diagramma di M; frecce sopra la trave anche con l'asta percorsa al contrario (D38); incastro a destra. Nessun difetto |
 
+| Controllo del 19/12 (Irene, Mariana, Lucia; combinazione TOT, diagrammi N, V e M) | **C52**: pannello Rx = −24,50, Ry = 17,00 kN, Mz = 55,42 kNm come i valori a mano; N = −17 kN al piede (−Ry1), con il gradino della forza concentrata a 3 m. **C53**: \|V\| max = 5,00 kN subito prima della forza concentrata, esatto; \|M\| max = 8,00 kNm contro il massimo vero 8,0625 kNm a s = 1,25 m, dove V = 0 (integrazione indipendente dei carichi): è il valore campionato ogni 0,5 m, come previsto da D28 per le aste con forze concentrate (scarto 0,8 %). M dal lato superiore: oltre s = 1 m i carichi verso il basso danno 33 kNm contro i 25 kNm di quelli verso l'alto; la punta scende di 6,14 mm. Nessun difetto nuovo |
+
 ## Difetti
 
 | N. | Data | Scenario | Descrizione | Gravità | Stato | Assegnata a |

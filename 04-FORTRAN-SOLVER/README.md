@@ -357,5 +357,5 @@ CARICHI_ASTE 3
 1 3 0.0 0.0 3.0 0.0 3.0 6.0
 ```
 
-Gli zeri con segno (`-0.0`) sono il prodotto di un valore per cos 90° o sen 180° calcolati in virgola mobile: il solutore li legge come zero. I valori a mano di C52 (Rx1 = −24,5 kN, N(2) = −13 kN) e di C53 (N(3) = −16 kN, compressione) confermano i segni.
+Gli zeri con segno (`-0.0`) sono il prodotto di un valore negativo per uno zero esatto: c e s sono ricavati dalle coordinate, che qui danno 0 senza arrotondamenti. Il solutore li legge come zero. I valori a mano di C52 (Rx1 = −24,5 kN, N(2) = −13 kN) e di C53 (N(3) = −16 kN, compressione) confermano i segni.
 

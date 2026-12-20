@@ -1,6 +1,6 @@
-# Rapporto di confronto del solutore — 19/12/2026
+# Rapporto di confronto del solutore — 20/12/2026
 
-**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 18/12
+**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 19/12
 
 **Calcolo**: telaio2d v0.4, **binario di rilascio** (`TELAIO2D_BIN`), con il convertitore v0.5; schema v1.2.
 
@@ -64,10 +64,10 @@
 | C52 Colonna a mensola, carichi globali e locali | 5 superati, 0 non superati | 0 | 0 |
 | C53 Mensola orizzontale percorsa da destra a sinistra, carichi assiali e locali | 5 superati, 0 non superati | 0 | 0 |
 
-**Novità del 19/12**
-- Nessun caso nuovo: la copertura è chiusa (ogni funzione e ogni combinazione di carico con almeno due casi, controllato in automatico). Il criterio per i casi futuri è nel README dei casi.
-- C1–C53 nei tre percorsi, con il binario di rilascio: 321 valori attesi, 0 non superati; **righe identiche al 18/12**. La serie è stabile su due giorni consecutivi senza modifiche al codice di calcolo.
+**Novità del 20/12**
+- Nessun caso nuovo. C1–C53 nei tre percorsi, con il binario di rilascio: 321 valori attesi, 0 non superati; righe identiche al 19/12 (terzo giorno di fila).
+- Interfaccia, punto 172: il massimo di M è interpolato anche sulle aste con forze concentrate, fuori dagli intervalli che le contengono; etichetta e tabella usano la stessa funzione. Verifica su 242 aste contro il riferimento campionato in 2001 punti: 12 valori migliorati, nessuna sovrastima.
+- Punto 173: `prova_readme.py`, 10 blocchi del README del solutore su 10 riprodotti da convertitore e solutore.
 - Equilibrio globale 107 su 107; sovrapposizione 73 su 73.
-- Diagrammi di C52 e C53 controllati con un'integrazione indipendente dei carichi: il massimo di M in C53 è riportato col valore campionato, 8,00 contro 8,0625 kNm, come previsto da D28.
 
-**Altre prove**: `test_app.py` 47; `prove_modifica.mjs` 8 e `prove_risultati.mjs` 15; `esegui_scenari.py` 17 su 17, schermate invariate al pixel rispetto al 18/12.
+**Altre prove**: `test_app.py` 48; `prove_modifica.mjs` 8 e `prove_risultati.mjs` 18; `esegui_scenari.py` 17 su 17.

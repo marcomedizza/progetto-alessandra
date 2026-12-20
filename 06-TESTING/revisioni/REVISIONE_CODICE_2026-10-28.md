@@ -693,7 +693,7 @@ Il lavoro del 26/11 era pronto ma non è stato inviato al remoto prima della sos
 |---|---|---|---|---|
 | 7 | vedi tabella iniziale | Chiuso: l'ordine d'uscita del solutore non arriva mai all'utente, perché il convertitore lo riporta all'ordine del modello. È controllato dalla prova con i nodi mescolati | — | chiuso |
 | 172 | `02-FRONTEND-3D/risultati.js` (D28) | Su C53, con una forza concentrata sull'asta, l'etichetta del massimo di M riporta il valore campionato, 8,00 kNm, contro il massimo vero 8,0625 kNm (V = 0 a 1,25 m; integrazione indipendente del 19/12). Scarto 0,8 %, conforme alla scelta di D28. Con più punti di diagramma lo scarto si riduce, ma non sparisce | bassa | **chiuso 20/12**: l'interpolazione salta solo gli intervalli che contengono una forza concentrata (estremi compresi); stessa funzione `momentoMassimo` per etichetta e tabella. C53: 8,0625 kNm. Verificato su 242 aste contro il riferimento in 2001 punti: nessuna sovrastima |
-| 173 | `04-FORTRAN-SOLVER/README.md` | Le sezioni del 17–19/12 riportano righe d'ingresso reali, prodotte dal convertitore in quel momento. Se il formato cambia, vanno rigenerate: oggi nessuna prova controlla che il README resti allineato | bassa | osservazione |
+| 173 | `04-FORTRAN-SOLVER/README.md` | Le sezioni del 17–19/12 riportano righe d'ingresso reali, prodotte dal convertitore in quel momento. Se il formato cambia, vanno rigenerate: oggi nessuna prova controlla che il README resti allineato | bassa | **chiuso 20/12** (Paola, Elisa): `prova_readme.py` rigenera ogni blocco e lo confronta; è anche in `test_readme_del_solutore_allineato`. Prova negativa: con un segno alterato fallisce (9 blocchi su 10) |
 
 **Punti aperti**: 8 e 172.
 

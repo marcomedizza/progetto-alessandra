@@ -573,6 +573,14 @@ def test_equilibrio_globale_dal_servizio():
     assert controllati == 107  # 91 fino al 13/12; C48 aggiunge G, D e TOT; C49 Q, H e TOT; C50 il caso P; C51 A, B e TOT; C52 e C53 A, B e TOT
 
 
+def test_readme_del_solutore_allineato():
+    # punto 173 (Paola, Elisa, 20/12): le righe d'ingresso e d'uscita citate nel README del solutore sono quelle che
+    # convertitore e solutore producono oggi
+    sys.path.insert(0, os.path.join(servizio.RADICE, "04-FORTRAN-SOLVER"))
+    import prova_readme
+    assert prova_readme.main() == 0
+
+
 def test_sovrapposizione_con_cedimenti():
     # Carla, 29/11: ogni combinazione (cedimenti compresi) coincide con un unico caso già scalato risolto dal Fortran
     sys.path.insert(0, os.path.join(servizio.RADICE, "04-FORTRAN-SOLVER"))

@@ -13,7 +13,7 @@ FastAPI. Valida il modello con `01-ARCHITETTURA/DATA_SCHEMA.json`, controlla la 
 | POST | `/api/valida` | errori di schema e di coerenza |
 | POST | `/api/calcola?caso=ID` | risultati (422 con l'elenco degli errori se il modello non è valido o la struttura è labile) |
 
-Prove: `python3 03-BACKEND/servizio/test_app.py`. Sono **47** (aggiornato il 13/12 e il 14/12, Natalia; fino a questa data il README ne indicava ancora 8, il numero del 29/10). Tutte passano per `/api/calcola` e quindi per il Fortran. Il binario si sceglie con `TELAIO2D_BIN`; il 13/12 sono state superate anche con il binario di rilascio.
+Prove: `python3 03-BACKEND/servizio/test_app.py`. Sono **48** (aggiornato il 13/12, il 14/12 e il 20/12, Natalia; fino a questa data il README ne indicava ancora 8, il numero del 29/10). Tutte passano per `/api/calcola` e quindi per il Fortran. Il binario si sceglie con `TELAIO2D_BIN`; il 13/12 sono state superate anche con il binario di rilascio.
 
 | Gruppo | Prove | Cosa controllano |
 |---|---|---|
@@ -26,6 +26,6 @@ Prove: `python3 03-BACKEND/servizio/test_app.py`. Sono **47** (aggiornato il 13/
 | Combinazioni | `test_combinazione_lineare`, `test_combinazione_carico_e_termica`, `test_sovrapposizione_con_cedimenti` | combinazione = somma pesata dei casi; 62 combinazioni su 62 contro il caso unico |
 | Modelli dall'interfaccia | `test_modello_modificato`, `test_sezione_e_materiale_inseriti`, `test_termica_dal_pannello`, `test_identificativi_non_consecutivi_v12`, `test_nodi_in_ordine_qualsiasi` | identificativi non consecutivi, ordine qualsiasi, dati inseriti dal pannello |
 | Modelli grandi e numerica | `test_modello_grande`, `test_modello_grande_con_cedimenti`, `test_assiale_rigida_indipendente_dalla_scala`, `test_rapporto_assiale_uguale`, `test_esponente_a_tre_cifre` | telaio 20 × 100 (6363 gdl), area fittizia, formato dei numeri |
-| Copertura e coerenza | `test_copertura_dei_casi`, `test_nomi_dei_vincoli_uguali_nel_pannello` | 34 funzioni e 27 combinazioni di carico, ciascuna con almeno due casi (dal 18/12, punto 171); nomi dei vincoli uguali nel pannello |
+| Copertura e coerenza | `test_copertura_dei_casi`, `test_nomi_dei_vincoli_uguali_nel_pannello`, `test_readme_del_solutore_allineato` | 34 funzioni e 27 combinazioni di carico, ciascuna con almeno due casi (dal 18/12, punto 171); nomi dei vincoli uguali nel pannello; righe d'ingresso e d'uscita del README del solutore riprodotte da convertitore e solutore (punto 173) |
 
 I valori a mano sono 127 dal 18/12. I casi C48 (8 valori), C49 (7), C50 (8), C51, C52 e C53 (5 ciascuno) sono stati aggiunti per rinforzare funzioni provate da un solo caso, non per raggiungere un numero; l'equilibrio globale controlla tutti i casi.

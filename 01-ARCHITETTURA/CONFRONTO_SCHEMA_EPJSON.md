@@ -345,6 +345,42 @@ L'assegnazione chiedeva di verificare il nome del contatore `DistrictHeatingWate
 
 **Proposta**: un `Output:Table:Monthly` per zona con le quattro variabili, aggregazione `SumOrAverage`. Dà il fabbisogno mensile già scomposto come nei prospetti della Legge 10, senza dipendere dal nome del contatore. Il contatore mensile del 18/12 resta utile come totale dell'edificio. In tabella i valori sono in J, a meno che `OutputControl:Table:Style` converta in kWh (12/12).
 
+## Aggiunta del 20/12: la tabella mensile dell'impianto ideale in epJSON (Benedetta, Gabriella)
+
+Lo schema epJSON non è nei sorgenti: è generato durante la compilazione di EnergyPlus dal dizionario. I nomi dei campi qui sotto sono ricavati dalle regole del generatore ufficiale (`idd/schema/idd_parser.py` e `modify_schema.py`, ramo `develop`, letti il 20/12):
+- nome del campo in minuscolo;
+- numero del campo ripetuto tolto;
+- caratteri non alfanumerici sostituiti da `_`.
+
+Per `Output:Table:Monthly` il gruppo di colonne si chiama `variable_details` (`modify_schema.py`, riga 110). **Non è convalidato** su uno schema prodotto, che richiederebbe di compilare o installare EnergyPlus.
+
+```json
+{
+  "Output:Table:Monthly": {
+    "Fabbisogno sensibile mensile": {
+      "digits_after_decimal": 1,
+      "variable_details": [
+        {"variable_or_meter_name": "Zone Ideal Loads Zone Sensible Heating Energy",
+         "aggregation_type_for_variable_or_meter": "SumOrAverage"},
+        {"variable_or_meter_name": "Zone Ideal Loads Outdoor Air Sensible Heating Energy",
+         "aggregation_type_for_variable_or_meter": "SumOrAverage"},
+        {"variable_or_meter_name": "Zone Ideal Loads Heat Recovery Sensible Heating Energy",
+         "aggregation_type_for_variable_or_meter": "SumOrAverage"},
+        {"variable_or_meter_name": "Zone Ideal Loads Supply Air Sensible Heating Energy",
+         "aggregation_type_for_variable_or_meter": "SumOrAverage"}
+      ]
+    }
+  },
+  "OutputControl:Table:Style": {
+    "OutputControl:Table:Style 1": {"column_separator": "HTML", "unit_conversion": "JtoKWH"}
+  }
+}
+```
+
+In epJSON gli oggetti sono raccolti per nome: la chiave interna, ad esempio «Fabbisogno sensibile mensile», è il campo Name. Il nome dato all'oggetto unico `OutputControl:Table:Style` è arbitrario: anche questo non è verificato. Con `JtoKWH` la tabella è in kWh, come i prospetti della Legge 10.
+
+**Sull'attribuzione delle infiltrazioni** (richiesta di Gabriella): resta una deduzione. La guida dice solo che la prima variabile è «il calore sensibile fornito alla zona», senza elencare le componenti. Per verificarla serve un calcolo con e senza `ZoneInfiltration:DesignFlowRate`, quindi EnergyPlus installato.
+
 ## Corrispondenza con lo schema dati v1.2
 
 | Schema v1.2 | Unità | epJSON | Unità | Relazione |

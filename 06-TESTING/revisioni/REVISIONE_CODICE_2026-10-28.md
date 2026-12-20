@@ -697,3 +697,13 @@ Il lavoro del 26/11 era pronto ma non è stato inviato al remoto prima della sos
 
 **Punti aperti**: 8 e 172.
 
+
+**Revisione del 20/12** (Marisa)
+
+| # | File | Osservazione | Gravità | Esito |
+|---|---|---|---|---|
+| 174 | `02-FRONTEND-3D/risultati.js`, `momentoMassimo` | Punto 172 chiuso. Le forze concentrate di un'asta sono raccolte da tutti i casi del modello: in un caso che non le ha, l'intervallo attorno alla loro ascissa resta escluso e vale il valore campionato. L'errore va solo nel senso della sottostima, entro quella di D28. Accettabile; per eliminarlo servirebbe passare il caso attuale | bassa | accettato |
+| 175 | `04-FORTRAN-SOLVER/prova_readme.py` | Punto 173 chiuso. La prova riconosce i blocchi dalla prima parola (`TELAIO2D`, `VINCOLI`, `CARICHI_ASTE`, `SPOSTAMENTI`…): un blocco con un'altra intestazione non verrebbe controllato. Ogni blocco deve inoltre comparire identico in almeno un ingresso, quindi la prova non controlla che il caso citato nel testo sia proprio quello | bassa | osservazione |
+| 8 | `03-BACKEND/converter/converti.py` | Area fittizia per la rigidezza assiale infinita: residuo di circa 1e-5 kN sulle aste incernierate, equilibrio entro 1e-6. Il vincolo cinematico esatto richiede di modificare il solutore (equazioni di vincolo o condensazione dei gradi di libertà assiali); è un lavoro di più giorni, da pianificare con Marco | bassa | aperto |
+
+**Punti aperti**: 8.

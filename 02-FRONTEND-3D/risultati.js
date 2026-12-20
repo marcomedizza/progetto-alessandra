@@ -69,10 +69,14 @@ function inflessioneIncastrata(X, L, EI, car) {
 // Punto 85 (Irene, Mariana, 17/11): il massimo del momento fra due punti del diagramma cade dove V = dM/dx si
 // annulla. Con M e V agli estremi del tratto l'interpolazione di Hermite cubica è esatta per i carichi uniformi
 // (M parabolico) e trapezoidali (M cubico); con un carico concentrato nel tratto è un'approssimazione.
-export function massimoInterno(x, M, V, im) {
+// Punto 172 (Mariana, Irene, 20/12): `forze` sono le ascisse delle forze concentrate sull'asta. Un intervallo che
+// ne contiene una, estremi compresi, è saltato: lì il taglio salta e Hermite sovrastima (D28, C30). Gli altri
+// intervalli della stessa asta restano interpolati (C53: massimo 8,0625 kNm a 1,25 m, forza a 4 m).
+export function massimoInterno(x, M, V, im, forze = []) {
   let migliore = { x: x[im], v: M[im] };
   for (const [a, b] of [[im - 1, im], [im, im + 1]]) {
     if (a < 0 || b >= x.length || Math.sign(V[a]) === Math.sign(V[b])) continue;
+    if (forze.some((p) => p >= x[a] - 1e-9 && p <= x[b] + 1e-9)) continue;
     const h = x[b] - x[a];
     for (let k = 1; k < 64; k++) {
       const t = k / 64, t2 = t * t, t3 = t2 * t;
@@ -81,6 +85,24 @@ export function massimoInterno(x, M, V, im) {
     }
   }
   return migliore;
+}
+
+// ascisse delle forze concentrate di ogni asta, in tutti i casi del modello (per le combinazioni basta l'unione)
+function forzeConcentrate(modello) {
+  const m = new Map();
+  for (const c of modello.casi_di_carico || []) for (const q of c.carichi_aste || []) {
+    if (q.tipo === 'concentrato') m.set(q.asta, [...(m.get(q.asta) || []), q.a]);
+  }
+  return m;
+}
+
+// |M| massimo di un'asta: campionato, o interpolato dove è lecito (punto 172); stesso valore di etichetta e tabella
+export function momentoMassimo(s, forzeAsta = []) {
+  const n = s.x.length;
+  let im = 0;
+  for (let i = 1; i < n; i++) if (Math.abs(s.M[i]) > Math.abs(s.M[im])) im = i;
+  if (im === 0 || im === n - 1 || !s.V) return Math.abs(s.M[im]);
+  return Math.max(Math.abs(s.M[im]), Math.abs(massimoInterno(s.x, s.M, s.V, im, forzeAsta).v));
 }
 
 function disegnaDiagramma(gruppo, modello, ris, comp, S, caso) {
@@ -96,9 +118,9 @@ function disegnaDiagramma(gruppo, modello, ris, comp, S, caso) {
   const nodi = mappaNodi(modello);
   const aste = new Map(modello.aste.map((a) => [a.id, a]));
   // 18/11 (punto 87 riaperto): dove c'è una forza concentrata il taglio salta e l'interpolazione di Hermite
-  // sovrastima il massimo (C30: 70,9 invece di 69,33 kNm); su queste aste resta il valore campionato
-  const conConcentrati = new Set((modello.casi_di_carico || []).flatMap((c) =>
-    (c.carichi_aste || []).filter((q) => q.tipo === 'concentrato').map((q) => q.asta)));
+  // sovrastima il massimo (C30: 70,9 invece di 69,33 kNm). Dal 20/12 (punto 172) si salta solo l'intervallo che
+  // contiene la forza, non tutta l'asta
+  const forze = forzeConcentrate(modello);
   // D19: tutte le aste in una sola geometria di riempimento e una sola di contorno
   const pos = [], curva = [];
   for (const s of ris.sollecitazioni) {
@@ -120,8 +142,8 @@ function disegnaDiagramma(gruppo, modello, ris, comp, S, caso) {
     if (im > 0 && Math.abs(val[im]) > Math.max(Math.abs(val[0]), Math.abs(val[n - 1])) * 1.01) indici.push(im);
     for (const i of indici) {
       if (Math.abs(val[i]) < max * 0.02) continue;
-      const vero = comp === 'M' && i === im && i > 0 && i < n - 1 && s.V && !conConcentrati.has(s.asta)
-        ? massimoInterno(s.x, val, s.V, i) : { x: s.x[i], v: val[i] };
+      const vero = comp === 'M' && i === im && i > 0 && i < n - 1 && s.V
+        ? massimoInterno(s.x, val, s.V, i, forze.get(s.asta) || []) : { x: s.x[i], v: val[i] };
       // D23 (Irene, 12/11): le etichette d'estremità si spostano verso l'interno dell'asta, perché sul nodo
       // arrivano le frecce dei carichi nodali e le etichette delle altre aste
       const L = s.x[n - 1], sp = Math.min(L * 0.12, S * 0.04) * (i === 0 ? 1 : i === n - 1 ? -1 : 0);
@@ -222,9 +244,10 @@ export function tabellaRisultati(modello, ris, caso) {
   const perAsta = [...ris.sollecitazioni].sort((a, b) => a.asta - b.asta);
   for (const r of perNodo) h += `<tr><td>${r.nodo}</td><td class="num">${fmt(r.Rx)}</td><td class="num">${fmt(r.Ry)}</td><td class="num">${fmt(r.Mz)}</td></tr>`;
   h += '</tbody></table><p></p><table><thead><tr><th>Asta</th><th class="num">|M| max</th><th class="num">|V| max</th><th class="num">|N| max</th></tr></thead><tbody>';
+  const forze = forzeConcentrate(modello);
   for (const s of perAsta) {
     const mx = (k) => Math.max(...s[k].map(Math.abs));
-    h += `<tr><td>${s.asta}</td><td class="num">${fmt(mx('M'))}</td><td class="num">${fmt(mx('V'))}</td><td class="num">${fmt(mx('N'))}</td></tr>`;
+    h += `<tr><td>${s.asta}</td><td class="num">${fmt(momentoMassimo(s, forze.get(s.asta) || []))}</td><td class="num">${fmt(mx('V'))}</td><td class="num">${fmt(mx('N'))}</td></tr>`;
   }
   // spostamento massimo lungo le aste, non solo nei nodi (D14): 21 punti per asta della deformata esatta
   let best = { d: -1 };

@@ -8,7 +8,8 @@ import { fileURLToPath } from 'url';
 const qui = path.dirname(fileURLToPath(import.meta.url));
 const src = fs.readFileSync(path.join(qui, 'risultati.js'), 'utf8');
 const corpo = src.slice(src.indexOf('export function massimoInterno'), src.indexOf('function disegnaDiagramma'));
-const massimoInterno = new Function(corpo.replace('export ', '') + '; return massimoInterno;')();
+const massimoInterno = new Function(corpo.replaceAll('export ', '') + '; return massimoInterno;')();
+const momentoMassimo = new Function(corpo.replaceAll('export ', '') + '; return momentoMassimo;')();
 
 function campiona(passo, n, M, V) {
   const x = [], m = [], v = [];
@@ -75,4 +76,26 @@ for (const [ux, uy] of [[false, true], [true, false]]) {
   assert(g.base[0] * g.linea[0] + g.base[1] * g.linea[1] > 0 && Math.hypot(...g.linea) > Math.hypot(...g.base));
 }
 assert.equal(geometriaCarrello(true, true, d).conLinea, false); n++;
+// 16-18. Punto 172 (Mariana, Irene, 20/12): forze concentrate e massimo interno
+// trave appoggiata L = 4 m con P = 10 kN in mezzeria: il massimo vero è PL/4 = 10 kNm proprio sotto la forza.
+// Senza l'esclusione l'interpolazione di Hermite lo sovrastima (D28); con la forza in x = 2 resta 10
+{
+  const xs = [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4];
+  const Mt = xs.map((t) => (t <= 2 ? 5 * t : 5 * (4 - t)));
+  const Vt = xs.map((t) => (t < 2 ? 5 : -5));   // nel punto della forza il taglio è già quello a destra
+  const senza = massimoInterno(xs, Mt, Vt, 4);
+  assert(senza.v > 10.01);                      // il difetto D28, riprodotto
+  const con = massimoInterno(xs, Mt, Vt, 4, [2]);
+  assert(Math.abs(con.v - 10) < 1e-12); n++;
+}
+// C53, combinazione TOT, dal risolutore di riferimento: forza a 4 m, massimo vero 8,0625 kNm a 1,25 m (V = 0),
+// calcolato il 19/12 integrando i carichi; prima del 20/12 l'etichetta e il pannello davano 8,00
+{
+  const rif = JSON.parse(fs.readFileSync(path.join(qui, '..', '06-TESTING', 'casi', 'C53_mensola_al_contrario_carichi.riferimento.json'), 'utf8'));
+  const s53 = rif.sollecitazioni[0];
+  const m = momentoMassimo(s53, [4]);
+  assert(Math.abs(m - 8.0625) < 2e-3, `C53: ${m}`); n++;
+  // la stessa asta senza indicare la forza darebbe lo stesso valore, perché la forza è lontana dal massimo
+  assert(Math.abs(momentoMassimo(s53, []) - m) < 1e-12); n++;
+}
 console.log(`${n} prove superate`);

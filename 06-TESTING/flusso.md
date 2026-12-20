@@ -343,6 +343,12 @@ Nessun errore nella console. Firefox non provato (non disponibile nell'ambiente 
 
 | Controllo del 19/12 (Irene, Mariana, Lucia; combinazione TOT, diagrammi N, V e M) | **C52**: pannello Rx = −24,50, Ry = 17,00 kN, Mz = 55,42 kNm come i valori a mano; N = −17 kN al piede (−Ry1), con il gradino della forza concentrata a 3 m. **C53**: \|V\| max = 5,00 kN subito prima della forza concentrata, esatto; \|M\| max = 8,00 kNm contro il massimo vero 8,0625 kNm a s = 1,25 m, dove V = 0 (integrazione indipendente dei carichi): è il valore campionato ogni 0,5 m, come previsto da D28 per le aste con forze concentrate (scarto 0,8 %). M dal lato superiore: oltre s = 1 m i carichi verso il basso danno 33 kNm contro i 25 kNm di quelli verso l'alto; la punta scende di 6,14 mm. Nessun difetto nuovo |
 
+| Scenario | 20/12 (Renata, Vittoria; `esegui_scenari.py`, dopo il punto 172) |
+|---|---|
+| 17 script | superati |
+| Confronto pixel con il 19/12 | cambiano solo piccole zone della tabella del pannello (circa 15 × 10 px) in `S21`, `avviso`, `comb`, `s34_C30`, `s34_C31`, `s34_C32`: il \|M\| massimo ora è interpolato come l'etichetta del diagramma |
+| Verifica dei massimi (Mariana, Irene) | 242 aste di tutti i casi di carico confrontate con il risolutore di riferimento campionato in 2001 punti. 12 valori cambiano, tutti uguali al massimo fitto entro 10⁻⁴ e nessuno sopra (ad esempio C29 e C30–C32: 90,00 → 90,617 kNm; C53 B: 8,00 → 8,0625 kNm). Undici dei dodici sono su aste senza forze concentrate: l'etichetta era già interpolata, la tabella no |
+
 ## Difetti
 
 | N. | Data | Scenario | Descrizione | Gravità | Stato | Assegnata a |

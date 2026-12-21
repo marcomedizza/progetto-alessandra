@@ -718,3 +718,5 @@ Il lavoro del 26/11 era pronto ma non è stato inviato al remoto prima della sos
 
 **Punti aperti**: 8.
 
+**Punto 8, 21/12** (Marisa, con Elisa e Ottavia): valutazione in `04-FORTRAN-SOLVER/PIANO_PUNTO_8.md`. Lo scarto massimo sui 60 valori a mano dei casi con la rigidezza assiale trascurata è 2,7·10⁻⁷ (relativo). Raccomandazione: chiudere come «accettato con limite documentato» e non toccare il solutore. La decisione spetta a Marco; fino ad allora il punto resta aperto.
+

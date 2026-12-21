@@ -26,6 +26,7 @@ INGRESSO = ("TELAIO2D", "VINCOLI", "CARICHI_ASTE", "CARICHI_NODALI", "NODI", "AS
 
 
 def blocchi(testo):
+    """Blocchi di codice senza indicazione di linguaggio (```); quelli con linguaggio (```json, ```sh) sono esclusi."""
     return [b.strip("\n") for b in re.findall(r"```\n(.*?)```", testo, re.S)]
 
 
@@ -76,6 +77,12 @@ def main():
             if not ok:
                 errori += 1
                 print("✗ blocco d'uscita non riprodotto dal solutore:\n" + b[:200])
+        else:
+            # punto 175 (21/12): un blocco senza linguaggio e con un'intestazione sconosciuta non può restare non
+            # controllato; o lo si riconosce qui, o gli si dà un linguaggio (ad esempio ```text) per escluderlo
+            controllati += 1
+            errori += 1
+            print("✗ blocco non riconosciuto (aggiungere un linguaggio o una regola):\n" + b[:200])
     print(f"README del solutore: {controllati - errori} blocchi su {controllati} allineati")
     print("ESITO:", "tutti i controlli superati" if errori == 0 and controllati else f"{errori} non superati")
     return 1 if errori or not controllati else 0

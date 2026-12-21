@@ -349,6 +349,12 @@ Nessun errore nella console. Firefox non provato (non disponibile nell'ambiente 
 | Confronto pixel con il 19/12 | cambiano solo piccole zone della tabella del pannello (circa 15 × 10 px) in `S21`, `avviso`, `comb`, `s34_C30`, `s34_C31`, `s34_C32`: il \|M\| massimo ora è interpolato come l'etichetta del diagramma |
 | Verifica dei massimi (Mariana, Irene) | 242 aste di tutti i casi di carico confrontate con il risolutore di riferimento campionato in 2001 punti. 12 valori cambiano, tutti uguali al massimo fitto entro 10⁻⁴ e nessuno sopra (ad esempio C29 e C30–C32: 90,00 → 90,617 kNm; C53 B: 8,00 → 8,0625 kNm). Undici dei dodici sono su aste senza forze concentrate: l'etichetta era già interpolata, la tabella no |
 
+| Scenario | 21/12 (Renata, Vittoria; dopo i punti 174 e 176) |
+|---|---|
+| 17 script | superati; nessuna schermata cambiata rispetto al 20/12 |
+| Verifica dei massimi (Mariana, Irene) | 301 aste: ogni caso di carico e ogni combinazione, ciascuno con le proprie forze concentrate (punto 174), contro il risolutore di riferimento in 2001 punti. 20 valori interpolati, nessuna sovrastima, nessuna sottostima oltre lo 0,5 % (scarto massimo 0,37 %, sugli intervalli con forze concentrate). Il 21/12 la verifica ha trovato un limite precedente: su C8, con 3 punti per asta, il pannello dava 33,52 contro 34,25 kNm (punto 176, corretto) |
+| C8 a vista (Irene) | dopo la correzione comparivano quattro etichette sovrapposte vicino al nodo della molla (33,5 e 34,3 per ciascuna asta). Ora l'etichetta d'estremità è tolta quando il massimo interno le è vicino (entro L/4) e quasi uguale (oltre il 95 %): restano i due 34,3. La regola tocca solo C8 e C52 (caso B); il momento d'incastro di C53 (6,5 kNm) resta |
+
 ## Difetti
 
 | N. | Data | Scenario | Descrizione | Gravità | Stato | Assegnata a |

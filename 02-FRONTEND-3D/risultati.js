@@ -87,22 +87,37 @@ export function massimoInterno(x, M, V, im, forze = []) {
   return migliore;
 }
 
-// ascisse delle forze concentrate di ogni asta, in tutti i casi del modello (per le combinazioni basta l'unione)
-function forzeConcentrate(modello) {
+// ascisse delle forze concentrate di ogni asta nel caso mostrato (punto 174, 21/12: prima l'unione di tutti i casi del
+// modello, che escludeva anche intervalli senza forza). Per una combinazione `caso` è quello di casoEffettivo (app.js),
+// che contiene i carichi d'asta di tutti i casi combinati; senza caso si torna all'unione, che è prudente
+function forzeConcentrate(modello, caso) {
   const m = new Map();
-  for (const c of modello.casi_di_carico || []) for (const q of c.carichi_aste || []) {
-    if (q.tipo === 'concentrato') m.set(q.asta, [...(m.get(q.asta) || []), q.a]);
+  const casi = caso ? [caso] : (modello.casi_di_carico || []);
+  for (const c of casi) for (const q of c.carichi_aste || []) {
+    if (q.tipo === 'concentrato' && q.P) m.set(q.asta, [...(m.get(q.asta) || []), q.a]);
   }
   return m;
 }
 
-// |M| massimo di un'asta: campionato, o interpolato dove è lecito (punto 172); stesso valore di etichetta e tabella
-export function momentoMassimo(s, forzeAsta = []) {
+// Massimo di |M| di un'asta: fra i campioni e, dove è lecito, interpolato con Hermite in ogni intervallo in cui il
+// taglio cambia segno e che non contiene forze concentrate (punto 172). Punto 176 (21/12): prima si guardavano
+// solo gli intervalli vicini al campione più grande; con pochi punti (C8, 3 per asta) il campione più grande è
+// all'estremo e il massimo vero, dentro l'ultimo intervallo, sfuggiva (33,52 invece di 34,25 kNm)
+export function massimoAsta(s, forzeAsta = []) {
   const n = s.x.length;
-  let im = 0;
-  for (let i = 1; i < n; i++) if (Math.abs(s.M[i]) > Math.abs(s.M[im])) im = i;
-  if (im === 0 || im === n - 1 || !s.V) return Math.abs(s.M[im]);
-  return Math.max(Math.abs(s.M[im]), Math.abs(massimoInterno(s.x, s.M, s.V, im, forzeAsta).v));
+  let migliore = { x: s.x[0], v: s.M[0] };
+  for (let i = 1; i < n; i++) if (Math.abs(s.M[i]) > Math.abs(migliore.v)) migliore = { x: s.x[i], v: s.M[i] };
+  if (!s.V) return migliore;
+  for (let a = 0; a < n - 1; a++) {
+    const r = massimoInterno(s.x, s.M, s.V, a + 1, forzeAsta);    // esamina gli intervalli [a, a+1] e [a+1, a+2]
+    if (Math.abs(r.v) > Math.abs(migliore.v)) migliore = r;
+  }
+  return migliore;
+}
+
+// |M| massimo di un'asta, stesso valore di etichetta e tabella
+export function momentoMassimo(s, forzeAsta = []) {
+  return Math.abs(massimoAsta(s, forzeAsta).v);
 }
 
 function disegnaDiagramma(gruppo, modello, ris, comp, S, caso) {
@@ -120,7 +135,7 @@ function disegnaDiagramma(gruppo, modello, ris, comp, S, caso) {
   // 18/11 (punto 87 riaperto): dove c'è una forza concentrata il taglio salta e l'interpolazione di Hermite
   // sovrastima il massimo (C30: 70,9 invece di 69,33 kNm). Dal 20/12 (punto 172) si salta solo l'intervallo che
   // contiene la forza, non tutta l'asta
-  const forze = forzeConcentrate(modello);
+  const forze = forzeConcentrate(modello, caso);
   // D19: tutte le aste in una sola geometria di riempimento e una sola di contorno
   const pos = [], curva = [];
   for (const s of ris.sollecitazioni) {
@@ -139,11 +154,23 @@ function disegnaDiagramma(gruppo, modello, ris, comp, S, caso) {
     const indici = [0, n - 1];
     let im = 0;
     for (let i = 1; i < n - 1; i++) if (Math.abs(val[i]) > Math.abs(val[im])) im = i;
-    if (im > 0 && Math.abs(val[im]) > Math.max(Math.abs(val[0]), Math.abs(val[n - 1])) * 1.01) indici.push(im);
+    // per M il massimo interno è quello di massimoAsta (anche fra un campione e l'estremo, punto 176)
+    const mi = comp === 'M' ? massimoAsta(s, forze.get(s.asta) || []) : null;
+    const interno = mi && mi.x > s.x[0] + 1e-9 && mi.x < s.x[n - 1] - 1e-9;
+    if (comp === 'M' ? interno && Math.abs(mi.v) > Math.max(Math.abs(val[0]), Math.abs(val[n - 1])) * 1.01
+      : im > 0 && Math.abs(val[im]) > Math.max(Math.abs(val[0]), Math.abs(val[n - 1])) * 1.01) indici.push(-1);
+    // punto 176: se il massimo interno di M è vicino a un estremo (entro L/4) e il valore dell'estremo è quasi uguale
+    // (oltre il 95 %), l'etichetta dell'estremo sarebbe un doppione sovrapposto (C8, nodo della molla: 33,5 accanto
+    // a 34,3) ed è tolta. Il momento d'incastro di C53 (6,5 contro 8,06 a 1,25 m) resta
+    if (comp === 'M' && indici.includes(-1)) {
+      const L4 = (s.x[n - 1] - s.x[0]) / 4;
+      for (const e of [0, n - 1]) {
+        if (Math.abs(mi.x - s.x[e]) < L4 && Math.abs(val[e]) > 0.95 * Math.abs(mi.v)) indici.splice(indici.indexOf(e), 1);
+      }
+    }
     for (const i of indici) {
-      if (Math.abs(val[i]) < max * 0.02) continue;
-      const vero = comp === 'M' && i === im && i > 0 && i < n - 1 && s.V
-        ? massimoInterno(s.x, val, s.V, i, forze.get(s.asta) || []) : { x: s.x[i], v: val[i] };
+      const vero = i === -1 ? (comp === 'M' ? mi : { x: s.x[im], v: val[im] }) : { x: s.x[i], v: val[i] };
+      if (Math.abs(vero.v) < max * 0.02) continue;
       // D23 (Irene, 12/11): le etichette d'estremità si spostano verso l'interno dell'asta, perché sul nodo
       // arrivano le frecce dei carichi nodali e le etichette delle altre aste
       const L = s.x[n - 1], sp = Math.min(L * 0.12, S * 0.04) * (i === 0 ? 1 : i === n - 1 ? -1 : 0);
@@ -244,7 +271,7 @@ export function tabellaRisultati(modello, ris, caso) {
   const perAsta = [...ris.sollecitazioni].sort((a, b) => a.asta - b.asta);
   for (const r of perNodo) h += `<tr><td>${r.nodo}</td><td class="num">${fmt(r.Rx)}</td><td class="num">${fmt(r.Ry)}</td><td class="num">${fmt(r.Mz)}</td></tr>`;
   h += '</tbody></table><p></p><table><thead><tr><th>Asta</th><th class="num">|M| max</th><th class="num">|V| max</th><th class="num">|N| max</th></tr></thead><tbody>';
-  const forze = forzeConcentrate(modello);
+  const forze = forzeConcentrate(modello, caso);
   for (const s of perAsta) {
     const mx = (k) => Math.max(...s[k].map(Math.abs));
     h += `<tr><td>${s.asta}</td><td class="num">${fmt(momentoMassimo(s, forze.get(s.asta) || []))}</td><td class="num">${fmt(mx('V'))}</td><td class="num">${fmt(mx('N'))}</td></tr>`;

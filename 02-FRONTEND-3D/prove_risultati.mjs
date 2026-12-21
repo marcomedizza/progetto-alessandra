@@ -98,4 +98,11 @@ assert.equal(geometriaCarrello(true, true, d).conLinea, false); n++;
   // la stessa asta senza indicare la forza darebbe lo stesso valore, perché la forza è lontana dal massimo
   assert(Math.abs(momentoMassimo(s53, []) - m) < 1e-12); n++;
 }
+// 19. Punto 176 (21/12): C8 con 3 punti per asta; il campione più grande è all'estremo (33,52 kNm), il massimo vero
+// è nell'ultimo intervallo, 34,2514 kNm dal risolutore campionato in 2001 punti
+{
+  const rif = JSON.parse(fs.readFileSync(path.join(qui, '..', '06-TESTING', 'casi', 'C8_molla_in_mezzeria.riferimento.json'), 'utf8'));
+  const s8 = rif.sollecitazioni.find((x) => x.asta === 1);
+  assert(Math.abs(momentoMassimo(s8, []) - 34.2514) < 1e-3, `C8: ${momentoMassimo(s8, [])}`); n++;
+}
 console.log(`${n} prove superate`);

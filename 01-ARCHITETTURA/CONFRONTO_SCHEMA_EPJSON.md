@@ -352,7 +352,7 @@ Lo schema epJSON non è nei sorgenti: è generato durante la compilazione di Ene
 - numero del campo ripetuto tolto;
 - caratteri non alfanumerici sostituiti da `_`.
 
-Per `Output:Table:Monthly` il gruppo di colonne si chiama `variable_details` (`modify_schema.py`, riga 110). **Non è convalidato** su uno schema prodotto, che richiederebbe di compilare o installare EnergyPlus.
+Per `Output:Table:Monthly` il gruppo di colonne si chiama `variable_details` (`modify_schema.py`, riga 110). **Verificato il 21/12**: il generatore ufficiale (`generate_epJSON_schema.py`, solo libreria standard) eseguito sul dizionario `develop` produce lo schema, che ha proprio i campi `digits_after_decimal` e `variable_details` → `variable_or_meter_name`, `aggregation_type_for_variable_or_meter`, e `column_separator` e `unit_conversion` per `OutputControl:Table:Style`. Attenzione: lo schema non vieta campi in più e non dichiara campi obbligatori per questi oggetti, quindi la convalida con jsonschema accetta anche un nome sbagliato; i nomi sono stati confrontati uno per uno.
 
 ```json
 {

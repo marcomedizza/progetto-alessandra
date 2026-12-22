@@ -720,3 +720,15 @@ Il lavoro del 26/11 era pronto ma non è stato inviato al remoto prima della sos
 
 **Punto 8, 21/12** (Marisa, con Elisa e Ottavia): valutazione in `04-FORTRAN-SOLVER/PIANO_PUNTO_8.md`. Lo scarto massimo sui 60 valori a mano dei casi con la rigidezza assiale trascurata è 2,7·10⁻⁷ (relativo). Raccomandazione: chiudere come «accettato con limite documentato» e non toccare il solutore. La decisione spetta a Marco; fino ad allora il punto resta aperto.
 
+
+**Revisione del 22/12** (Marisa)
+
+| # | File | Osservazione | Gravità | Esito |
+|---|---|---|---|---|
+| 177 | `02-FRONTEND-3D/risultati.js`, `curvaM` | Chiuso. L'interpolazione di Hermite usa V come pendenza di M: è la stessa ipotesi di `massimoInterno`, verificata il 21/12 su 301 aste contro il riferimento. Per i carichi distribuiti è esatta, perché M è di 2° o 3° grado. Le distorsioni termiche non aggiungono termini lungo l'asta (README del convertitore), quindi lì M è lineare e Hermite lo riproduce | — | chiuso |
+| 178 | `01-ARCHITETTURA/controlla_nomi_epjson.py` | Lo script dipende da uno schema non salvato nel repository e non entra nelle prove giornaliere. È uno strumento da lanciare quando si aggiungono oggetti al documento | — | osservazione |
+| 179 | `04-FORTRAN-SOLVER/build.sh` | Tempi del 22/12: prova 4,61 s, rilascio 1,77 s, i più alti misurati, con sorgente invariato. Coerente con i punti 165 e 168 (macchina); nessuna azione | — | osservazione |
+
+D41 (etichette di C5) è nell'elenco dei difetti di `flusso.md`: valori corretti, posizione da migliorare.
+
+**Punti aperti**: 8 (in attesa di Marco).

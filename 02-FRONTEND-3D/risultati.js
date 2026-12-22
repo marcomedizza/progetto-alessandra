@@ -115,6 +115,27 @@ export function massimoAsta(s, forzeAsta = []) {
   return migliore;
 }
 
+// Punto 177 (Mariana, Irene, 22/12): punti per disegnare M. Fra due campioni il diagramma era un segmento; con pochi
+// punti (C8, 3 per asta) la forma era sbagliata (mancava il minimo sul nodo della molla). Ora ogni intervallo senza
+// forze concentrate è suddiviso con l'interpolazione di Hermite (pendenza V = dM/dx), esatta per carichi uniformi e
+// trapezoidali (M di 2° e 3° grado); gli intervalli con una forza concentrata restano segmenti.
+export function curvaM(s, forzeAsta = [], parti = 8) {
+  const xs = [s.x[0]], vs = [s.M[0]];
+  for (let a = 0; a < s.x.length - 1; a++) {
+    const b = a + 1, h = s.x[b] - s.x[a];
+    const libero = s.V && !forzeAsta.some((p) => p >= s.x[a] - 1e-9 && p <= s.x[b] + 1e-9);
+    if (libero) {
+      for (let k = 1; k < parti; k++) {
+        const t = k / parti, t2 = t * t, t3 = t2 * t;
+        xs.push(s.x[a] + t * h);
+        vs.push((2 * t3 - 3 * t2 + 1) * s.M[a] + (t3 - 2 * t2 + t) * h * s.V[a] + (-2 * t3 + 3 * t2) * s.M[b] + (t3 - t2) * h * s.V[b]);
+      }
+    }
+    xs.push(s.x[b]); vs.push(s.M[b]);
+  }
+  return { x: xs, v: vs };
+}
+
 // |M| massimo di un'asta, stesso valore di etichetta e tabella
 export function momentoMassimo(s, forzeAsta = []) {
   return Math.abs(massimoAsta(s, forzeAsta).v);
@@ -143,12 +164,13 @@ function disegnaDiagramma(gruppo, modello, ris, comp, S, caso) {
     const { ni, c, s: sn } = geometriaAsta(nodi, a);
     const asse = (x) => [ni.x + c * x, ni.y + sn * x];
     const punto = (x, v) => { const [px, py] = asse(x); const o = segno * k * v; return [px - sn * o, py + c * o]; };
-    for (let i = 0; i < s.x.length - 1; i++) {
-      const a0 = asse(s.x[i]), a1 = asse(s.x[i + 1]);
-      const d0 = punto(s.x[i], s[comp][i]), d1 = punto(s.x[i + 1], s[comp][i + 1]);
+    const disegno = comp === 'M' ? curvaM(s, forze.get(s.asta) || []) : { x: s.x, v: s[comp] };   // punto 177
+    for (let i = 0; i < disegno.x.length - 1; i++) {
+      const a0 = asse(disegno.x[i]), a1 = asse(disegno.x[i + 1]);
+      const d0 = punto(disegno.x[i], disegno.v[i]), d1 = punto(disegno.x[i + 1], disegno.v[i + 1]);
       pos.push(...a0, 0, ...d0, 0, ...d1, 0, ...a0, 0, ...d1, 0, ...a1, 0);
+      curva.push(...d0, 0, ...d1, 0);
     }
-    for (let i = 0; i < s.x.length - 1; i++) curva.push(...punto(s.x[i], s[comp][i]), 0, ...punto(s.x[i + 1], s[comp][i + 1]), 0);
     // valori alle estremità e, se maggiore, il massimo interno (D3)
     const n = s.x.length, val = s[comp];
     const indici = [0, n - 1];

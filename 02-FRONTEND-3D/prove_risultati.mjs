@@ -10,6 +10,7 @@ const src = fs.readFileSync(path.join(qui, 'risultati.js'), 'utf8');
 const corpo = src.slice(src.indexOf('export function massimoInterno'), src.indexOf('function disegnaDiagramma'));
 const massimoInterno = new Function(corpo.replaceAll('export ', '') + '; return massimoInterno;')();
 const momentoMassimo = new Function(corpo.replaceAll('export ', '') + '; return momentoMassimo;')();
+const curvaM = new Function(corpo.replaceAll('export ', '') + '; return curvaM;')();
 
 function campiona(passo, n, M, V) {
   const x = [], m = [], v = [];
@@ -104,5 +105,16 @@ assert.equal(geometriaCarrello(true, true, d).conLinea, false); n++;
   const rif = JSON.parse(fs.readFileSync(path.join(qui, '..', '06-TESTING', 'casi', 'C8_molla_in_mezzeria.riferimento.json'), 'utf8'));
   const s8 = rif.sollecitazioni.find((x) => x.asta === 1);
   assert(Math.abs(momentoMassimo(s8, []) - 34.2514) < 1e-3, `C8: ${momentoMassimo(s8, [])}`); n++;
+}
+// 20-21. Punto 177 (22/12): disegno di M con Hermite fra i campioni
+{
+  // C8 con 3 punti per asta: la curva disegnata passa per il massimo vero (34,25 kNm) e torna a 33,52 sul nodo
+  const rif = JSON.parse(fs.readFileSync(path.join(qui, '..', '06-TESTING', 'casi', 'C8_molla_in_mezzeria.riferimento.json'), 'utf8'));
+  const s8 = rif.sollecitazioni.find((x) => x.asta === 1), cm = curvaM(s8, [], 16);
+  const vmax = Math.max(...cm.v.map(Math.abs));
+  assert(Math.abs(vmax - 34.2514) < 0.01 && Math.abs(cm.v[cm.v.length - 1] - s8.M[2]) < 1e-12, `C8: ${vmax}`); n++;
+  // parabola esatta: trave appoggiata, q = 10 kN/m, L = 6 m, 3 campioni; ogni punto disegnato vale q·x·(L − x)/2
+  const sp = { x: [0, 3, 6], M: [0, 45, 0], V: [30, 0, -30] }, cp = curvaM(sp, [], 8);
+  assert(cp.x.every((x, i) => Math.abs(cp.v[i] - 5 * x * (6 - x)) < 1e-9)); n++;
 }
 console.log(`${n} prove superate`);

@@ -381,6 +381,10 @@ In epJSON gli oggetti sono raccolti per nome: la chiave interna, ad esempio «Fa
 
 **Sull'attribuzione delle infiltrazioni** (richiesta di Gabriella): resta una deduzione. La guida dice solo che la prima variabile è «il calore sensibile fornito alla zona», senza elencare le componenti. Per verificarla serve un calcolo con e senza `ZoneInfiltration:DesignFlowRate`, quindi EnergyPlus installato.
 
+## Controllo del 22/12: nomi degli oggetti citati (Benedetta, Gabriella)
+
+Con lo schema epJSON prodotto il 21/12 dal generatore ufficiale, `controlla_nomi_epjson.py` verifica che ogni oggetto citato in questo documento esista: **42 nomi su 42** sono presenti. L'unico altro nome tra apici, `DistrictHeatingWater:Facility`, è un contatore e non un oggetto, quindi è escluso dal controllo; il suo nome esatto resta da leggere nel file `.mdd` dopo un calcolo. Lo schema non è salvato nel repository (circa 10 MB): si rigenera dal dizionario quando serve.
+
 ## Corrispondenza con lo schema dati v1.2
 
 | Schema v1.2 | Unità | epJSON | Unità | Relazione |

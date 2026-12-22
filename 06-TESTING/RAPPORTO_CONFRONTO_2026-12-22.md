@@ -1,6 +1,6 @@
-# Rapporto di confronto del solutore — 21/12/2026
+# Rapporto di confronto del solutore — 22/12/2026
 
-**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 20/12
+**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 21/12
 
 **Calcolo**: telaio2d v0.4, **binario di rilascio** (`TELAIO2D_BIN`), con il convertitore v0.5; schema v1.2.
 
@@ -64,10 +64,9 @@
 | C52 Colonna a mensola, carichi globali e locali | 5 superati, 0 non superati | 0 | 0 |
 | C53 Mensola orizzontale percorsa da destra a sinistra, carichi assiali e locali | 5 superati, 0 non superati | 0 | 0 |
 
-**Novità del 21/12**
-- C1–C53 nei tre percorsi, con il binario di rilascio: 321 valori attesi, 0 non superati; righe identiche al 20/12 (quarto giorno di fila).
-- Interfaccia, punti 174 e 176: le forze concentrate sono prese dal caso mostrato; il massimo di M è cercato in tutti gli intervalli dove il taglio cambia segno. Verifica su 301 aste (casi e combinazioni) contro il riferimento in 2001 punti: nessuna sovrastima e nessuna sottostima oltre lo 0,5 %. Corretto C8: il pannello dava 33,52 contro 34,25 kNm.
-- Punto 8 (rigidezza assiale infinita): scarto massimo sui 60 valori a mano dei 9 casi interessati 2,7·10⁻⁷, valutazione in `04-FORTRAN-SOLVER/PIANO_PUNTO_8.md`.
+**Novità del 22/12**
+- C1–C53 nei tre percorsi, con il binario di rilascio: 321 valori attesi, 0 non superati; righe identiche al 21/12 (quinto giorno di fila).
+- Interfaccia, punto 177: il diagramma di M è disegnato con Hermite fra i campioni dove non ci sono forze concentrate. Cambia solo la forma disegnata; valori ed etichette invariati.
 - Equilibrio globale 107 su 107; sovrapposizione 73 su 73; README del solutore 10 blocchi su 10.
 
-**Altre prove**: `test_app.py` 48; `prove_modifica.mjs` 8 e `prove_risultati.mjs` 19; `esegui_scenari.py` 17 su 17, schermate invariate.
+**Altre prove**: `test_app.py` 48; `prove_modifica.mjs` 8 e `prove_risultati.mjs` 21; `esegui_scenari.py` 17 su 17.

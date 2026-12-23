@@ -157,6 +157,9 @@ function disegnaDiagramma(gruppo, modello, ris, comp, S, caso) {
   // sovrastima il massimo (C30: 70,9 invece di 69,33 kNm). Dal 20/12 (punto 172) si salta solo l'intervallo che
   // contiene la forza, non tutta l'asta
   const forze = forzeConcentrate(modello, caso);
+  // D41: numero di aste che arrivano a ogni nodo
+  const grado = new Map();
+  for (const a of modello.aste) for (const nid of [a.nodo_i, a.nodo_j]) grado.set(nid, (grado.get(nid) || 0) + 1);
   // D19: tutte le aste in una sola geometria di riempimento e una sola di contorno
   const pos = [], curva = [];
   for (const s of ris.sollecitazioni) {
@@ -195,7 +198,10 @@ function disegnaDiagramma(gruppo, modello, ris, comp, S, caso) {
       if (Math.abs(vero.v) < max * 0.02) continue;
       // D23 (Irene, 12/11): le etichette d'estremità si spostano verso l'interno dell'asta, perché sul nodo
       // arrivano le frecce dei carichi nodali e le etichette delle altre aste
-      const L = s.x[n - 1], sp = Math.min(L * 0.12, S * 0.04) * (i === 0 ? 1 : i === n - 1 ? -1 : 0);
+      // D41 (Irene, 23/12): dove si incontrano più aste le etichette d'estremità si allontanano di più dal nodo
+      // lungo la propria asta (0,07·S invece di 0,04·S), così si capisce a quale asta appartengono (C5, nodo 3)
+      const nodoE = i === 0 ? a.nodo_i : a.nodo_j, affollato = (grado.get(nodoE) || 0) >= 2;
+      const L = s.x[n - 1], sp = Math.min(L * (affollato ? 0.2 : 0.12), S * (affollato ? 0.07 : 0.04)) * (i === 0 ? 1 : i === n - 1 ? -1 : 0);
       const [qx, qy] = punto(vero.x, vero.v * 1.15), px = qx + c * sp, py = qy + sn * sp;
       // M in valore assoluto: il lato del diagramma indica già le fibre tese; N e V con il segno
       etichette.push({ x: px, y: py, testo: fmtE(comp === 'M' ? Math.abs(vero.v) : vero.v), v: Math.abs(vero.v),
@@ -217,8 +223,19 @@ function disegnaDiagramma(gruppo, modello, ris, comp, S, caso) {
   // D34 (Irene, 04/12): anche l'arco di una coppia nodale (raggio S·0,04 in vista.js) è un ostacolo; il suo
   // ingombro verticale (±0,044·S) più mezza etichetta supera H, quindi ha una tolleranza propria in y
   const coppie = (caso?.carichi_nodali || []).filter((q) => q.Mz).map((q) => nodi.get(q.nodo)).filter(Boolean);
+  // D41 (23/12): anche le frecce delle forze nodali (lunghe S·0,1 dal nodo, vista.js) coprivano le etichette
+  // (C5: il «3» sotto la freccia di Fx); il segmento della freccia è un ostacolo
+  const frecceN = (caso?.carichi_nodali || []).flatMap((q) => {
+    const nd = nodi.get(q.nodo); if (!nd) return [];
+    const out = [];
+    if (q.Fx) out.push({ x0: nd.x - Math.sign(q.Fx) * S * 0.1, x1: nd.x, y0: nd.y, y1: nd.y });
+    if (q.Fy) out.push({ x0: nd.x, x1: nd.x, y0: nd.y - Math.sign(q.Fy) * S * 0.1, y1: nd.y });
+    return out;
+  });
+  const suFreccia = (e) => frecceN.some((f) => e.x > Math.min(f.x0, f.x1) - W / 2 && e.x < Math.max(f.x0, f.x1) + W / 2
+    && e.y > Math.min(f.y0, f.y1) - H / 2 && e.y < Math.max(f.y0, f.y1) + H / 2);
   const urta = (e) => posate.some((p) => Math.abs(p.x - e.x) < W && Math.abs(p.y - e.y) < H)
-    || coppie.some((n) => Math.abs(n.x - e.x) < W && Math.abs(n.y - e.y) < S * 0.065);
+    || coppie.some((n) => Math.abs(n.x - e.x) < W && Math.abs(n.y - e.y) < S * 0.065) || suFreccia(e);
   for (const e of etichette) {
     for (let k = 0; k < 4 && urta(e); k++) { e.x += e.dx * S * 0.04; e.y += e.dy * S * 0.04; }
     posate.push(e);

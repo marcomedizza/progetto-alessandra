@@ -360,6 +360,7 @@ Nessun errore nella console. Firefox non provato (non disponibile nell'ambiente 
 | 17 script | superati |
 | Confronto pixel con il 21/12 | cambiano 51 schermate, quelle con un diagramma di M su aste con carichi distribuiti: la curva ora è disegnata con Hermite fra i campioni (da circa 10 a 1500 pixel per schermata). Valori ed etichette invariati |
 | Controllo a vista (Irene, Mariana) | C13 (carico triangolare): curva regolare di 3° grado al posto della spezzata, estremi 24 e 36 kNm come prima. C7 (forza concentrata): spigolo sotto la forza conservato. C5: travi paraboliche, colonne rettilinee. **D41**, già presente prima del 22/12: in C5 l'etichetta «31,7» sta vicino all'estremo sinistro della trave del primo piano, e accanto al nodo compare un «3» troncato. Da capire a quale asta appartengano |
+
 | Scenario | 23/12 (Renata, Vittoria; binario di rilascio, dopo D41) |
 |---|---|
 | 17 script | superati |

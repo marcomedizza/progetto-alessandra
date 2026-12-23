@@ -2,7 +2,7 @@
 
 **Fonte**: dizionario dei dati di EnergyPlus (`idd/Energy+.idd.in`), letto il 23/11/2026 dal repository pubblico NREL/EnergyPlus su GitHub (ramo `develop`, quindi non una versione rilasciata). Licenza BSD a tre clausole. Il dizionario non è copiato nel repository: qui ci sono solo i nomi dei campi.
 
-L'epJSON è la forma JSON degli stessi oggetti dell'IDF. Nel testo i campi sono indicati con il nome del dizionario («Specific Heat»). Il nome nello schema epJSON dovrebbe essere lo stesso in minuscolo con i trattini bassi («specific_heat»). Questa corrispondenza non è stata verificata sullo schema epJSON generato (`Energy+.schema.epJSON`) e va confermata prima di scrivere un esportatore.
+L'epJSON è la forma JSON degli stessi oggetti dell'IDF. Nel testo i campi sono indicati con il nome del dizionario («Specific Heat»). Il nome nello schema epJSON è lo stesso in minuscolo con i trattini bassi («specific_heat»). La regola è stata verificata il 23/12 sullo schema generato, con due precisazioni: Name è la chiave dell'oggetto e i campi ripetibili stanno in una lista (vedi la sezione del 23/12).
 
 **Perché la tabella è rimasta bloccata 26 giorni**: era legata alla Interface Developer's Guide in RIFERIMENTI, che gli agenti non leggono. Il dizionario dei dati è la fonte primaria degli oggetti ed è raggiungibile in rete. energyplus.net e bigladdersoftware.com restano invece bloccati dalla rete dell'ambiente.
 
@@ -385,6 +385,32 @@ In epJSON gli oggetti sono raccolti per nome: la chiave interna, ad esempio «Fa
 
 Con lo schema epJSON prodotto il 21/12 dal generatore ufficiale, `controlla_nomi_epjson.py` verifica che ogni oggetto citato in questo documento esista: **42 nomi su 42** sono presenti. L'unico altro nome tra apici, `DistrictHeatingWater:Facility`, è un contatore e non un oggetto, quindi è escluso dal controllo; il suo nome esatto resta da leggere nel file `.mdd` dopo un calcolo. Lo schema non è salvato nel repository (circa 10 MB): si rigenera dal dizionario quando serve.
 
+## Controllo del 23/12: nomi dei campi (Benedetta, Gabriella)
+
+`controlla_campi_epjson.py` legge i campi direttamente dal dizionario `Energy+.idd.in`, con un analizzatore scritto apposta e quindi indipendente dal generatore ufficiale. Applica la regola e controlla che il nome ottenuto esista nello schema generato. Prima di usarlo l'analizzatore è stato confrontato con lo schema: trova tutti gli 881 oggetti, con lo stesso numero di campi non ripetibili per ciascuno. Togliendo un campo dallo schema, il controllo lo segnala ed esce con errore.
+
+**Esito sui 42 oggetti citati**: 482 campi distinti su 482 rispettano la regola. Valgono tre punti:
+1. il nome del dizionario va in minuscolo e ogni sequenza di caratteri non alfanumerici diventa «_». Così «Vertex X-coordinate» diventa `vertex_x_coordinate` e «X Origin» diventa `x_origin`. L'unità di misura non fa parte del nome: «North Axis [deg]» è `north_axis`;
+2. **Name non è un campo**: è la chiave sotto cui l'oggetto è scritto (27 oggetti). Gli oggetti unici, come `GlobalGeometryRules`, non hanno Name;
+3. **i campi ripetibili** perdono il numero e stanno negli elementi di una lista con un nome proprio. Riguarda 6 oggetti citati:
+
+| Oggetto | Lista epJSON | Campi di ogni elemento |
+|---|---|---|
+| `BuildingSurface:Detailed` | `vertices` | `vertex_x_coordinate`, `vertex_y_coordinate`, `vertex_z_coordinate` |
+| `Daylighting:Controls` | `control_data` | `daylighting_reference_point_name`, `fraction_of_lights_controlled_by_reference_point`, `illuminance_setpoint_at_reference_point` |
+| `Output:Table:Monthly` | `variable_details` | `variable_or_meter_name`, `aggregation_type_for_variable_or_meter` |
+| `Output:Table:SummaryReports` | `reports` | `report_name` |
+| `Schedule:Compact` | `data` | `field` (una riga del programma orario per elemento) |
+| `ZoneHVAC:EquipmentList` | `equipment` | `zone_equipment_object_type`, `zone_equipment_name`, `zone_equipment_cooling_sequence`, `zone_equipment_heating_or_no_load_sequence` e i due programmi delle frazioni sequenziali |
+
+Per `BuildingSurface:Detailed` le 371 voci del dizionario sono quindi 11 campi più una lista `vertices`, non 360 campi numerati. Un esportatore deve scrivere i vertici come elementi della lista.
+
+**Sull'intero dizionario**, come controllo in più, la regola vale per 13 743 campi su 13 749. Le 6 eccezioni sono tutte in oggetti estranei al progetto:
+- i Name di due oggetti a flusso di refrigerante variabile, che il generatore ufficiale tratta a parte (`modify_schema.py`);
+- quattro campi di Fan:SystemModel e degli oggetti AirConditioner:VariableRefrigerantFlow:FluidTemperatureControl, scritti senza apici perché esclusi dai controlli, che hanno nomi irregolari nel dizionario. Queste quattro non sono state esaminate oltre.
+
+Con questo controllo i nomi di oggetti (22/12) e di campi (23/12) usati nel documento sono confermati sul ramo `develop`. Restano da verificare la versione rilasciata da usare e il significato fisico dei campi, che il controllo dei nomi non prova.
+
 ## Corrispondenza con lo schema dati v1.2
 
 | Schema v1.2 | Unità | epJSON | Unità | Relazione |
@@ -413,5 +439,5 @@ Proposta, da decidere con Marco:
 **Fonte della documentazione (dal 07/12)**: energyplus.net e bigladdersoftware.com sono bloccati dalla rete dell'ambiente, ma i sorgenti LaTeX dei manuali sono nello stesso repository GitHub del dizionario (`doc/input-output-reference/src/...`) e si leggono da raw.githubusercontent.com. Servono per i significati dei campi e le formule, non sono copiati nel repository.
 
 **Da verificare** prima di un esportatore:
-- i nomi dei campi nello schema epJSON generato;
+- ~~i nomi dei campi nello schema epJSON generato~~: verificati il 23/12 (482 campi su 482);
 - la versione rilasciata di EnergyPlus da usare, invece del ramo `develop`.

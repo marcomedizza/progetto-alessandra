@@ -1,6 +1,6 @@
-# Rapporto di confronto del solutore — 22/12/2026
+# Rapporto di confronto del solutore — 23/12/2026
 
-**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 21/12
+**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 22/12
 
 **Calcolo**: telaio2d v0.4, **binario di rilascio** (`TELAIO2D_BIN`), con il convertitore v0.5; schema v1.2.
 
@@ -64,9 +64,10 @@
 | C52 Colonna a mensola, carichi globali e locali | 5 superati, 0 non superati | 0 | 0 |
 | C53 Mensola orizzontale percorsa da destra a sinistra, carichi assiali e locali | 5 superati, 0 non superati | 0 | 0 |
 
-**Novità del 22/12**
-- C1–C53 nei tre percorsi, con il binario di rilascio: 321 valori attesi, 0 non superati; righe identiche al 21/12 (quinto giorno di fila).
-- Interfaccia, punto 177: il diagramma di M è disegnato con Hermite fra i campioni dove non ci sono forze concentrate. Cambia solo la forma disegnata; valori ed etichette invariati.
-- Equilibrio globale 107 su 107; sovrapposizione 73 su 73; README del solutore 10 blocchi su 10.
+**Novità del 23/12**
+- C1–C53 nei tre percorsi, con il binario di rilascio: 321 valori attesi, 0 non superati; righe identiche al 22/12 (sesto giorno di fila).
+- Interfaccia, D41: etichette d'estremità più distanti dai nodi con più aste e lontane dalle frecce dei carichi nodali. Cambia solo la posizione delle etichette, i valori restano invariati.
+- Equilibrio globale 107 su 107; sovrapposizione 73 su 73 (34 funzioni su 34); README del solutore 10 blocchi su 10.
+- Ambiente: il percorso `--api` stampa un nuovo avviso di deprecazione di Starlette 1.7 sull'uso di `httpx` nel client di prova. Non cambia nessun valore. Inoltre `python3 -m pytest` non parte, perché pytest è installato per Python 3.13 e `python3` è il 3.11: le 48 prove sono state eseguite con `python3 03-BACKEND/servizio/test_app.py`.
 
 **Altre prove**: `test_app.py` 48; `prove_modifica.mjs` 8 e `prove_risultati.mjs` 21; `esegui_scenari.py` 17 su 17.

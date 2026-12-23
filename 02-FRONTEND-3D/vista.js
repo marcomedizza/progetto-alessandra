@@ -13,7 +13,7 @@ const COL = {
 // con l'asta e non si vede: la freccia si sposta allora sul lato libero, con la coda sul nodo e la stessa direzione.
 // Se entrambi i lati sono occupati (nodo interno a un'asta continua) resta come prima.
 // dx, dy: direzione della forza (unitaria); dirAste: direzioni unitarie dal nodo verso l'altro estremo di ogni asta.
-function frecciaDalNodo(dx, dy, dirAste) {
+export function frecciaDalNodo(dx, dy, dirAste) {
   const COS = Math.cos(10 * Math.PI / 180);
   const dietro = dirAste.some(([ux, uy]) => -(ux * dx + uy * dy) > COS);
   const avanti = dirAste.some(([ux, uy]) => ux * dx + uy * dy > COS);

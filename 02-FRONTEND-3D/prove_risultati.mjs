@@ -117,4 +117,19 @@ assert.equal(geometriaCarrello(true, true, d).conLinea, false); n++;
   const sp = { x: [0, 3, 6], M: [0, 45, 0], V: [30, 0, -30] }, cp = curvaM(sp, [], 8);
   assert(cp.x.every((x, i) => Math.abs(cp.v[i] - 5 * x * (6 - x)) < 1e-9)); n++;
 }
+// 22-23. Punto 180 (Marisa, 23/12): l'ostacolo della freccia nodale sta dal lato in cui vista.js la disegna
+{
+  const segmentiFrecceNodali = new Function('frecciaDalNodo', corpo.replaceAll('export ', '') + '; return segmentiFrecceNodali;')(frecciaDalNodo);
+  const S = 10, vicinoS = (f, x0, y0, x1, y1) => [f.x0 - x0, f.y0 - y0, f.x1 - x1, f.y1 - y1].every((d) => Math.abs(d) < 1e-12);
+  // trave orizzontale che arriva da sinistra, H verso destra in punta (C36, C39): freccia sul lato libero, a destra;
+  // P verso il basso sulla stessa punta: corpo sopra il nodo
+  const trave = { aste: [{ nodo_i: 1, nodo_j: 2 }] }, nt = new Map([[1, { x: 0, y: 0 }], [2, { x: 4, y: 0 }]]);
+  const st = segmentiFrecceNodali(trave, { carichi_nodali: [{ nodo: 2, Fx: 10, Fy: -5 }] }, nt, S);
+  assert(st.length === 2 && vicinoS(st[0], 4, 0, 5, 0) && vicinoS(st[1], 4, 0, 4, 1), JSON.stringify(st)); n++;
+  // testa di un portale (C3): colonna sotto, traverso a destra, H verso destra → corpo a sinistra, come prima del 23/12
+  const portale = { aste: [{ nodo_i: 1, nodo_j: 2 }, { nodo_i: 2, nodo_j: 3 }] };
+  const np = new Map([[1, { x: 0, y: 0 }], [2, { x: 0, y: 4 }], [3, { x: 6, y: 4 }]]);
+  const sp = segmentiFrecceNodali(portale, { carichi_nodali: [{ nodo: 2, Fx: 20 }] }, np, S);
+  assert(sp.length === 1 && vicinoS(sp[0], 0, 4, -1, 4), JSON.stringify(sp)); n++;
+}
 console.log(`${n} prove superate`);

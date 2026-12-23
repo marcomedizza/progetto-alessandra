@@ -3,6 +3,7 @@
 // quindi il diagramma di M è disegnato dal lato delle fibre tese.
 import * as THREE from 'three';
 import { pesoProprioAsta } from './proprieta.js';
+import { frecciaDalNodo } from './vista.js';
 
 const COLORI = { M: 0x2f5fa7, V: 0x2d7a46, N: 0xc07a1a };
 
@@ -141,6 +142,26 @@ export function momentoMassimo(s, forzeAsta = []) {
   return Math.abs(massimoAsta(s, forzeAsta).v);
 }
 
+// D41, punto 180 (Marisa, 23/12): segmenti delle frecce delle forze nodali, dallo stesso lato in cui vista.js le
+// disegna. Con frecciaDalNodo (D34) la freccia passa sul lato libero quando dietro il nodo c'è un'asta allineata
+// (H in punta a una trave): l'ostacolo va lì, non sull'asta. nodi: Map id → {x, y}; lunghezza S·0,1 come in vista.js
+export function segmentiFrecceNodali(modello, caso, nodi, S) {
+  const dirAste = (id) => modello.aste.filter((a) => a.nodo_i === id || a.nodo_j === id).map((a) => {
+    const n0 = nodi.get(id), n1 = nodi.get(a.nodo_i === id ? a.nodo_j : a.nodo_i), L = Math.hypot(n1.x - n0.x, n1.y - n0.y) || 1;
+    return [(n1.x - n0.x) / L, (n1.y - n0.y) / L];
+  });
+  return (caso?.carichi_nodali || []).flatMap((q) => {
+    const nd = nodi.get(q.nodo); if (!nd) return [];
+    const aste = dirAste(q.nodo), out = [];
+    for (const [dx, dy] of [[Math.sign(q.Fx || 0), 0], [0, Math.sign(q.Fy || 0)]]) {
+      if (!dx && !dy) continue;
+      const k = (frecciaDalNodo(dx, dy, aste) ? 1 : -1) * S * 0.1;
+      out.push({ x0: nd.x, y0: nd.y, x1: nd.x + dx * k, y1: nd.y + dy * k });
+    }
+    return out;
+  });
+}
+
 function disegnaDiagramma(gruppo, modello, ris, comp, S, caso) {
   let max = 1e-12;
   for (const s of ris.sollecitazioni) for (const v of s[comp]) max = Math.max(max, Math.abs(v));
@@ -224,14 +245,8 @@ function disegnaDiagramma(gruppo, modello, ris, comp, S, caso) {
   // ingombro verticale (±0,044·S) più mezza etichetta supera H, quindi ha una tolleranza propria in y
   const coppie = (caso?.carichi_nodali || []).filter((q) => q.Mz).map((q) => nodi.get(q.nodo)).filter(Boolean);
   // D41 (23/12): anche le frecce delle forze nodali (lunghe S·0,1 dal nodo, vista.js) coprivano le etichette
-  // (C5: il «3» sotto la freccia di Fx); il segmento della freccia è un ostacolo
-  const frecceN = (caso?.carichi_nodali || []).flatMap((q) => {
-    const nd = nodi.get(q.nodo); if (!nd) return [];
-    const out = [];
-    if (q.Fx) out.push({ x0: nd.x - Math.sign(q.Fx) * S * 0.1, x1: nd.x, y0: nd.y, y1: nd.y });
-    if (q.Fy) out.push({ x0: nd.x, x1: nd.x, y0: nd.y - Math.sign(q.Fy) * S * 0.1, y1: nd.y });
-    return out;
-  });
+  // (C5: il «3» sotto la freccia di Fx); il segmento della freccia, dal lato in cui è disegnata, è un ostacolo
+  const frecceN = segmentiFrecceNodali(modello, caso, nodi, S);
   const suFreccia = (e) => frecceN.some((f) => e.x > Math.min(f.x0, f.x1) - W / 2 && e.x < Math.max(f.x0, f.x1) + W / 2
     && e.y > Math.min(f.y0, f.y1) - H / 2 && e.y < Math.max(f.y0, f.y1) + H / 2);
   const urta = (e) => posate.some((p) => Math.abs(p.x - e.x) < W && Math.abs(p.y - e.y) < H)

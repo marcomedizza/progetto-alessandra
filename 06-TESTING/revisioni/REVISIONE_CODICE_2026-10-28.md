@@ -732,3 +732,14 @@ Il lavoro del 26/11 era pronto ma non è stato inviato al remoto prima della sos
 D41 (etichette di C5) è nell'elenco dei difetti di `flusso.md`: valori corretti, posizione da migliorare.
 
 **Punti aperti**: 8 (in attesa di Marco).
+
+
+**Revisione del 23/12** (Marisa)
+
+| # | File | Osservazione | Gravità | Esito |
+|---|---|---|---|---|
+| D41 | `02-FRONTEND-3D/risultati.js` | Riletta la modifica del 23/12 (ab59ee9). Il grado dei nodi conta le aste che vi arrivano; la soglia `>= 2` vale per ogni nodo con almeno due aste, quindi anche per un semplice angolo di portale, non solo per i nodi «affollati». È voluto: anche in un angolo le etichette delle due aste si sovrappongono. Valori invariati, cambia solo la posizione | — | chiuso 23/12 |
+| 180 | `02-FRONTEND-3D/risultati.js`, ostacolo delle frecce nodali | La modifica D41 metteva l'ostacolo della freccia sempre dal lato opposto alla forza. `vista.js` (D34) invece sposta la freccia sul lato libero quando dietro il nodo c'è un'asta allineata, per esempio H in punta a una trave (C36, C39). In quel caso l'ostacolo cadeva sull'asta e la freccia vera restava scoperta | bassa (solo posizione delle etichette) | **chiuso 23/12**: `segmentiFrecceNodali` usa la stessa `frecciaDalNodo`, ora esportata da `vista.js`, per cui i due moduli non possono divergere. Prove 22–23 di `prove_risultati.mjs`; la 22 fallisce con il lato fisso di prima. Le 66 schermate degli scenari risultano identiche a quelle del mattino: la correzione non cambia nessun caso attuale |
+| 181 | `01-ARCHITETTURA/controlla_campi_epjson.py` | Il nuovo controllo usa un analizzatore del dizionario scritto apposta, verificato contro lo schema (881 oggetti, stesso numero di campi). Come il punto 178, dipende da file non salvati nel repository e non entra nelle prove giornaliere | — | osservazione |
+
+**Punti aperti**: 8 (in attesa di Marco).

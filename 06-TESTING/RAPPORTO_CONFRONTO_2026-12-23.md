@@ -70,4 +70,4 @@
 - Equilibrio globale 107 su 107; sovrapposizione 73 su 73 (34 funzioni su 34); README del solutore 10 blocchi su 10.
 - Ambiente: il percorso `--api` stampa un nuovo avviso di deprecazione di Starlette 1.7 sull'uso di `httpx` nel client di prova. Non cambia nessun valore. Inoltre `python3 -m pytest` non parte, perché pytest è installato per Python 3.13 e `python3` è il 3.11: le 48 prove sono state eseguite con `python3 03-BACKEND/servizio/test_app.py`.
 
-**Altre prove**: `test_app.py` 48; `prove_modifica.mjs` 8 e `prove_risultati.mjs` 21; `esegui_scenari.py` 17 su 17.
+**Altre prove**: `test_app.py` 48; `prove_modifica.mjs` 8 e `prove_risultati.mjs` 23 (prove 22–23 del punto 180); `esegui_scenari.py` 17 su 17, 66 schermate identiche prima e dopo il punto 180.

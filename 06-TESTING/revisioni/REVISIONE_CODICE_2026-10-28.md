@@ -743,3 +743,17 @@ D41 (etichette di C5) è nell'elenco dei difetti di `flusso.md`: valori corretti
 | 181 | `01-ARCHITETTURA/controlla_campi_epjson.py` | Il nuovo controllo usa un analizzatore del dizionario scritto apposta, verificato contro lo schema (881 oggetti, stesso numero di campi). Come il punto 178, dipende da file non salvati nel repository e non entra nelle prove giornaliere | — | osservazione |
 
 **Punti aperti**: 8 (in attesa di Marco).
+
+
+**Revisione del 24/12** (Marisa)
+
+| # | File | Osservazione | Gravità | Esito |
+|---|---|---|---|---|
+| 178, 181 | `01-ARCHITETTURA/prepara_schema_epjson.sh` | I due controlli epJSON dipendevano da file non salvati nel repository. Lo script li scarica a un tag fissato (`v26.2.0`) e rigenera lo schema: chiunque ottiene lo stesso risultato (42 nomi su 42, 482 campi su 482). Restano fuori dalle prove giornaliere, perché richiedono la rete e non riguardano il codice del prototipo. Lo script esegue codice scaricato: va lanciato solo con il tag fissato, non con un ramo | — | **chiusi 24/12** |
+| 179 | `04-FORTRAN-SOLVER/build.sh` | Tempi del 24/12: prova 3,93 s, rilascio 1,47 s; il 23/12 erano 1,11–1,45 s. Sorgente e opzioni sono invariati, quindi la variabilità è della macchina (punti 165, 168). Non serve altro controllo; i tempi si annotano solo se superano 10 s | — | **chiuso 24/12** come osservazione |
+| — | commit del 23/12 | Riletti 09435e3 (controllo dei campi), 15f8560 (punto 180), e883068 e a3542c6 (rapporti). Nessun nuovo difetto. In 15f8560 `vista.js` esporta ora `frecciaDalNodo`: la prova 5 la estrae ancora dal sorgente, con l'inizio `function frecciaDalNodo`, e funziona perché `export ` precede il testo cercato | — | osservazione |
+
+**Nota per il cruscotto**: i punti 178, 179 e 181 erano osservazioni, non difetti aperti; ora sono chiusi.
+
+**Punti aperti**: 8 (in attesa di Marco).
+

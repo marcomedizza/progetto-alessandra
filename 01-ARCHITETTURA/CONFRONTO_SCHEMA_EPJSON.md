@@ -411,6 +411,20 @@ Per `BuildingSurface:Detailed` le 371 voci del dizionario sono quindi 11 campi p
 
 Con questo controllo i nomi di oggetti (22/12) e di campi (23/12) usati nel documento sono confermati sul ramo `develop`. Restano da verificare la versione rilasciata da usare e il significato fisico dei campi, che il controllo dei nomi non prova.
 
+## Controllo del 24/12: versione rilasciata e schema riproducibile (Benedetta, Gabriella)
+
+**Risposta ai punti 178 e 181 della revisione**: i due controlli dipendevano da file non salvati nel repository. `prepara_schema_epjson.sh` scarica da raw.githubusercontent.com, al tag `v26.2.0` (commit `4bd7a1f`, letto con `git ls-remote` il 24/12), il dizionario e i tre file del generatore ufficiale. Poi esegue il generatore e stampa i due comandi di controllo. Nel repository non viene copiato nulla.
+
+**Dubbio dichiarato**: `v26.2.0` è il tag più recente senza suffisso (RC, IOFreeze). Il collegamento a GitHub di questo ambiente non dà accesso alle pagine delle versioni pubblicate di NREL/EnergyPlus, quindi non è verificato che il tag corrisponda alla versione distribuita.
+
+**Esito sulla 26.2.0**: 42 nomi di oggetti su 42 e 482 campi su 482, come su `develop`.
+
+**Differenze tra `develop` (21/12) e 26.2.0**:
+- 881 oggetti contro 880. Tre oggetti esistono solo in `develop` e due solo nella 26.2.0; nessuno è citato in questo documento;
+- 5 oggetti hanno campi diversi. L'unico citato è `ZoneControl:Thermostat`, dove cambia solo l'**ordine**: nella 26.2.0 la differenza fra temperatura di intervento e punto di regolazione è l'ultimo campo, in `develop` è il terzo. In epJSON i campi hanno un nome e l'ordine non conta. In un file IDF, dove i campi sono posizionali, un file scritto per una versione sarebbe letto male dall'altra.
+
+**Proposta**: un esportatore va scritto per una sola versione rilasciata, dichiarata nel file (`Version`), e in epJSON, non in IDF. Si propone la 26.2.0, da confermare con Marco quando si deciderà se installare EnergyPlus: la versione installata deve essere la stessa.
+
 ## Corrispondenza con lo schema dati v1.2
 
 | Schema v1.2 | Unità | epJSON | Unità | Relazione |
@@ -440,4 +454,4 @@ Proposta, da decidere con Marco:
 
 **Da verificare** prima di un esportatore:
 - ~~i nomi dei campi nello schema epJSON generato~~: verificati il 23/12 (482 campi su 482);
-- la versione rilasciata di EnergyPlus da usare, invece del ramo `develop`.
+- la versione rilasciata di EnergyPlus da usare, invece del ramo `develop`: proposta la 26.2.0 il 24/12, da confermare con Marco insieme all'installazione.

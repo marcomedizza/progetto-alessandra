@@ -178,6 +178,8 @@ Letti il 09/12 dal dizionario e dai sorgenti della documentazione (`group-locati
 | `ZoneControl:Thermostat` | 12 | zona o elenco di zone; programma del tipo di controllo (0 nessun termostato, 1 solo riscaldamento, 2 solo raffrescamento, 3 un solo valore per entrambi, 4 doppio punto di regolazione); differenza fra temperatura di intervento e punto di regolazione; fino a 4 coppie tipo-nome degli oggetti di regolazione | differenza 0 |
 | `ThermostatSetpoint:DualSetpoint` | 3 | nome; programma della temperatura di riscaldamento; programma della temperatura di raffrescamento | — |
 
+**Ordine dei campi (nota del 25/12)**: la tabella segue `develop`. Nella versione 26.2.0, proposta il 24/12, la differenza fra temperatura di intervento e punto di regolazione è l'ultimo dei 12 campi, dopo le 4 coppie tipo-nome. In epJSON non cambia nulla, perché i campi hanno un nome; in IDF cambia la posizione. Fra i 42 oggetti citati è l'unico con campi in ordine diverso tra le due versioni.
+
 **Corrispondenze**: nessuna con lo schema strutturale.
 
 **Nota per il modello energetico separato**: con l'impianto ideale (03/12) servono un `ZoneControl:Thermostat` di tipo 4 e un `ThermostatSetpoint:DualSetpoint` con due programmi orari (`Schedule:Compact`, 09/12). Per un calcolo con temperature interne costanti di 20 °C in riscaldamento e 26 °C in raffrescamento, i valori convenzionali italiani, basterebbero due programmi costanti. Resta da verificare che, con impianto ideale e termostato a doppio punto, il fabbisogno dinamico sia confrontabile con quello del calcolo mensile. Questo non è stato verificato.

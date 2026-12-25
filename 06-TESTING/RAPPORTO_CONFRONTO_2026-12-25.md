@@ -1,6 +1,6 @@
-# Rapporto di confronto del solutore — 24/12/2026
+# Rapporto di confronto del solutore — 25/12/2026
 
-**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 23/12
+**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 24/12
 
 **Calcolo**: telaio2d v0.4, **binario di rilascio** (`TELAIO2D_BIN`), con il convertitore v0.5; schema v1.2.
 
@@ -64,10 +64,10 @@
 | C52 Colonna a mensola, carichi globali e locali | 5 superati, 0 non superati | 0 | 0 |
 | C53 Mensola orizzontale percorsa da destra a sinistra, carichi assiali e locali | 5 superati, 0 non superati | 0 | 0 |
 
-**Novità del 24/12**
-- C1–C53 nei tre percorsi, con il binario di rilascio: 321 valori attesi, 0 non superati; uscite identiche al 23/12 (settimo giorno di fila).
-- Nessuna modifica al codice dopo il punto 180: le 66 schermate degli scenari sono identiche a quelle del 23/12 sera.
+**Novità del 25/12**
+- C1–C53 nei tre percorsi, con il binario di rilascio: 321 valori attesi, 0 non superati; uscite identiche al 24/12 (ottavo giorno di fila).
+- Nessuna modifica al codice dopo il punto 180: le 66 schermate degli scenari sono identiche a quelle del 24/12.
 - Equilibrio globale 107 su 107; sovrapposizione 73 su 73 (34 funzioni su 34); README del solutore 10 blocchi su 10.
 - Ambiente: l'avviso di deprecazione di Starlette 1.7 nel percorso `--api` persiste, senza effetto sui valori. Le 48 prove del servizio sono eseguite con `python3 03-BACKEND/servizio/test_app.py`.
 
-**Altre prove**: `test_app.py` 48; `prove_modifica.mjs` 8 e `prove_risultati.mjs` 23 (prove 22–23 del punto 180); `esegui_scenari.py` 17 su 17, 66 schermate identiche al 23/12.
+**Altre prove**: `test_app.py` 48; `prove_modifica.mjs` 8 e `prove_risultati.mjs` 23 (prove 22–23 del punto 180); `esegui_scenari.py` 17 su 17, 66 schermate identiche al 24/12.

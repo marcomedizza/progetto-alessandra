@@ -757,3 +757,13 @@ D41 (etichette di C5) è nell'elenco dei difetti di `flusso.md`: valori corretti
 
 **Punti aperti**: 8 (in attesa di Marco).
 
+
+**Revisione del 25/12** (Marisa)
+
+| # | File | Osservazione | Gravità | Esito |
+|---|---|---|---|---|
+| 182 | `01-ARCHITETTURA/prepara_schema_epjson.sh` | La variabile `EPLUS_VERSIONE` permette di scegliere un ramo al posto del tag, e allora si esegue codice scaricato che può cambiare da un giorno all'altro. La revisione del 24/12 raccomandava di usare solo il tag fissato. Lo script non è nelle prove giornaliere e non gira da solo, quindi basta la regola scritta | bassa | osservazione: usare `EPLUS_VERSIONE` solo con un tag |
+| — | commit del 24/12 e del 25/12 | Riletti 38cf815 e 2a4ced9 (epJSON), f2803ac e 4ee7cc3 (rapporti di confronto), 09a8f7a (revisione). Nessun difetto. La nota su `ZoneControl:Thermostat` è confermata dallo schema: è l'unico oggetto citato con campi in ordine diverso | — | osservazione |
+
+**Punti aperti**: 8 (in attesa di Marco).
+

@@ -767,3 +767,13 @@ D41 (etichette di C5) è nell'elenco dei difetti di `flusso.md`: valori corretti
 
 **Punti aperti**: 8 (in attesa di Marco).
 
+
+**Revisione del 26/12** (Marisa)
+
+| # | File | Osservazione | Gravità | Esito |
+|---|---|---|---|---|
+| — | commit del 25/12 e del 26/12 | Riletti 2a4ced9 e 2d0f0be (epJSON), 4ee7cc3 e c546357 (rapporti di confronto), 8e903ce (revisione), f7280d5 (scheda di Katia). Nessun difetto di codice: oggi non è cambiato codice del prototipo. Nella tabella del 26/12 le differenze tra versioni sono ricavate dai nomi dei campi, e il testo lo dichiara | — | osservazione |
+| — | `05-RICERCA/concorrenti.md` | Prima consegna del team business nel repository. I campi senza fonte sono marcati «non verificato» e non sono stati completati a memoria: è il comportamento corretto. Non è codice, quindi non ha prove | — | osservazione |
+
+**Punti aperti**: 8 (in attesa di Marco).
+

@@ -425,6 +425,18 @@ Con questo controllo i nomi di oggetti (22/12) e di campi (23/12) usati nel docu
 - 881 oggetti contro 880. Tre oggetti esistono solo in `develop` e due solo nella 26.2.0; nessuno è citato in questo documento;
 - 5 oggetti hanno campi diversi. L'unico citato è `ZoneControl:Thermostat`, dove cambia solo l'**ordine**: nella 26.2.0 la differenza fra temperatura di intervento e punto di regolazione è l'ultimo campo, in `develop` è il terzo. In epJSON i campi hanno un nome e l'ordine non conta. In un file IDF, dove i campi sono posizionali, un file scritto per una versione sarebbe letto male dall'altra.
 
+**Dettaglio sull'intero dizionario (26/12)**: fra gli 879 oggetti presenti in entrambe le versioni, solo 5 hanno campi diversi. Uno solo cambia l'ordine con gli stessi campi; gli altri quattro aggiungono, tolgono o rinominano campi:
+
+| Oggetto | Differenza (develop → 26.2.0) |
+|---|---|
+| ZoneControl:Thermostat | stessi 12 campi, ordine diverso (oggetto citato, vedi sopra) |
+| Fan:SystemModel | in `develop` 3 campi del funzionamento notturno (rendimenti e frazione del motore nel flusso d'aria); nella 26.2.0 un solo campo, la frazione di portata notturna |
+| Fan:ZoneExhaust | in `develop` 3 campi in più sul motore (frazione nel flusso, posizione delle perdite, zona delle perdite) |
+| FanPerformance:NightVentilation | nella 26.2.0 un campo in più, la portata massima |
+| ElectricLoadCenter:Storage:LiIonNMCBattery | rendimento in corrente continua: «di andata e ritorno» in `develop`, «di carica» nella 26.2.0 |
+
+I nomi degli oggetti estranei al progetto sono scritti senza apici, così i controlli non li considerano. Nessuno dei quattro riguarda l'impianto ideale, perché sono ventilatori e accumuli elettrici. Le descrizioni sono ricavate dai nomi dei campi nello schema; il loro significato non è stato letto nella documentazione.
+
 **Proposta**: un esportatore va scritto per una sola versione rilasciata, dichiarata nel file (`Version`), e in epJSON, non in IDF. Si propone la 26.2.0, da confermare con Marco quando si deciderà se installare EnergyPlus: la versione installata deve essere la stessa.
 
 ## Corrispondenza con lo schema dati v1.2

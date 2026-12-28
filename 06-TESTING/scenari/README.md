@@ -32,3 +32,5 @@ Durata circa 3 minuti.
 | `modello_grande.js` | modello da 9150 aste: tempi e memoria | errori di console |
 
 I controlli automatici non sostituiscono il controllo a vista delle schermate, obbligatorio dal 07/11 (difetto D20).
+
+**Confronto fra due esecuzioni (dal 28/12)**: `node 06-TESTING/scenari/confronta_schermate.js cartella_A cartella_B` confronta pixel per pixel le schermate con lo stesso nome. La soglia è 60 sulla somma dei tre canali. Lo script stampa solo le schermate diverse, con il riquadro dei pixel cambiati, ed esce con 1 se ce n'è almeno una. Serve a dimostrare che una modifica cambia solo ciò che deve: si esegue prima e dopo la modifica e si guardano a vista le schermate segnalate. Il 28/12 due esecuzioni consecutive hanno dato 66 schermate identiche, quindi le schermate sono riproducibili. Le schermate non stanno nel repository: dopo un cambio di contenitore la base di confronto va rifatta eseguendo gli scenari sul commit precedente alla modifica.

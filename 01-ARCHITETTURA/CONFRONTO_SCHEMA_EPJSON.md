@@ -437,6 +437,8 @@ Con questo controllo i nomi di oggetti (22/12) e di campi (23/12) usati nel docu
 
 I nomi degli oggetti estranei al progetto sono scritti senza apici, così i controlli non li considerano. Nessuno dei quattro riguarda l'impianto ideale, perché sono ventilatori e accumuli elettrici. Le descrizioni sono ricavate dai nomi dei campi nello schema; il loro significato non è stato letto nella documentazione.
 
+**Riproducibilità provata (28/12)**: in un contenitore nuovo, senza nessun file delle sessioni precedenti, `prepara_schema_epjson.sh` ha rigenerato lo schema in circa 4 s. I due controlli hanno dato di nuovo 42 nomi su 42 e 482 campi su 482. Il risultato quindi non dipende da file tenuti fuori dal repository.
+
 **Proposta**: un esportatore va scritto per una sola versione rilasciata, dichiarata nel file (`Version`), e in epJSON, non in IDF. Si propone la 26.2.0, da confermare con Marco quando si deciderà se installare EnergyPlus: la versione installata deve essere la stessa.
 
 ## Corrispondenza con lo schema dati v1.2

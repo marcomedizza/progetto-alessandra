@@ -777,3 +777,14 @@ D41 (etichette di C5) è nell'elenco dei difetti di `flusso.md`: valori corretti
 
 **Punti aperti**: 8 (in attesa di Marco).
 
+
+**Revisione del 28/12** (Marisa)
+
+| # | File | Osservazione | Gravità | Esito |
+|---|---|---|---|---|
+| 183 | strumenti di verifica | Il 27/12 la sessione è passata a un nuovo contenitore e si sono persi gli strumenti tenuti solo nella cartella temporanea: confronto pixel, verifica dei massimi di M e uscite dei giorni precedenti. Le verifiche dichiarate nei rapporti fino al 26/12 restano valide, ma non erano ripetibili da chi legge il repository | media (verifiche non riproducibili) | **chiuso 28/12**: `06-TESTING/scenari/confronta_schermate.js` (prova positiva e negativa) e `06-TESTING/casi/prova_massimi_m.py` con `02-FRONTEND-3D/prove_massimi_m.mjs`, inclusa nelle prove del servizio (49). La prova negativa ritrova l'errore di C8 del punto 176 |
+| — | commit del 26/12 | Riletti 2d0f0be, c546357 e f7280d5: nessun difetto | — | osservazione |
+| — | cruscotto | L'assegnazione di oggi cita come aperto il punto 7, chiuso nella settimana al 20/12. L'unico punto aperto è l'8 | — | osservazione |
+
+**Punti aperti**: 8 (in attesa di Marco).
+

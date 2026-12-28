@@ -52,7 +52,7 @@ Questo documento raccoglie le schede dei programmi concorrenti, una per programm
 - novità della versione 24: https://www.ingenio-web.it/articoli/nuova-versione-di-pro-sap-24-scopri-tutte-le-novita/
 - promozione di settembre 2024: https://www.ingenio-web.it/articoli/torna-lo-special-day-2si-pro-sap-e-pro-sam-ad-un-prezzo-imperdibile/
 
-**Osservazione per il posizionamento**, una deduzione da verificare: PRO_SAP copre materiali, verifiche e relazione di calcolo. Un programma che fa solo il telaio piano non lo sostituisce. Il nostro spazio è più stretto: un calcolo trasparente e verificabile a mano, legato alla parte energetica e acustica, che PRO_SAP non indica tra le sue funzioni.
+**Osservazione per il posizionamento**, una deduzione da verificare: PRO_SAP copre materiali, verifiche e relazione di calcolo. Un programma che fa solo il telaio piano non lo sostituisce. Il nostro spazio è più stretto: un calcolo trasparente e verificabile a mano, legato alla parte energetica e acustica. Nei risultati trovati PRO_SAP non la cita, ma non è verificato che non la offra con altri moduli o prodotti 2S.I.
 
 ## Prossime schede
 

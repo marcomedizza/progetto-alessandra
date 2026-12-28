@@ -581,6 +581,14 @@ def test_readme_del_solutore_allineato():
     assert prova_readme.main() == 0
 
 
+def test_massimi_m_interfaccia():
+    # Mariana, 28/12: il massimo di |M| mostrato dall'interfaccia (momentoMassimo) coincide entro lo 0,5 % con quello
+    # del riferimento campionato su 2001 punti, per ogni asta di ogni caso di carico (punti 172, 174, 176)
+    sys.path.insert(0, os.path.join(servizio.RADICE, "06-TESTING", "casi"))
+    import prova_massimi_m
+    assert prova_massimi_m.main() == 0
+
+
 def test_sovrapposizione_con_cedimenti():
     # Carla, 29/11: ogni combinazione (cedimenti compresi) coincide con un unico caso già scalato risolto dal Fortran
     sys.path.insert(0, os.path.join(servizio.RADICE, "04-FORTRAN-SOLVER"))

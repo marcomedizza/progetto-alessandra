@@ -30,6 +30,30 @@ Questo documento raccoglie le schede dei programmi concorrenti, una per programm
 
 **Osservazione per il posizionamento**, una deduzione da verificare: un concorrente gratuito per i telai piani rende difficile far pagare il solo calcolo 2D. Il valore del nostro programma dovrà venire dalle verifiche secondo le NTC e dal legame con la parte energetica e acustica, se si farà.
 
+## Scheda 2 — PRO_SAP (bozza del 28/12/2026)
+
+**Perché è pertinente**: è un programma italiano a elementi finiti per edifici, diffuso fra gli studi. Copre più del nostro prototipo, che oggi calcola solo telai piani.
+
+| Voce | Contenuto | Stato |
+|---|---|---|
+| Produttore | 2S.I. Software e Servizi per l'Ingegneria S.r.l., Ferrara | da risultato di ricerca |
+| Campo | edifici nuovi ed esistenti in cemento armato, acciaio, muratura e legno; ingegneria strutturale e geotecnica | da risultato di ricerca |
+| Struttura commerciale | moduli acquistabili singolarmente; esiste una versione base «LT» | da risultato di ricerca |
+| Funzioni citate | relazione di calcolo in Word, OpenOffice o con un editor proprio; piano di manutenzione nel modulo base; formato IFC (BIM); collegamento con IDEA StatiCa (PRO_IDEA) e con il motore di calcolo SAM II (PRO_SAM) | da risultato di ricerca |
+| Versione | la più recente citata è la 24.6.0 (giugno 2024); quella attuale **non è verificata** | da risultato di ricerca |
+| Versioni gratuite | per didattica e ricerca; secondo il produttore le versioni dimostrative hanno le stesse funzioni di quelle commerciali | da risultato di ricerca |
+| Prezzo | trovate solo promozioni datate: aggiornamento PRO_SAP LT più PRO_SAM a 500 € invece di 1200 € fino al 31/12/2019; sconto aggiuntivo del 15 % in una giornata promozionale di settembre 2024. Il listino attuale **non è verificato** | promozioni datate, non un listino |
+| Punti deboli rispetto al nostro progetto | — | **non valutati**: richiedono di provare il programma |
+
+**Fonti** (risultati di ricerca del 28/12/2026, pagine non lette direttamente):
+- scheda dell'azienda: https://www.lavoripubblici.it/azienda/2S-I-SOFTWARE-E-SERVIZI-PER-L-INGEGNERIA-S-R-L/798
+- scheda del prodotto: https://www.lavoripubblici.it/prodotti/PRO-SAP/890
+- versioni gratuite: https://www.ingenio-web.it/articoli/conosci-gia-le-versioni-free-di-pro-sap-e-pro-sam/
+- novità della versione 24: https://www.ingenio-web.it/articoli/nuova-versione-di-pro-sap-24-scopri-tutte-le-novita/
+- promozione di settembre 2024: https://www.ingenio-web.it/articoli/torna-lo-special-day-2si-pro-sap-e-pro-sam-ad-un-prezzo-imperdibile/
+
+**Osservazione per il posizionamento**, una deduzione da verificare: PRO_SAP copre materiali, verifiche e relazione di calcolo. Un programma che fa solo il telaio piano non lo sostituisce. Il nostro spazio è più stretto: un calcolo trasparente e verificabile a mano, legato alla parte energetica e acustica, che PRO_SAP non indica tra le sue funzioni.
+
 ## Prossime schede
 
 Restano da scegliere con Marco i programmi italiani per piccoli studi da confrontare. Il criterio proposto è scegliere i programmi effettivamente usati dagli studi della sua zona, perché la scelta dipende dal mercato locale e non va decisa a memoria.

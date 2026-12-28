@@ -1,6 +1,6 @@
-# Rapporto di confronto del solutore — 26/12/2026
+# Rapporto di confronto del solutore — 28/12/2026
 
-**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 25/12
+**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 26/12; il 27/12 non è stato prodotto
 
 **Calcolo**: telaio2d v0.4, **binario di rilascio** (`TELAIO2D_BIN`), con il convertitore v0.5; schema v1.2.
 
@@ -64,10 +64,11 @@
 | C52 Colonna a mensola, carichi globali e locali | 5 superati, 0 non superati | 0 | 0 |
 | C53 Mensola orizzontale percorsa da destra a sinistra, carichi assiali e locali | 5 superati, 0 non superati | 0 | 0 |
 
-**Novità del 26/12**
-- C1–C53 nei tre percorsi, con il binario di rilascio: 321 valori attesi, 0 non superati; uscite identiche al 25/12 (nono giorno di fila).
-- Nessuna modifica al codice dopo il punto 180: le 66 schermate degli scenari sono identiche a quelle del 25/12.
+**Novità del 28/12**
+- **Il 27/12 l'esecuzione si è interrotta** dopo la copia dell'archivio, perché la sessione è stata trasferita in un nuovo contenitore. Il rapporto del 27/12 non esiste.
+- **Nuovo contenitore**: gfortran 13.3.0 reinstallato; dipendenze del servizio installate dalle versioni fissate in `requirements.txt` (FastAPI 0.162.0). L'avviso di deprecazione di Starlette, comparso il 23/12, non c'è più: dipendeva dalle versioni più recenti presenti nel contenitore precedente, non dal codice.
+- C1–C53 nei tre percorsi, con il binario di rilascio: 321 valori attesi, 0 non superati; nessun «✗» nelle tre uscite. Le uscite del 26/12 stavano nella cartella temporanea e sono andate perse, quindi oggi non c'è il confronto riga per riga con il giorno prima.
 - Equilibrio globale 107 su 107; sovrapposizione 73 su 73 (34 funzioni su 34); README del solutore 10 blocchi su 10.
-- Ambiente: l'avviso di deprecazione di Starlette 1.7 nel percorso `--api` persiste, senza effetto sui valori. Le 48 prove del servizio sono eseguite con `python3 03-BACKEND/servizio/test_app.py`.
+- Nuova prova `prova_massimi_m.py`: massimi di |M| dell'interfaccia su 242 aste, entro lo 0,5 % del riferimento campionato su 2001 punti.
 
-**Altre prove**: `test_app.py` 48; `prove_modifica.mjs` 8 e `prove_risultati.mjs` 23 (prove 22–23 del punto 180); `esegui_scenari.py` 17 su 17, 66 schermate identiche al 25/12.
+**Altre prove**: `test_app.py` 49; `prove_modifica.mjs` 8 e `prove_risultati.mjs` 23; `esegui_scenari.py` 17 su 17. Le 66 schermate di due esecuzioni consecutive sono identiche (`confronta_schermate.js`); con il 26/12 non si confrontano, perché quelle schermate sono andate perse con il contenitore.

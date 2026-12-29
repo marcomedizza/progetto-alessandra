@@ -54,6 +54,30 @@ Questo documento raccoglie le schede dei programmi concorrenti, una per programm
 
 **Osservazione per il posizionamento**, una deduzione da verificare: PRO_SAP copre materiali, verifiche e relazione di calcolo. Un programma che fa solo il telaio piano non lo sostituisce. Il nostro spazio è più stretto: un calcolo trasparente e verificabile a mano, legato alla parte energetica e acustica. Nei risultati trovati PRO_SAP non la cita, ma non è verificato che non la offra con altri moduli o prodotti 2S.I.
 
+## Scheda 3 — Sismicad (bozza del 29/12/2026)
+
+**Perché è pertinente**: è un programma italiano di progettazione strutturale con verifiche normative in ambito sismico, nella stessa fascia di PRO_SAP.
+
+| Voce | Contenuto | Stato |
+|---|---|---|
+| Produttore | Concrete S.r.l., Padova, fondata nel 1989 | da risultato di ricerca |
+| Campo | strutture in cemento armato, acciaio, muratura e legno; verifiche normative in ambito sismico | da risultato di ricerca |
+| Versione | 13, poi 13.1 nella distribuzione «2025B»; quella attuale **non è verificata** | da risultato di ricerca |
+| Funzioni citate | nuova interfaccia e vista 3D prospettica nella versione 13; scambio BIM con IFC e SAF; collegamento con altri prodotti Concrete: Presfle+ (verifiche di sezione), Thermocad (verifica al fuoco), Mandoc (piani di manutenzione) | da risultato di ricerca |
+| Licenza | dalla versione 13 protezione su cloud al posto della chiave USB e dell'attivazione locale | da risultato di ricerca |
+| Prova | versione di prova gratuita offerta in passato (per esempio la 12.15); quella attuale **non è verificata** | da risultato di ricerca |
+| Prezzo e moduli | — | **non verificati**: i risultati non riportano listini né l'elenco ufficiale dei moduli |
+| Punti deboli rispetto al nostro progetto | — | **non valutati** |
+
+**Fonti** (risultati di ricerca del 29/12/2026, pagine non lette direttamente):
+- versione 13: https://www.ingenio-web.it/articoli/sismicad-13-l-evoluzione-nella-progettazione-strutturale/
+- scheda tecnica: https://ingenio-web.it/files/scheda-tecnica-sismicad.pdf
+- versione 13.1: https://www.ingenio-web.it/pdfs/sismicad-13-1-innovazione-continua-per-progettare-il-futuro.pdf
+- prova gratuita della 12.15: https://www.ingenio-web.it/articoli/software-di-calcolo-strutturale-le-novita-di-sismicad-12-15-disponibili-anche-in-prova-gratuita/
+- azienda: https://ediltecnico.it/aziende/concrete-srl
+
+**Nota**: Thermocad (verifica al fuoco) tocca il campo della resistenza al fuoco con modelli semplificati, che lo studio di Marco già tratta. Se il nostro programma vorrà coprirlo, Sismicad è il riferimento da studiare. È una deduzione, non verificata sulle funzioni di Thermocad.
+
 ## Prossime schede
 
 Restano da scegliere con Marco i programmi italiani per piccoli studi da confrontare. Il criterio proposto è scegliere i programmi effettivamente usati dagli studi della sua zona, perché la scelta dipende dal mercato locale e non va decisa a memoria.

@@ -583,7 +583,8 @@ def test_readme_del_solutore_allineato():
 
 def test_massimi_m_interfaccia():
     # Mariana, 28/12: il massimo di |M| mostrato dall'interfaccia (momentoMassimo) coincide entro lo 0,5 % con quello
-    # del riferimento campionato su 2001 punti, per ogni asta di ogni caso di carico (punti 172, 174, 176)
+    # del riferimento campionato su 2001 punti, per ogni asta di ogni caso e combinazione (301 aste dal 29/12;
+    # punti 172, 174, 176)
     sys.path.insert(0, os.path.join(servizio.RADICE, "06-TESTING", "casi"))
     import prova_massimi_m
     assert prova_massimi_m.main() == 0

@@ -16,7 +16,8 @@ const [forzeConcentrate, momentoMassimo] = new Function(corpo + '; return [forze
 const dati = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 const out = [];
 for (const d of dati) {
-  const forze = forzeConcentrate(d.modello, d.modello.casi_di_carico.find((c) => c.id === d.caso));
+  // per una combinazione, il caso con i carichi moltiplicati, come casoEffettivo di app.js
+  const forze = forzeConcentrate(d.modello, d.caso_effettivo);
   for (const s of d.sollecitazioni) {
     out.push({ file: d.file, caso: d.caso, asta: s.asta, interfaccia: momentoMassimo(s, forze.get(s.asta) || []),
       fitto: d.fitto[String(s.asta)] });

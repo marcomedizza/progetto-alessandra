@@ -788,3 +788,14 @@ D41 (etichette di C5) è nell'elenco dei difetti di `flusso.md`: valori corretti
 
 **Punti aperti**: 8 (in attesa di Marco).
 
+
+**Revisione del 29/12** (Marisa)
+
+| # | File | Osservazione | Gravità | Esito |
+|---|---|---|---|---|
+| 184 | `06-TESTING/casi/prova_massimi_m.py` | Per le combinazioni la prova somma i diagrammi del riferimento con i coefficienti. È lecito perché il solutore è lineare, e la prova verifica che le ascisse dei casi coincidano. Ricostruisce le forze concentrate come `casoEffettivo` di `app.js`, cioè P per il coefficiente; i casi con coefficiente nullo sono esclusi. Limite: non prova `casoEffettivo` stesso, che resta coperto dagli scenari. Risultato: 301 aste, coerente con il 23/12 (0,375 % contro 0,37 %) | — | osservazione |
+| — | rapporto di confronto | Le impronte SHA-256 permettono il confronto fra giorni anche dopo un cambio di contenitore. Cambiano se cambia anche solo un numero dell'uscita, quindi un'impronta diversa va spiegata leggendo le uscite | — | osservazione |
+| — | commit del 28/12 | Riletti 4936ed4, a614f0e, 77e7e36, 2207b71, b78486c e 8206498: nessun difetto | — | osservazione |
+
+**Punti aperti**: 8 (in attesa di Marco).
+

@@ -1,6 +1,6 @@
-# Rapporto di confronto del solutore — 29/12/2026
+# Rapporto di confronto del solutore — 30/12/2026
 
-**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 28/12
+**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 29/12
 
 **Calcolo**: telaio2d v0.4, **binario di rilascio** (`TELAIO2D_BIN`), con il convertitore v0.5; schema v1.2.
 
@@ -64,17 +64,16 @@
 | C52 Colonna a mensola, carichi globali e locali | 5 superati, 0 non superati | 0 | 0 |
 | C53 Mensola orizzontale percorsa da destra a sinistra, carichi assiali e locali | 5 superati, 0 non superati | 0 | 0 |
 
-**Novità del 29/12**
-- C1–C53 nei tre percorsi, con il binario di rilascio: 321 valori attesi, 0 non superati. Le tre uscite sono identiche byte per byte a quelle del 28/12.
-- **Impronte delle uscite** (SHA-256, primi 16 caratteri), scritte qui da oggi perché il confronto con il giorno prima resti possibile anche dopo un cambio di contenitore. Ogni uscita è `verifica_casi.py` in quella modalità, eseguito in `06-TESTING/casi`:
+**Novità del 30/12**
+- C1–C53 nei tre percorsi, con il binario di rilascio: 321 valori attesi, 0 non superati.
+- Impronte SHA-256 (primi 16 caratteri) identiche a quelle del 29/12, quindi uscite identiche byte per byte:
 
-| Modalità | Impronta 29/12 |
-|---|---|
-| riferimento | `2ee1107720395c9c` |
-| `--fortran` | `466a8f2a14b65ff1` |
-| `--api` | `2e4602a508326738` |
+| Modalità | 29/12 | 30/12 |
+|---|---|---|
+| riferimento | `2ee1107720395c9c` | `2ee1107720395c9c` |
+| `--fortran` | `466a8f2a14b65ff1` | `466a8f2a14b65ff1` |
+| `--api` | `2e4602a508326738` | `2e4602a508326738` |
 
-- Equilibrio globale 107 su 107; sovrapposizione 73 su 73 (34 funzioni su 34); README del solutore 10 blocchi su 10.
-- `prova_massimi_m.py` estesa alle combinazioni: 301 aste su 301 in 107 casi e combinazioni, scarto massimo 0,375 %.
+- Equilibrio globale 107 su 107; sovrapposizione 73 su 73 (34 funzioni su 34); README del solutore 10 blocchi su 10; massimi di M 301 aste su 301, scarto massimo 0,375 %.
 
-**Altre prove**: `test_app.py` 49; `prove_modifica.mjs` 8 e `prove_risultati.mjs` 23; `esegui_scenari.py` 17 su 17, 66 schermate identiche al 28/12 (`confronta_schermate.js`).
+**Altre prove**: `test_app.py` 49; `prove_modifica.mjs` 8 e `prove_risultati.mjs` 23; `esegui_scenari.py` 17 su 17, 66 schermate identiche al 29/12 (`confronta_schermate.js`).

@@ -799,3 +799,14 @@ D41 (etichette di C5) è nell'elenco dei difetti di `flusso.md`: valori corretti
 
 **Punti aperti**: 8 (in attesa di Marco).
 
+
+**Revisione del 30/12** (Marisa)
+
+| # | File | Osservazione | Gravità | Esito |
+|---|---|---|---|---|
+| — | commit del 29/12 | Riletti 750cff8, 60ad871 e 86d39a2: nessun difetto. In 750cff8 i carichi concentrati di una combinazione hanno P moltiplicato per il coefficiente, come in `casoEffettivo` di `app.js` | — | osservazione |
+| — | `05-RICERCA/licenze_componenti.md` (bc14bc9) | Le licenze di httpx e Playwright sono lette dai file dei pacchetti installati, non dedotte; sono strumenti di prova che non entrano nel programma distribuito | — | osservazione |
+| — | `05-RICERCA/concorrenti.md` | Nella scheda MIDAS Gen il prezzo trovato è dichiarato non attendibile e non usato. È corretto non riportarlo come dato | — | osservazione |
+
+**Punti aperti**: 8 (in attesa di Marco).
+

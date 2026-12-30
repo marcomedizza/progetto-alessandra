@@ -78,6 +78,27 @@ Questo documento raccoglie le schede dei programmi concorrenti, una per programm
 
 **Nota**: Thermocad (verifica al fuoco) tocca il campo della resistenza al fuoco con modelli semplificati, che lo studio di Marco già tratta. Se il nostro programma vorrà coprirlo, Sismicad è il riferimento da studiare. È una deduzione, non verificata sulle funzioni di Thermocad.
 
+## Scheda 4 — MIDAS Gen (bozza del 30/12/2026)
+
+**Perché è pertinente**: è un programma straniero (MIDAS IT, Corea del Sud) a elementi finiti per edifici e strutture generiche, usato anche in Italia e nelle università italiane.
+
+| Voce | Contenuto | Stato |
+|---|---|---|
+| Produttore | MIDAS IT | da risultato di ricerca |
+| Campo | analisi e progetto di edifici e strutture generiche, modellazione 3D, verifiche sismiche, codici di progetto internazionali | da risultato di ricerca |
+| Distribuzione in Italia | Harpaceas (Milano) pubblica una scheda tecnica italiana di midas nGen; che sia il distributore ufficiale **non è verificato** | da risultato di ricerca |
+| Licenze accademiche | il Politecnico di Milano ha una pagina per le licenze MIDAS destinate al proprio personale | da risultato di ricerca |
+| Prezzo | un sito di confronto prezzi cita 100 000 dollari per «Midas Gen Plus», con un anno di assistenza; la fonte **non è attendibile** e il dato non va usato | **non verificato** |
+| Punti deboli citati | una recensione di un utente segnala un'interfaccia poco semplice; è un giudizio singolo, non una valutazione | da risultato di ricerca |
+| Punti deboli rispetto al nostro progetto | — | **non valutati** |
+
+**Fonti** (risultati di ricerca del 30/12/2026, pagine non lette direttamente):
+- prodotto: https://archiexpo.com/prod/midasit/product-60379-162571.html
+- scheda italiana di Harpaceas: https://www.harpaceas.it/hubfs/MidasNgen.pdf
+- licenze del Politecnico di Milano: https://www.software.polimi.it/midas-software/?lang=en
+- recensioni: https://www.capterra.ie/software/217276/midas-gen
+- prezzo, fonte non attendibile: https://www.spendbase.co/it/?p=27083
+
 ## Prossime schede
 
 Restano da scegliere con Marco i programmi italiani per piccoli studi da confrontare. Il criterio proposto è scegliere i programmi effettivamente usati dagli studi della sua zona, perché la scelta dipende dal mercato locale e non va decisa a memoria.

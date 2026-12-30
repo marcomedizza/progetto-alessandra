@@ -88,6 +88,18 @@ Un componente di pydantic-core offre la scelta «MIT o Apache 2.0 o LGPL 2.1+»:
 
 Le versioni delle dipendenze sono ora fissate in `03-BACKEND/servizio/requirements.txt`.
 
+## Strumenti di prova e di controllo, non distribuiti (aggiunta del 30/12/2026, Veronica)
+
+Servono solo per le prove e i controlli, non entrano nel programma distribuito e non creano obblighi verso gli utenti. Sono elencati per completezza, perché dopo il 02/11 la tabella non era stata aggiornata.
+
+| Componente | Versione | Uso | File letto | Licenza | Titolare | Esito |
+|---|---|---|---|---|---|---|
+| httpx | 0.29.0 | client delle prove del servizio (`test_app.py`) | `licenses/LICENSE.md` del pacchetto installato | BSD 3 clausole | Encode OSS Ltd, 2019 | compatibile |
+| Playwright (Node) | 1.63.0 | scenari e confronto delle schermate (`06-TESTING/scenari`) | `LICENSE` e `NOTICE` del pacchetto installato | Apache 2.0, con codice derivato da Puppeteer (Apache 2.0) | Microsoft Corporation | compatibile |
+| Generatore dello schema epJSON e dizionario di EnergyPlus | tag v26.2.0 | controlli dei nomi in `01-ARCHITETTURA` | — | stessa licenza di EnergyPlus, sotto «Componenti previsti» | NREL e collaboratori | compatibile: scaricati a ogni uso da `prepara_schema_epjson.sh`, mai copiati nel repository |
+
+Le versioni sono quelle del contenitore del 30/12. Le dipendenze dirette del servizio (FastAPI, Uvicorn, jsonschema, jsonschema-rs) restano quelle fissate in `03-BACKEND/servizio/requirements.txt` e lette sopra.
+
 ## Componenti previsti
 
 | Componente | Uso previsto | Licenza | Nota | Esito |

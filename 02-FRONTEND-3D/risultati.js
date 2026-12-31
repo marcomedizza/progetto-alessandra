@@ -142,6 +142,31 @@ export function momentoMassimo(s, forzeAsta = []) {
   return Math.abs(massimoAsta(s, forzeAsta).v);
 }
 
+// Punto 185 (Mariana, 31/12): |V| o |N| massimo di un'asta. Nel punto di una forza concentrata il diagramma ha un
+// solo valore, quello a sinistra del salto: il valore a destra mancava e la tabella poteva sottostimare il massimo
+// (C43, combinazione TOT: 4,5 kN invece di 6,0 kN). Il valore a destra si stima estrapolando i campioni seguenti:
+// con tre campioni (parabola) è esatto per i carichi uniformi e trapezoidali, con due (retta) per quelli uniformi.
+// I campioni usati non devono contenere altre forze concentrate.
+export function valoreMassimo(s, k, forzeAsta = []) {
+  const x = s.x, v = s[k], n = x.length;
+  let max = 0;
+  for (const y of v) max = Math.max(max, Math.abs(y));
+  const forza = (lo, hi) => forzeAsta.some((p) => p > lo + 1e-9 && p <= hi + 1e-9);
+  for (let i = 1; i < n - 2; i++) {
+    if (!forzeAsta.some((p) => Math.abs(p - x[i]) < 1e-9)) continue;
+    const m = i + 3 < n && !forza(x[i], x[i + 3]) ? 3 : (!forza(x[i], x[i + 2]) ? 2 : 0);
+    if (!m) continue;
+    let y = 0;
+    for (let j = 1; j <= m; j++) {
+      let l = 1;
+      for (let h = 1; h <= m; h++) if (h !== j) l *= (x[i] - x[i + h]) / (x[i + j] - x[i + h]);
+      y += l * v[i + j];
+    }
+    max = Math.max(max, Math.abs(y));
+  }
+  return max;
+}
+
 // D41, punto 180 (Marisa, 23/12): segmenti delle frecce delle forze nodali, dallo stesso lato in cui vista.js le
 // disegna. Con frecciaDalNodo (D34) la freccia passa sul lato libero quando dietro il nodo c'è un'asta allineata
 // (H in punta a una trave): l'ostacolo va lì, non sull'asta. nodi: Map id → {x, y}; lunghezza S·0,1 come in vista.js
@@ -327,8 +352,8 @@ export function tabellaRisultati(modello, ris, caso) {
   h += '</tbody></table><p></p><table><thead><tr><th>Asta</th><th class="num">|M| max</th><th class="num">|V| max</th><th class="num">|N| max</th></tr></thead><tbody>';
   const forze = forzeConcentrate(modello, caso);
   for (const s of perAsta) {
-    const mx = (k) => Math.max(...s[k].map(Math.abs));
-    h += `<tr><td>${s.asta}</td><td class="num">${fmt(momentoMassimo(s, forze.get(s.asta) || []))}</td><td class="num">${fmt(mx('V'))}</td><td class="num">${fmt(mx('N'))}</td></tr>`;
+    const fa = forze.get(s.asta) || [];
+    h += `<tr><td>${s.asta}</td><td class="num">${fmt(momentoMassimo(s, fa))}</td><td class="num">${fmt(valoreMassimo(s, 'V', fa))}</td><td class="num">${fmt(valoreMassimo(s, 'N', fa))}</td></tr>`;
   }
   // spostamento massimo lungo le aste, non solo nei nodi (D14): 21 punti per asta della deformata esatta
   let best = { d: -1 };

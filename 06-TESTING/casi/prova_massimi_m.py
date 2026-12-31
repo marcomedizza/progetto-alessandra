@@ -51,7 +51,9 @@ def somma(diagrammi, coeff):
 
 def voce(f, modello, caso, normale, fitto):
     return {"file": os.path.basename(f), "caso": caso["id"], "modello": modello, "caso_effettivo": caso,
-            "sollecitazioni": normale, "fitto": {str(s["asta"]): max(abs(m) for m in s["M"]) for s in fitto}}
+            "sollecitazioni": normale, "fitto": {str(s["asta"]): max(abs(m) for m in s["M"]) for s in fitto},
+            "fittoV": {str(s["asta"]): max(abs(v) for v in s["V"]) for s in fitto},
+            "fittoN": {str(s["asta"]): max(abs(v) for v in s["N"]) for s in fitto}}
 
 
 def main():
@@ -91,7 +93,20 @@ def main():
         print(f"✗ {r['file']} caso {r['caso']} asta {r['asta']}: interfaccia {r['interfaccia']:.4f}, fitto {r['fitto']:.4f}")
     print(f"Massimi di |M|: {len(righe) - len(errori)} aste su {len(righe)} ({len(dati)} casi e combinazioni) entro lo 0,5 %; "
           f"scarto massimo {scarto * 100:.3f} %")
-    print("ESITO:", "tutti i controlli superati" if not errori else f"{len(errori)} aste fuori tolleranza")
+    # |V| e |N| (punto 185, 31/12): valoreMassimo di risultati.js, con il valore a destra delle forze concentrate
+    for k, kf in (("V", "fittoV"), ("N", "fittoN")):
+        err_k, sc_k = [], 0.0
+        for r in righe:
+            d = abs(r[k] - r[kf])
+            if r[kf] > TOLL_ABS:
+                sc_k = max(sc_k, d / r[kf])
+            if d > max(TOLL_REL * r[kf], TOLL_ABS):
+                err_k.append(r)
+        for r in err_k:
+            print(f"✗ |{k}| {r['file']} caso {r['caso']} asta {r['asta']}: interfaccia {r[k]:.4f}, fitto {r[kf]:.4f}")
+        print(f"Massimi di |{k}|: {len(righe) - len(err_k)} aste su {len(righe)} entro lo 0,5 %; scarto massimo {sc_k * 100:.3f} %")
+        errori += err_k
+    print("ESITO:", "tutti i controlli superati" if not errori else f"{len(errori)} massimi fuori tolleranza")
     return 1 if errori else 0
 
 

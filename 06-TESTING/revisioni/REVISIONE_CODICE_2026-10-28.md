@@ -810,3 +810,13 @@ D41 (etichette di C5) è nell'elenco dei difetti di `flusso.md`: valori corretti
 
 **Punti aperti**: 8 (in attesa di Marco).
 
+
+**Revisione del 31/12** (Marisa)
+
+| # | File | Osservazione | Gravità | Esito |
+|---|---|---|---|---|
+| 185 | `02-FRONTEND-3D/risultati.js`, `tabellaRisultati` | La prova dei massimi, estesa a \|V\| e \|N\|, ha trovato 3 aste in cui la tabella sottostimava il massimo: C43 TOT, \|V\| 4,50 invece di 6,0 kN (−25 %); C46 TOT, \|V\| 3,94 invece di 5,0; C44 TOT, \|N\| 2,40 invece di 3,0. Causa: nel punto di una forza concentrata il diagramma ha un solo valore, quello a sinistra del salto. La tabella prendeva il massimo dei soli campioni. Correzione (Mariana): `valoreMassimo` stima il valore a destra estrapolando i campioni seguenti (parabola su 3, retta su 2, senza altre forze in mezzo). Esito: 301 aste su 301 per \|V\| e \|N\|, scarto massimo 0,1 %, che è il passo del campionamento fitto | alta: errore a sfavore di sicurezza | chiuso per la tabella |
+| 185 bis | diagrammi disegnati di V e N | Lo stesso valore mancante fa disegnare il salto come un segmento inclinato fra la forza e il campione seguente. La correzione giusta è nell'uscita del solutore: due valori nel punto della forza, a sinistra e a destra. Cambia però il formato dei risultati, i tre percorsi e i file attesi, quindi la decide Marco | media | aperto |
+
+**Punti aperti**: 8 e 185 bis (in attesa di Marco).
+

@@ -11,7 +11,7 @@ const qui = path.dirname(fileURLToPath(import.meta.url));
 const src = fs.readFileSync(path.join(qui, 'risultati.js'), 'utf8');
 const corpo = src.slice(src.indexOf('export function massimoInterno'), src.indexOf('export function segmentiFrecceNodali'))
   .replaceAll('export ', '');
-const [forzeConcentrate, momentoMassimo] = new Function(corpo + '; return [forzeConcentrate, momentoMassimo];')();
+const [forzeConcentrate, momentoMassimo, valoreMassimo] = new Function(corpo + '; return [forzeConcentrate, momentoMassimo, valoreMassimo];')();
 
 const dati = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 const out = [];
@@ -19,8 +19,10 @@ for (const d of dati) {
   // per una combinazione, il caso con i carichi moltiplicati, come casoEffettivo di app.js
   const forze = forzeConcentrate(d.modello, d.caso_effettivo);
   for (const s of d.sollecitazioni) {
+    // |V| e |N| come in tabellaRisultati (punto 185, 31/12)
+    const mx = (k) => valoreMassimo(s, k, forze.get(s.asta) || []);
     out.push({ file: d.file, caso: d.caso, asta: s.asta, interfaccia: momentoMassimo(s, forze.get(s.asta) || []),
-      fitto: d.fitto[String(s.asta)] });
+      fitto: d.fitto[String(s.asta)], V: mx('V'), N: mx('N'), fittoV: d.fittoV[String(s.asta)], fittoN: d.fittoN[String(s.asta)] });
   }
 }
 console.log(JSON.stringify(out));

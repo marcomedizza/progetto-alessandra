@@ -99,6 +99,25 @@ Questo documento raccoglie le schede dei programmi concorrenti, una per programm
 - recensioni: https://www.capterra.ie/software/217276/midas-gen
 - prezzo, fonte non attendibile: https://www.spendbase.co/it/?p=27083
 
+## Scheda 5 — ETABS (bozza del 31/12/2026)
+
+**Perché è pertinente**: è un riferimento internazionale per l'analisi degli edifici multipiano.
+
+| Voce | Contenuto | Stato |
+|---|---|---|
+| Produttore | Computers and Structures, Inc. (CSI) | da risultato di ricerca |
+| Campo | «sviluppato specificamente per edifici multipiano commerciali e residenziali», come torri per uffici, abitazioni e ospedali (dichiarazione del produttore) | da risultato di ricerca |
+| Edizione «Ultimate» | analisi non lineare nel tempo, instabilità, costruzione per fasi, isolamento sismico | da un rivenditore non ufficiale, **non verificato** |
+| Prezzo | CSI America pubblica un listino in dollari, con licenza e manutenzione annuale; l'estratto non permette di attribuire con certezza la cifra a ETABS | **non verificato** |
+| Distributore italiano | non trovato nei risultati | **non verificato** |
+| Punti deboli rispetto al nostro progetto | — | **non valutati** |
+
+**Fonti** (risultati di ricerca del 31/12/2026, pagine non lette direttamente):
+- listino di CSI America: https://csiamerica.com/sales
+- rivenditore europeo: https://nordics.construsoft.com/etabs
+
+Un sito che vende licenze «a vita» con forti sconti è stato escluso, perché non è un canale ufficiale.
+
 ## Prossime schede
 
 Restano da scegliere con Marco i programmi italiani per piccoli studi da confrontare. Il criterio proposto è scegliere i programmi effettivamente usati dagli studi della sua zona, perché la scelta dipende dal mercato locale e non va decisa a memoria.

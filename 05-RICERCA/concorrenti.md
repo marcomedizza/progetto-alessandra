@@ -118,6 +118,25 @@ Questo documento raccoglie le schede dei programmi concorrenti, una per programm
 
 Un sito che vende licenze «a vita» con forti sconti è stato escluso, perché non è un canale ufficiale.
 
+## Scheda 6 — Autodesk Robot Structural Analysis Professional (bozza del 01/01/2027)
+
+**Perché è pertinente**: è il programma di calcolo di Autodesk, integrato con Revit attraverso il BIM.
+
+| Voce | Contenuto | Stato |
+|---|---|---|
+| Produttore | Autodesk | da risultato di ricerca |
+| Vendita | solo dentro la raccolta «AEC Collection» (architettura, ingegneria e costruzioni), non da solo; per l'uso saltuario c'è il pagamento a consumo («Flex») | da risultato di ricerca |
+| Prezzo | la pagina britannica indicherebbe per la raccolta 1 690 all'anno, 210 al mese e 4 565 per tre anni, in dollari secondo il riassunto; la valuta di una pagina britannica in dollari è dubbia e l'importo in euro non c'è | **non verificato** |
+| Funzioni citate | analisi statica, non lineare, di instabilità, dinamica, modale e sismica; verifiche di acciaio, legno e calcestruzzo secondo le norme regionali; scambio con Revit | da risultato di ricerca |
+| Prova | 30 giorni gratuiti | da risultato di ricerca |
+| Punti deboli rispetto al nostro progetto | — | **non valutati** |
+
+**Fonti** (risultati di ricerca del 01/01/2027, pagine non lette direttamente):
+- https://www.autodesk.com/uk/products/robot-structural-analysis/overview?panel=buy
+- https://www.autodesk.com/products/robot-structural-analysis
+
+**Nota**: se il prezzo fosse confermato, il prodotto si compra solo con tutta la raccolta; un confronto di prezzo con il nostro programma andrebbe fatto sulla raccolta, non sul singolo prodotto.
+
 ## Prossime schede
 
 Restano da scegliere con Marco i programmi italiani per piccoli studi da confrontare. Il criterio proposto è scegliere i programmi effettivamente usati dagli studi della sua zona, perché la scelta dipende dal mercato locale e non va decisa a memoria.

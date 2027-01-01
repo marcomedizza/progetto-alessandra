@@ -820,3 +820,14 @@ D41 (etichette di C5) è nell'elenco dei difetti di `flusso.md`: valori corretti
 
 **Punti aperti**: 8 e 185 bis (in attesa di Marco).
 
+
+**Revisione del 01/01** (Marisa)
+
+| # | File | Osservazione | Gravità | Esito |
+|---|---|---|---|---|
+| 186 | `02-FRONTEND-3D/risultati.js`, `disegnaDiagramma` | Le etichette del massimo interno di V e N avevano lo stesso difetto del punto 185: prendevano il campione più grande e non il valore a destra di una forza concentrata (C43: 4,5 invece di −6,0). Ora usano `estremoValore`, la stessa funzione della tabella, che dà anche ascissa e segno. L'etichetta sta nel punto della forza; il segmento inclinato del disegno resta il punto 185 bis | alta: valore letto sul disegno a sfavore di sicurezza | chiuso |
+| — | `prove_risultati.mjs` | Prove 24–27 di `estremoValore`: salto di C43 (−6,0 a 2 m); senza la forza nell'elenco resta il massimo dei campioni; parabola esatta (−8, dove la retta darebbe −10); nessuna estrapolazione su campioni che contengono un'altra forza | — | osservazione |
+| — | commit del 31/12 | Riletti bbdf3f4, f9bccbd, 2218149 e 3841c76: nessun difetto oltre al punto 186, emerso rileggendo f9bccbd | — | osservazione |
+
+**Punti aperti**: 8 e 185 bis (in attesa di Marco).
+

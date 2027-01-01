@@ -147,10 +147,11 @@ export function momentoMassimo(s, forzeAsta = []) {
 // (C43, combinazione TOT: 4,5 kN invece di 6,0 kN). Il valore a destra si stima estrapolando i campioni seguenti:
 // con tre campioni (parabola) è esatto per i carichi uniformi e trapezoidali, con due (retta) per quelli uniformi.
 // I campioni usati non devono contenere altre forze concentrate.
-export function valoreMassimo(s, k, forzeAsta = []) {
+// Dal 01/01 (Mariana) la stessa ricerca dà anche ascissa e segno del valore, per le etichette del disegno.
+export function estremoValore(s, k, forzeAsta = []) {
   const x = s.x, v = s[k], n = x.length;
-  let max = 0;
-  for (const y of v) max = Math.max(max, Math.abs(y));
+  let best = { x: x[0], v: v[0] };
+  for (let i = 1; i < n; i++) if (Math.abs(v[i]) > Math.abs(best.v)) best = { x: x[i], v: v[i] };
   const forza = (lo, hi) => forzeAsta.some((p) => p > lo + 1e-9 && p <= hi + 1e-9);
   for (let i = 1; i < n - 2; i++) {
     if (!forzeAsta.some((p) => Math.abs(p - x[i]) < 1e-9)) continue;
@@ -162,9 +163,13 @@ export function valoreMassimo(s, k, forzeAsta = []) {
       for (let h = 1; h <= m; h++) if (h !== j) l *= (x[i] - x[i + h]) / (x[i + j] - x[i + h]);
       y += l * v[i + j];
     }
-    max = Math.max(max, Math.abs(y));
+    if (Math.abs(y) > Math.abs(best.v)) best = { x: x[i], v: y };
   }
-  return max;
+  return best;
+}
+
+export function valoreMassimo(s, k, forzeAsta = []) {
+  return Math.abs(estremoValore(s, k, forzeAsta).v);
 }
 
 // D41, punto 180 (Marisa, 23/12): segmenti delle frecce delle forze nodali, dallo stesso lato in cui vista.js le
@@ -223,13 +228,11 @@ function disegnaDiagramma(gruppo, modello, ris, comp, S, caso) {
     // valori alle estremità e, se maggiore, il massimo interno (D3)
     const n = s.x.length, val = s[comp];
     const indici = [0, n - 1];
-    let im = 0;
-    for (let i = 1; i < n - 1; i++) if (Math.abs(val[i]) > Math.abs(val[im])) im = i;
     // per M il massimo interno è quello di massimoAsta (anche fra un campione e l'estremo, punto 176)
-    const mi = comp === 'M' ? massimoAsta(s, forze.get(s.asta) || []) : null;
-    const interno = mi && mi.x > s.x[0] + 1e-9 && mi.x < s.x[n - 1] - 1e-9;
-    if (comp === 'M' ? interno && Math.abs(mi.v) > Math.max(Math.abs(val[0]), Math.abs(val[n - 1])) * 1.01
-      : im > 0 && Math.abs(val[im]) > Math.max(Math.abs(val[0]), Math.abs(val[n - 1])) * 1.01) indici.push(-1);
+    // per N e V quello di estremoValore, con il valore a destra delle forze concentrate (punto 185, 01/01)
+    const mi = comp === 'M' ? massimoAsta(s, forze.get(s.asta) || []) : estremoValore(s, comp, forze.get(s.asta) || []);
+    const interno = mi.x > s.x[0] + 1e-9 && mi.x < s.x[n - 1] - 1e-9;
+    if (interno && Math.abs(mi.v) > Math.max(Math.abs(val[0]), Math.abs(val[n - 1])) * 1.01) indici.push(-1);
     // punto 176: se il massimo interno di M è vicino a un estremo (entro L/4) e il valore dell'estremo è quasi uguale
     // (oltre il 95 %), l'etichetta dell'estremo sarebbe un doppione sovrapposto (C8, nodo della molla: 33,5 accanto
     // a 34,3) ed è tolta. Il momento d'incastro di C53 (6,5 contro 8,06 a 1,25 m) resta
@@ -240,7 +243,7 @@ function disegnaDiagramma(gruppo, modello, ris, comp, S, caso) {
       }
     }
     for (const i of indici) {
-      const vero = i === -1 ? (comp === 'M' ? mi : { x: s.x[im], v: val[im] }) : { x: s.x[i], v: val[i] };
+      const vero = i === -1 ? mi : { x: s.x[i], v: val[i] };
       if (Math.abs(vero.v) < max * 0.02) continue;
       // D23 (Irene, 12/11): le etichette d'estremità si spostano verso l'interno dell'asta, perché sul nodo
       // arrivano le frecce dei carichi nodali e le etichette delle altre aste

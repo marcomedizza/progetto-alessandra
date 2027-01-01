@@ -132,4 +132,23 @@ assert.equal(geometriaCarrello(true, true, d).conLinea, false); n++;
   const sp = segmentiFrecceNodali(portale, { carichi_nodali: [{ nodo: 2, Fx: 20 }] }, np, S);
   assert(sp.length === 1 && vicinoS(sp[0], 0, 4, -1, 4), JSON.stringify(sp)); n++;
 }
+// 24-27. Punto 185 (Mariana, 31/12 e 01/01): valore a destra delle forze concentrate per |V| e |N|
+{
+  const estremoValore = new Function(corpo.replaceAll('export ', '') + '; return estremoValore;')();
+  // C43 TOT: colonna di 4 m, taglio lineare, forza a 2 m; a sinistra 4,0, a destra −6,0 (retta o parabola, esatte)
+  const s = { x: [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4], V: [-2, -0.5, 1, 2.5, 4, -4.5, -3, -1.5, 0] };
+  const e = estremoValore(s, 'V', [2]);
+  assert(Math.abs(e.v + 6) < 1e-12 && e.x === 2, JSON.stringify(e)); n++;
+  // senza la forza nell'elenco resta il massimo dei campioni (4,5 a 2,5 m): la correzione vale solo dove c'è un salto
+  const e0 = estremoValore(s, 'V', []);
+  assert(e0.v === -4.5 && e0.x === 2.5, JSON.stringify(e0)); n++;
+  // taglio parabolico (trapezio) a destra della forza a 1 m: V = −8 + (x − 1)², valore a destra −8. La parabola per
+  // 3 campioni lo trova esatto; la retta per 2 darebbe −10
+  const ep = estremoValore({ x: [0, 1, 2, 3, 4], V: [0.5, 0.2, -7, -4, 1] }, 'V', [1]);
+  assert(Math.abs(ep.v + 8) < 1e-12 && ep.x === 1, JSON.stringify(ep)); n++;
+  // un'altra forza fra i campioni di destra impedisce l'estrapolazione su quei campioni (C44 ha una sola forza)
+  const s2 = { x: [0, 1, 2, 3, 4], N: [1, 1, 0, 0, 0] };
+  const e2 = estremoValore(s2, 'N', [1, 2]);
+  assert(e2.v === 1, JSON.stringify(e2)); n++;
+}
 console.log(`${n} prove superate`);

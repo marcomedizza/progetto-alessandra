@@ -27,6 +27,7 @@ Durata circa 3 minuti.
 | `s35_avvisi.js` | S35, avviso di plausibilità (punto 76) | classe e testo dell'avviso |
 | `s36_menu.js` | S36, menu dopo file e «Nuovo» (D26) | voci del menu |
 | `s37_pannello.js` | S37, trapezio, ΔT, cedimento, Ctrl+Z su C2 | sì, 8 controlli |
+| `s39_salti_v_n.js` | S39, salti di V e N nelle combinazioni TOT di C43, C44, C46 (punti 185 e 186) | sì, tabella ed etichette; prova negativa con il codice precedente |
 | `d3_d4_etichette.js` | D3/D4, etichette e nodo duplicato | valori stampati |
 | `molle.js`, `viste.js`, `termiche_etichette.js` | schermate per il controllo a vista | — |
 | `modello_grande.js` | modello da 9150 aste: tempi e memoria | errori di console |

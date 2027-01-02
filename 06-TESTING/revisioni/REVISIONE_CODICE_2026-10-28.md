@@ -831,3 +831,14 @@ D41 (etichette di C5) è nell'elenco dei difetti di `flusso.md`: valori corretti
 
 **Punti aperti**: 8 e 185 bis (in attesa di Marco).
 
+
+**Revisione del 02/01** (Marisa)
+
+| # | File | Osservazione | Gravità | Esito |
+|---|---|---|---|---|
+| — | `06-TESTING/scenari/s39_salti_v_n.js` | Nuovo scenario per i punti 185 e 186: nelle combinazioni TOT di C43, C44 e C46 il navigatore mostra −6, 5 e 3 sia nelle etichette sia in tabella. Con `risultati.js` precedente al punto 185 lo scenario fallisce (−4,5, 3,9 e 2,4), quindi distingue il difetto | — | osservazione |
+| 185 bis | diagrammi disegnati | Nella schermata di C43 l'etichetta −6 resta staccata dal poligono, che si ferma a 4,0 e −4,5 ai lati del salto. È il sintomo visibile del punto ancora aperto | media | aperto |
+| — | commit del 01/01 | Riletti 334fe40, ed6a373, 4d6d76b e 44f2caa: nessun difetto | — | osservazione |
+
+**Punti aperti**: 8 e 185 bis (in attesa di Marco).
+

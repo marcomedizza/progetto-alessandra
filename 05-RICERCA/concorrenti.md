@@ -137,6 +137,29 @@ Un sito che vende licenze «a vita» con forti sconti è stato escluso, perché 
 
 **Nota**: se il prezzo fosse confermato, il prodotto si compra solo con tutta la raccolta; un confronto di prezzo con il nostro programma andrebbe fatto sulla raccolta, non sul singolo prodotto.
 
+## Scheda 7 — DesignBuilder (bozza del 02/01/2027)
+
+**Perché è pertinente**: è un'interfaccia grafica commerciale per EnergyPlus, il motore previsto per la nostra parte energetica. È quindi il confronto diretto per quella parte.
+
+| Voce | Contenuto | Stato |
+|---|---|---|
+| Produttore | DesignBuilder Software Ltd, Regno Unito | da risultato di ricerca |
+| Struttura | modellatore 3D di base più moduli: simulazione EnergyPlus, illuminazione naturale (Radiance), impianti, costi e carbonio, ASHRAE 90.1/LEED, ottimizzazione, programmazione, certificazione per il Regno Unito e l'Irlanda; nel pacchetto «Engineering Pro» anche CFD | da risultato di ricerca |
+| Prezzi indicativi, un utente | «Architectural Plus» da 1 356 £ per un anno; «Engineering Essentials» da 1 494 £ per un anno (un'altra pagina riporta 1 625 £); «Engineering Fundamentals» 3 175 $ per due anni e 4 475 $ per tre; «Energy Assessor DSM» 1 752,75 $ per un anno. Le cifre differiscono fra le pagine e non sono in euro | **da verificare** sul listino attuale |
+| Licenza | durata di 1, 2 o 3 anni, con aggiornamenti e assistenza; la licenza per un utente si installa su più computer ma si usa su uno alla volta; esistono licenze di rete | da risultato di ricerca |
+| Certificazione italiana | non citata nei risultati: il modulo di certificazione riguarda il Regno Unito e l'Irlanda | **non verificata** |
+| Punti deboli rispetto al nostro progetto | — | **non valutati** |
+
+**Fonti** (risultati di ricerca del 02/01/2027, pagine non lette direttamente):
+- https://designbuilder.co.uk/software/
+- https://designbuilder.co.uk/software/licensing-options
+- https://designbuilder.co.uk/engineering-essentials
+- https://static.designbuilder.co.uk/architectural-plus
+- https://static.designbuilder.co.uk/engineering-fundamentals
+- https://designbuilder.co.uk/energy-assessor-dsm
+
+**Nota**: se la certificazione italiana manca davvero, per uno studio italiano che redige la relazione ex Legge 10 il programma servirebbe alla simulazione, non alla pratica. È una deduzione da verificare.
+
 ## Prossime schede
 
 Restano da scegliere con Marco i programmi italiani per piccoli studi da confrontare. Il criterio proposto è scegliere i programmi effettivamente usati dagli studi della sua zona, perché la scelta dipende dal mercato locale e non va decisa a memoria.

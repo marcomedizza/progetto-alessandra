@@ -1,6 +1,6 @@
-# Rapporto di confronto del solutore — 01/01/2027
+# Rapporto di confronto del solutore — 02/01/2027
 
-**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 31/12
+**Autrice**: Silvia (laboratorio di regressione) · sostituisce il rapporto del 01/01
 
 **Calcolo**: telaio2d v0.4, **binario di rilascio** (`TELAIO2D_BIN`), con il convertitore v0.5; schema v1.2.
 
@@ -64,9 +64,9 @@
 | C52 Colonna a mensola, carichi globali e locali | 5 superati, 0 non superati | 0 | 0 |
 | C53 Mensola orizzontale percorsa da destra a sinistra, carichi assiali e locali | 5 superati, 0 non superati | 0 | 0 |
 
-**Novità del 01/01**
-- C1–C53 nei tre percorsi, con il binario di rilascio: 321 valori attesi, 0 non superati. Le impronte SHA-256 sono identiche a quelle dal 29/12: riferimento `2ee1107720395c9c`, `--fortran` `466a8f2a14b65ff1`, `--api` `2e4602a508326738`.
-- Equilibrio globale 107 su 107; sovrapposizione 73 su 73 (34 funzioni su 34); README del solutore 10 blocchi su 10.
-- Massimi di M, V e N: 301 aste su 301. Le etichette di V e N sul disegno ora usano la stessa funzione della tabella (punto 186).
+**Novità del 02/01**
+- C1–C53 nei tre percorsi, con il binario di rilascio: 321 valori attesi, 0 non superati. Le impronte sono identiche dal 29/12: `2ee1107720395c9c`, `466a8f2a14b65ff1`, `2e4602a508326738`.
+- Equilibrio globale 107 su 107; sovrapposizione 73 su 73 (34 funzioni su 34); README 10 blocchi su 10; massimi di M, V e N su 301 aste su 301.
+- Nuovo scenario S39: controlla nel navigatore tabella ed etichette dei salti di V e N (C43, C44, C46 TOT).
 
-**Altre prove**: `test_app.py` 49; `prove_modifica.mjs` 8 e `prove_risultati.mjs` 27; `esegui_scenari.py` 17 su 17, 66 schermate identiche al 31/12 (`confronta_schermate.js`).
+**Altre prove**: `test_app.py` 49; `prove_modifica.mjs` 8 e `prove_risultati.mjs` 27; `esegui_scenari.py` 18 su 18; le 66 schermate già esistenti sono identiche al 01/01 e S39 ne aggiunge 3.
